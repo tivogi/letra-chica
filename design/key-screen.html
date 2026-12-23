@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El juicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--cover);color:var(--ink);font:450 1.0625rem/1.45 var(--ui);min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.file{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(3.5rem,6vw,6.5rem);min-height:100vh;overflow:clip;padding:clamp(1rem,2.2vw,2rem) clamp(1rem,3vw,3rem) clamp(1.5rem,2.5vw,2.5rem)}
+.cover{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;padding-bottom:clamp(1.2rem,3.4vh,2.3rem)}
+h1{font-weight:700;font-size:clamp(2.1rem,4.1vw,3.9rem);line-height:.96;letter-spacing:-.035em;text-wrap:balance}
+.cover p{font-size:clamp(1rem,1.25vw,1.2rem);max-width:46ch;font-weight:500;text-wrap:pretty}
+.side{display:flex;justify-content:space-between;align-items:end;gap:1.5rem}
+.lang{display:flex;flex:none}.lang button{min-width:44px;min-height:44px;padding:.4rem .5rem;font-weight:600;text-align:center}.lang [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
+/* the sheet */
+.sheet{position:relative;background:var(--paper);padding:clamp(1.4rem,2.6vw,2.4rem) clamp(1.1rem,2.2vw,2.1rem) 2rem clamp(3rem,5.6vw,5.4rem);font-family:var(--contract);min-height:34rem;box-shadow:7px 7px 0 -1px #c39d45,14px 14px 0 -2px #cda94f}
+.sheet::before{content:"";position:absolute;inset:0 auto 0 clamp(2.2rem,4.4vw,4.3rem);width:5px;border-inline:1.5px solid color-mix(in srgb,var(--ink) 42%,transparent)}
+.seal{position:absolute;right:1.4rem;top:1rem;width:clamp(78px,8.4vw,122px);opacity:.62}
+.folio{position:absolute;right:calc(1.4rem + clamp(78px,8.4vw,122px) + 1rem);top:1.35rem;font-size:.95rem;text-align:right;line-height:1.25}
+.lead{padding-right:clamp(11rem,19vw,18rem);font-size:clamp(.95rem,1.1vw,1.06rem);line-height:1.62;min-height:clamp(84px,9vw,128px)}
+.clause{position:relative;display:block;width:100%;padding:clamp(.75rem,1.7vh,1.15rem) 0;font-size:clamp(1rem,1.2vw,1.16rem);line-height:1.66;font-family:var(--contract)}
+.clause[aria-expanded=true]{padding-bottom:clamp(6.5rem,15vh,8.6rem);font-size:clamp(1rem,1.38vw,1.32rem)}
+.clause b{font-weight:700}
+.clause .txt{display:block;transition:opacity .2s}
+.clause[aria-expanded=false] .txt{opacity:.8}.clause[aria-expanded=false]:hover .txt{opacity:1}
+.clause mark{background:none;color:inherit;font-weight:400}
+.clause[aria-expanded=true] mark{font-weight:700;box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--cover) 78%,transparent)}
+.num{position:absolute;left:calc(-1*clamp(2.5rem,4.8vw,4.6rem));width:clamp(1.6rem,3vw,3rem);text-align:center;top:clamp(.75rem,1.7vh,1.15rem)}
+/* stamps differ in shape, not only in colour */
+.stamp{position:absolute;right:-.2rem;bottom:.35rem;width:clamp(150px,17.5vw,262px);pointer-events:none;mix-blend-mode:multiply;transform-origin:50% 50%}
+.stamp text{font-family:var(--ui);font-weight:800;font-stretch:78%}
+/* the hearing */
+.hearing{position:relative;display:flex;flex-direction:column;gap:clamp(1.3rem,3.4vh,2.3rem);min-width:0}
+.side-says{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.2rem 1.3rem;align-items:baseline}
+.side-says dt{font-weight:600}
+.side-says dd{margin:0;font-size:clamp(1.25rem,2.05vw,1.95rem);line-height:1.16;letter-spacing:-.02em;font-weight:500;text-wrap:pretty;padding-bottom:clamp(.7rem,1.6vh,1.2rem)}
+.when{display:flex;gap:0;margin-bottom:-1px;position:relative;z-index:1}
+.when button{padding:.7rem 1.1rem .75rem;font-weight:600;min-height:44px;background:color-mix(in srgb,var(--slip) 38%,var(--cover));clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%);padding-right:1.7rem;margin-right:-6px}
+.when [aria-pressed=true]{background:var(--slip)}
+.law{background:var(--slip);padding:clamp(1.1rem,2vw,1.7rem) clamp(1.1rem,2vw,1.8rem)}
+.law h2{font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.2;font-weight:700;letter-spacing:-.01em;margin-bottom:.6rem}
+.law blockquote{margin:0;font-size:clamp(1.05rem,1.35vw,1.28rem);line-height:1.48;max-width:60ch}
+.law mark{background:none;color:inherit;font-weight:700;box-shadow:inset 0 -.5em 0 color-mix(in srgb,var(--cover) 62%,transparent)}
+.law footer{margin-top:.8rem;font-size:.95rem;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.ruling{font-size:clamp(1.2rem,1.7vw,1.6rem);line-height:1.25;letter-spacing:-.012em;font-weight:650;max-width:34ch;text-wrap:pretty}
+.fine{font-size:.95rem;max-width:58ch;margin-top:auto}
+#thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#thread path{fill:none;stroke-linecap:round}
+@media (max-width:900px){
+ .file{display:block;padding-inline:0;padding-bottom:0}.cover{display:block;padding-inline:1rem}.cover p{margin-top:.8rem}.side{align-items:start}.lang{position:absolute;right:.5rem;top:.35rem}
+ .sheet{min-height:0;margin-right:.9rem;padding-bottom:1.2rem;box-shadow:none}
+ .lead{padding-right:7rem;min-height:92px}.folio{display:none}
+ .clause[aria-expanded=false] .txt{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+ .clause[aria-expanded=true]{padding-bottom:5.6rem}
+ .hearing{padding:1.6rem 1rem 2rem}.side-says{grid-template-columns:1fr}
+}
+@media (max-width:480px){.when button{font-size:.98rem;padding-inline:.8rem 1.3rem}}
+</style>
+</head>
+<body>
+<div class="file" id="file">
+  <header class="cover">
+    <h1 data-t="h1"></h1>
+    <div class="side"><p data-t="intro"></p><div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" title="Español">ES</button><button data-l="en" title="English">EN</button></div></div>
+  </header>
+  <section class="sheet" aria-label="Contrato">
+    <svg class="seal" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rosette" fill="none" stroke="#17362e" stroke-width=".7"></g></svg>
+    <p class="folio">Foja 3<br><span data-t="sample"></span></p>
+    <p class="lead" lang="es">CONTRATO DE LOCACIÓN con destino a vivienda, entre Inmobiliaria Los Aromos (LOCADOR) y Julia Paz (LOCATARIA).</p>
+    <div id="clauses" lang="es"></div>
+  </section>
+  <section class="hearing" aria-live="polite">
+    <dl class="side-says"><dt data-t="pros"></dt><dd id="pros"></dd><dt data-t="def"></dt><dd id="def"></dd></dl>
+    <div><div class="when" role="group" id="when"><button data-w="old"></button><button data-w="now"></button></div>
+      <article class="law"><h2 id="lawT" lang="es"></h2><blockquote id="law" lang="es"></blockquote><footer id="src"></footer></article></div>
+    <p class="ruling" id="ruling"></p>
+    <p class="fine" data-t="fine"></p>
+  </section>
+  <svg id="thread" aria-hidden="true"><defs><mask id="reveal" maskUnits="userSpaceOnUse"><path id="revealP" stroke="#fff" stroke-width="16"/></mask></defs>
+    <g mask="url(#reveal)"><path id="shade" stroke="#17362e" stroke-opacity=".22" stroke-width="3"/><path id="yarn" stroke="#a81f38" stroke-width="3.2"/><path id="twist" stroke="#f3f7f4" stroke-opacity=".5" stroke-width="1.1" stroke-dasharray="3 5"/></g><g id="knots" fill="#a81f38"></g></svg>
+</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".055 .07" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5.2 3.55" result="wear"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feComposite in="d" in2="wear" operator="in"/></filter></svg>
+<script src="vendor/anime.umd.min.js"></script>
+<script>
+const {animate,createTimeline,utils}=anime;
+/* Law text copied word for word from InfoLEG on 23 December 2026. */
+const LAW={
+ a1196old:{t:'Artículo 1.196. Locación habitacional',x:'Si el destino es habitacional, no puede requerirse del locatario: […] b) Depósitos de garantía o exigencias asimilables, por cantidad mayor del importe equivalente al primer mes de alquiler.',s:{es:'Texto de la Ley 27.551, de 2020.',en:'Text of Act 27,551, from 2020.'}},
+ a1196:{t:'Artículo 1196. Fianza, garantía y periodicidad del pago',x:'Las partes pueden determinar libremente las cantidades y moneda entregadas en concepto de fianza o depósito en garantía, y la forma en que serán devueltas al finalizar la locación.',s:{es:'Texto del Decreto 70/2023, vigente hoy.',en:'Text of Decree 70/2023, in force today.'}},
+ a1222old:{t:'Artículo 1.222. Intimación de pago y desalojo de viviendas',x:'[…] previamente a la demanda de desalojo por falta de pago de alquileres, el locador debe intimar fehacientemente al locatario al pago de la cantidad debida, otorgando para ello un plazo que nunca debe ser inferior a diez (10) días corridos',s:{es:'Texto de la Ley 27.551, de 2020.',en:'Text of Act 27,551, from 2020.'}},
+ a1222:{t:'Artículo 1222. Intimación de pago y desalojo de viviendas',x:'[…] previamente a la demanda de desalojo por falta de pago de alquileres el locador debe intimar fehacientemente al locatario al pago de la cantidad debida y otorgar para ello un plazo que no debe ser inferior a diez (10) días corridos contados a partir de la recepción de la intimación',s:{es:'Texto de la Ley 27.831, publicada el 14 de diciembre de 2026.',en:'Text of Act 27,831, published on 14 December 2026.'}},
+ a794:{t:'Artículo 794. Ejecución',x:'Los jueces pueden reducir las penas cuando su monto desproporcionado con la gravedad de la falta que sancionan, habida cuenta del valor de las prestaciones y demás circunstancias del caso, configuran un abusivo aprovechamiento de la situación del deudor.',s:{es:'Código Civil y Comercial. No cambió.',en:'Civil and Commercial Code. Unchanged.'}}};
+const C=[
+ {n:'6ª',h:'Depósito.',a:'La LOCATARIA entrega en este acto, como depósito en garantía, una suma equivalente a ',k:'cuatro (4) meses de alquiler',z:'.',
+  old:{v:'null',law:'a1196old',q:'cantidad mayor del importe equivalente al primer mes de alquiler',p:{es:'Pide cuatro meses. La ley permite uno.',en:'It asks for four months. The law allows one.'},d:{es:'La inquilina lo aceptó y firmó.',en:'The tenant agreed and signed.'},r:{es:'Nula en lo que supera un mes. La firma no alcanza para pedir más.',en:'Void above one month. A signature is not enough to ask for more.'}},
+  now:{v:'ok',law:'a1196',q:'Las partes pueden determinar libremente las cantidades',p:{es:'Cuatro meses es una barrera para alquilar.',en:'Four months is a barrier to renting.'},d:{es:'Hoy las partes acuerdan el monto que quieran.',en:'Today the parties may agree on any amount.'},r:{es:'Válida. Lo que antes tenía tope hoy se acuerda libremente.',en:'Valid. What used to be capped is now freely agreed.'}}},
+ {n:'9ª',h:'Falta de pago.',a:'Ante la falta de pago de un mes, el LOCADOR podrá demandar el desalojo ',k:'sin intimación previa',z:'.',
+  old:{v:'null',law:'a1222old',q:'nunca debe ser inferior a diez (10) días corridos',p:{es:'Le quita a la inquilina los diez días para pagar.',en:'It takes away the ten days the tenant has to pay.'},d:{es:'El atraso está probado, avisar es un trámite.',en:'The delay is proven; notice is a formality.'},r:{es:'Nula. El aviso previo es una obligación, no una cortesía.',en:'Void. Prior notice is a duty, not a courtesy.'}},
+  now:{v:'null',law:'a1222',q:'no debe ser inferior a diez (10) días corridos',p:{es:'Le quita a la inquilina los diez días para pagar.',en:'It takes away the ten days the tenant has to pay.'},d:{es:'El atraso está probado, avisar es un trámite.',en:'The delay is proven; notice is a formality.'},r:{es:'Nula. La ley de este mes mantiene el aviso previo de diez días.',en:'Void. This month’s law keeps the ten‑day notice.'}}},
+ {n:'12ª',h:'Demora en la entrega.',a:'Por cada día de demora en devolver el inmueble, la LOCATARIA pagará ',k:'diez (10) veces el valor diario',z:' del alquiler.',
+  both:{v:'maybe',law:'a794',q:'Los jueces pueden reducir las penas',p:{es:'Diez veces es un castigo, no una compensación.',en:'Ten times is a punishment, not compensation.'},d:{es:'La multa busca que se devuelva a tiempo.',en:'The penalty is there to get the home back on time.'},r:{es:'Discutible. Se puede pactar una multa, y un juez puede bajarla.',en:'Debatable. A penalty can be agreed, and a judge can reduce it.'}}}];
+const T={es:{h1:'¿Tu contrato de alquiler se sostiene?',intro:'Dos agentes de IA discuten cada cláusula y un tercero decide. Si una cita no figura en la ley, no vale.',pros:'Fiscal',def:'Defensa',old:'Hasta diciembre de 2023',now:'Hoy',sample:'Contrato ficticio',fine:'Es una demostración con un contrato inventado. No reemplaza a un abogado.',ok:'Válida',null:'Nula',maybe:'Discutible'},
+ en:{h1:'Would your rental contract hold up?',intro:'Two AI agents argue every clause and a third one rules. A quote that is not in the law does not count.',pros:'Prosecution',def:'Defence',old:'Until December 2023',now:'Today',sample:'Fictional contract',fine:'A demonstration with an invented contract. It does not replace a lawyer.',ok:'Valid',null:'Void',maybe:'Debatable'}};
+const q=new URLSearchParams(location.search),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||q.has('still'),$=i=>document.getElementById(i);
+let L=q.get('l')||'es',cur=+(q.get('c')||0),when=q.get('w')||'old';
+const side=c=>c.both||c[when];
+/* Guilloche, the engraved rosette that stamped paper carries against forgery. */
+const ring=(n,r0,amp,waves,detail)=>Array.from({length:n},(_,k)=>{let d='';for(let i=0;i<=360;i+=1){const a=i*Math.PI/180,w=waves*a+k*2*Math.PI/n,r=r0+amp*Math.sin(w)*(1+.28*Math.cos(detail*a));d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}return `<path d="${d}Z"/>`}).join('');
+$('rosette').innerHTML=ring(14,74,20,12,6)+ring(10,38,14,8,8)+'<circle r="97"/><circle r="53"/><circle r="20"/>';
+const SHAPE={ok:['#4b2e83','<ellipse cx="150" cy="70" rx="142" ry="60" fill="none" stroke-width="7"/><ellipse cx="150" cy="70" rx="128" ry="48" fill="none" stroke-width="2.5"/>',-7],
+ null:['#a81f38','<rect x="8" y="12" width="284" height="116" fill="none" stroke-width="9"/><path d="M22 26H278M22 114H278" stroke-width="3"/>',-11],
+ maybe:['#17362e','<path d="M22 14H278L294 70L278 126H22L6 70Z" fill="none" stroke-width="6"/>',-5]};
+function stamp(v){const [c,s]=SHAPE[v],w=T[L][v].toUpperCase(),fs={ok:58,null:80,maybe:46}[v]*(w.length>8&&v!=='maybe'?.8:1);return `<svg class="stamp" viewBox="0 0 300 140" role="img" aria-label="${T[L][v]}" style="transform:rotate(${SHAPE[v][2]}deg)"><g filter="url(#ink)" stroke="${c}" fill="${c}">${s}<text x="150" y="${70+fs*.36}" font-size="${fs}" text-anchor="middle" stroke="none" textLength="${v==='null'?190:v==='ok'?186:236}" lengthAdjust="spacingAndGlyphs">${w}</text></g></svg>`}
+function render(){const t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ $('clauses').innerHTML=C.map((c,i)=>`<button class="clause" data-i="${i}" aria-expanded="${i===cur}"><span class="num">${c.n}</span><span class="txt"><b>${c.h}</b> ${c.a}<mark>${c.k}</mark>${c.z}</span></button>`).join('');
+ const c=C[cur],s=side(c),law=LAW[s.law];
+ $('when').hidden=false;document.querySelectorAll('[data-w]').forEach(b=>{b.textContent=t[b.dataset.w];b.setAttribute('aria-pressed',b.dataset.w===when)});
+ $('pros').textContent=s.p[L];$('def').textContent=s.d[L];$('lawT').textContent=law.t;$('src').textContent=law.s[L];
+ /* The guarantee of the project: no literal match, no ruling. */
+ const ok=law.x.includes(s.q);$('law').innerHTML=ok?law.x.replace(s.q,`<mark id="cite">${s.q}</mark>`):law.x;$('ruling').textContent=ok?s.r[L]:'';
+ document.querySelectorAll('.clause').forEach(b=>b.onclick=()=>{if(+b.dataset.i===cur)return;cur=+b.dataset.i;render();play()});
+ if(ok)document.querySelector('.clause[aria-expanded=true]').insertAdjacentHTML('beforeend',stamp(s.v));}
+function sew(){const f=$('file').getBoundingClientRect(),a=document.querySelector('.clause[aria-expanded=true] mark').getClientRects(),b=$('cite')?.getClientRects();if(!b)return 0;
+ const A=a[a.length-1],B=b[0],wide=innerWidth>900;let d,x1,y1,x2,y2;
+ if(wide){x1=A.right-f.left+3;y1=A.bottom-f.top-5;const Q=$('law').getBoundingClientRect(),z=b[b.length-1];x2=Q.left-f.left-13;y2=(B.top+z.bottom)/2-f.top;const m=(x2-x1);d=`M${x1} ${y1}C${x1+m*.5} ${y1-6},${x2-m*.34} ${y2+88},${x2} ${y2}`}
+ else{const Q=$('law').getBoundingClientRect(),g=f.width-7;x1=A.right-f.left+3;y1=A.bottom-f.top-2;x2=B.right-f.left+5;y2=B.bottom-f.top-1;const r=Math.min(46,(y2-y1)/3),e=Math.max(x1,g-34),h=Math.max(x2,Math.min(g-30,Q.right-f.left-14));d=`M${x1} ${y1}L${e} ${y1+1}Q${g} ${y1+2},${g} ${y1+r}L${g} ${y2-r}Q${g} ${y2+1},${h} ${y2+1}L${x2} ${y2}`}
+ for(const i of ['yarn','twist','revealP'])$(i).setAttribute('d',d);$('shade').setAttribute('d',d);$('shade').setAttribute('transform','translate(1.5 5)');
+ $('knots').innerHTML=[[x1,y1],[x2,y2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5"/>`).join('');return $('revealP').getTotalLength()}
+let tl;
+function play(){tl?.revert?.();const n=sew(),p=$('revealP'),st=document.querySelector('.stamp'),k=$('knots').children,ang=st?SHAPE[side(C[cur]).v][2]:0;p.style.strokeDasharray=n;if(calm||!st){p.style.strokeDashoffset=0;return}
+ p.style.strokeDashoffset=n;utils.set(k[1],{opacity:0});utils.set(st,{opacity:0});
+ tl=createTimeline().add(p,{strokeDashoffset:[n,0],duration:720,ease:'inOut(2.4)'},120).add(k[1],{opacity:[0,1],duration:60},800)
+  .add(st,{opacity:[0,1],duration:50,ease:'linear'},900).add(st,{scale:[2.3,1],rotate:[ang-9,ang],duration:190,ease:'in(3)'},900)
+  .add('.sheet',{translateY:[0,5,0],duration:210,ease:'out(3)'},1088).add('#ruling',{opacity:[0,1],duration:160,ease:'linear'},1120)}
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{when=b.dataset.w;render();play()});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=b.dataset.l;render();sew();$('revealP').style.strokeDasharray='none'});
+render();document.fonts.ready.then(()=>{render();play();window.READY=1});addEventListener('resize',()=>{const n=sew();$('revealP').style.strokeDasharray='none'});
+</script>
+</body>
+</html>

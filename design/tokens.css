@@ -1,0 +1,11 @@
+/* An Argentine case file: stamped paper, manila cover, rubber stamps, sewing thread. */
+:root {
+  --paper: #d5e6df;
+  --ink: #17362e;
+  --violet: #4b2e83;
+  --red: #a81f38;
+  --cover: #d9b45b;
+  --slip: #f3f7f4;
+  --contract: "Courier Prime", "Courier New", monospace; /* the contract is a typed document */
+  --ui: "Bricolage Grotesque", system-ui, sans-serif;
+}
