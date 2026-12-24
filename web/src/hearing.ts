@@ -1,6 +1,6 @@
 /** The decision, the law behind it and what each side said. */
 import { act as actName, type Argument, article, type Book, type Clause, type DayName, type Passage, passageOn, sewn } from './book.ts'
-import { copy, fill, longDate, marks, sides } from './copy.ts'
+import { copy, dayBefore, fill, longDate, marks, sides } from './copy.ts'
 import { clean } from './html.ts'
 import type { Judged, Language, Mark, Verdict } from './rules.ts'
 import { sign } from './stamp.ts'
@@ -13,7 +13,6 @@ export interface Shown {
   contract: string
   clause: Clause | null
   verdict: Verdict
-  hasNext: boolean
 }
 
 const markOf = (j: Judged): Mark => (j.ruling === 'void' && j.part ? 'part' : j.ruling)
@@ -29,13 +28,15 @@ export function hearing(s: Shown): string {
     ${act ? `<p class="act"><b>${t.act}.</b> ${act}</p>` : ''}
   </div>
   ${main ? lawCard(main, first, s, others) : `<div class="slip none"><p>${t.no_text}</p></div>`}
-  ${rest.length ? `<div class="also"><h3>${t.also}</h3><ul>${rest.map((j) => `<li>${sign(markOf(j))}<p><b>${s.book.kinds[j.point.kind]!.title[s.l]}: ${marks[s.l][markOf(j)].toLowerCase()}.</b> ${j.why[s.l]}</p></li>`).join('')}</ul></div>` : ''}
-  <div class="moves">
-    ${s.hasNext ? `<button type="button" class="next" data-do="next">${t.next}</button>` : ''}
-    <button type="button" data-do="again">${t.again}</button>
-  </div>
-  ${debate(s)}`
+  ${rest.length ? `<div class="also"><h3>${t.also}</h3><ul>${rest.map((j) => `<li>${sign(markOf(j))}<p><b>${s.book.kinds[j.point.kind]!.title[s.l]}: ${marks[s.l][markOf(j)].toLowerCase()}.</b> ${j.why.es === first.why.es ? t.same : j.why[s.l]}</p></li>`).join('')}</ul></div>` : ''}
+  ${debate(s)}
+  <p class="note advice">${t.advice}</p>`
 }
+
+/** When there is nothing to judge: a blank is empty, or what it says is not limited by any law. */
+export const quiet = (words: string, l: Language) => `<h2 class="unseen">${copy[l].hearing}</h2><div class="slip none"><p>${words}</p></div>`
+
+const GAP = '<span class="gap">[…]</span> '
 
 function lawCard(p: Passage, judged: Judged, s: Shown, others: Passage[]): string {
   const t = copy[s.l]
@@ -44,11 +45,13 @@ function lawCard(p: Passage, judged: Judged, s: Shown, others: Passage[]): strin
   // The thread ends in the language being read. The Spanish text is always there, because it decides.
   const [es, more] = cut(p.text.es, words.es)
   const [en, moreEn] = cut(p.text.en, words.en)
-  const official = `<blockquote lang="es" cite="${p.url}">${marked(es, words.es, s.l === 'es')}</blockquote>`
+  // The text is whole, but it can be one sentence of a longer article.
+  const [before, after] = [/\.([2-9]|\d\d)$/.test(p.unit) ? GAP : '', /[;,]$/.test(more || es) ? ` ${GAP.trim()}` : '']
+  const official = `<blockquote lang="es" cite="${p.url}">${before}<span class="exact">${marked(es, words.es, s.l === 'es')}</span>${more ? '' : after}</blockquote>`
   return `<article class="slip" id="slip">
     <h3>${article(p.unit, s.l)}. ${p.title[s.l]}</h3>
     ${s.l === 'en' ? `<p class="translation">${marked(en, words.en, true)}</p><p class="note">${t.unofficial}</p>` : ''}${official}
-    ${more ? `<details class="rest"><summary>${t.goes_on}</summary>${s.l === 'en' ? `<p class="translation">${moreEn}</p>` : ''}<blockquote lang="es">${more}</blockquote></details>` : ''}
+    ${more ? `<details class="rest"><summary>${t.goes_on}</summary>${s.l === 'en' ? `<p class="translation">${moreEn}</p>` : ''}<blockquote lang="es">${more}${after}</blockquote></details>` : ''}
     <footer>${actName(p.act, s.l)}. ${dates}${p.argued ? ` <strong>${t.argued}</strong>` : ''} <a href="${p.url}" target="_blank" rel="noreferrer">${t.read}</a></footer>
     ${others.length ? `<details><summary>${t.other_law} ${list(others, p, s.l)}</summary>${others.map((o) => `<h4>${article(o.unit, s.l)}. ${o.title[s.l]}</h4><blockquote lang="es">${o.text.es}</blockquote>${s.l === 'en' ? `<p class="translation">${o.text.en}</p>` : ''}`).join('')}</details>` : ''}
   </article>`
@@ -72,8 +75,6 @@ function list(others: Passage[], main: Passage, l: Language): string {
   })
   return new Intl.ListFormat(l === 'es' ? 'es-AR' : 'en-US').format(new Set(names))
 }
-
-const dayBefore = (iso: string) => new Date(Date.parse(`${iso}T12:00:00Z`) - 864e5).toISOString().slice(0, 10)
 
 const marked = (text: string, words: string, here: boolean) => text.replace(words, () => `<b${here ? ' id="cited"' : ''}>${words}</b>`)
 

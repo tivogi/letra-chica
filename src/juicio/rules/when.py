@@ -16,6 +16,7 @@ COMPARE = {
 ARITHMETIC = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
 }  # fmt: skip
+SUMS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/"}
 CALLS = {"max": max, "min": min}
 SIGNS = {
     ast.Gt: ">", ast.GtE: ">=", ast.Lt: "<", ast.LtE: "<=", ast.Eq: "==", ast.NotEq: "!=", ast.In: "in",
@@ -105,6 +106,8 @@ def _tree(node: ast.AST) -> object:
             return ["not", _tree(item)]
         case ast.Compare(left=left, ops=[op], comparators=[right]):
             return [SIGNS[type(op)], _tree(left), _tree(right)]
+        case ast.BinOp(left=left, op=op, right=right):
+            return [SUMS[type(op)], _tree(left), _tree(right)]
         case ast.Call(func=ast.Name(id=name), args=items) if name in CALLS:
             return [name, *map(_tree, items)]
     raise BadCondition(f"the page cannot work this out: {ast.dump(node)[:80]}")

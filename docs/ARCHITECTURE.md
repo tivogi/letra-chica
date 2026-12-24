@@ -12,7 +12,7 @@ Out of scope: legal advice, rentals that are not homes, court rulings, the rules
 flowchart TD
   pages[Official pages of InfoLEG] --> history[Each article with its dates]
   history --> units[Numbered units<br/>1196.b, 1222.1…]
-  units --> table[rules.toml<br/>109 rules with dates]
+  units --> table[rules.toml<br/>130 rules with dates]
 
   clause[Clause] --> reader[Local model reads<br/>topic, words, numbers]
   reader --> shown{Is it in<br/>the clause?}
@@ -62,7 +62,7 @@ The same article says different things on different days, so the key is article 
 | August 2024 | Decree 70/2023 | Almost everything freely agreed |
 | December 2026 | Law 27.831 | A demand with ten days before an eviction for not paying |
 
-A text can also be **disputed**. Decree 70/2023 repealed Law 27.551, and nobody can say for sure whether the articles that the law had put in the Code fell with it. Decree 338/2025 and Law 27.831 wrote two of them again, which suggests that they had fallen. Those months give "debatable", with the reason.
+A text can also be **disputed**. Decree 70/2023 repealed Law 27.551, and nobody can say for sure whether the articles that the law had put in the Code fell with it. Decree 338/2025 and Law 27.831 wrote two of them again, which suggests that they had fallen. Those months give "disputed", with the reason.
 
 An article is cut in units that can be cited: `1196.b` is what article 1196 forbids to ask for. A thread that ends in a whole page proves nothing.
 
@@ -81,12 +81,13 @@ units = ["1196.b"]
 why_en = "For a home, the deposit cannot be more than the first month of rent."
 ```
 
-- `when` is a tiny language: comparisons, `and`, `or`, `not`, `max`, `min`. It is parsed, never executed as code.
-- `gives_up` marks a right that the tenant gives up. Between two private people it stands. If the landlord is a business, the consumer law strikes it out.
+- `when` is a tiny language: comparisons, sums, `and`, `or`, `not`, `max`, `min`. It is parsed, never executed as code.
+- `gives_up` marks a right that the tenant gives up. Between two people who wrote the text together it stands. If one of them could only sign what was already written, it is disputed: article 988 of the Code takes such waivers as not written, and whether that is what happened is for a judge. If the landlord is a business, the consumer law strikes it out.
+- The last rule of each topic has no condition. It says what the law is when the clause does not say enough, so an unknown value never ends in a ruling by accident.
 - `part` says that only a piece of the clause falls, such as the months over the cap. It changes the stamp, not the ruling.
 - What a value does not say is unknown, and an unknown value makes no rule true.
 
-The page has the same evaluator in TypeScript. `web/tests/rulings.json` carries 2,874 cases with the answers of Python, and the two must agree in all of them.
+The page has the same evaluator in TypeScript. `web/tests/rulings.json` carries 4,710 cases with the answers of Python, and the two must agree in all of them.
 
 ## Reading a clause
 
@@ -109,7 +110,7 @@ Two of three have to agree: picked, given away by its words, found when looked a
 
 ## Security and privacy
 
-- What a visitor types stays in the memory of the tab. It is not stored, sent or put in the address.
+- What a visitor types stays in that tab (`sessionStorage`), so that loading the page again does not lose it. The browser erases it when the tab is closed. It is not sent or put in the address, and another window does not see it.
 - The page has a policy that only allows its own files: no scripts, fonts or requests to others.
 - Text written by the model is escaped before it is shown.
 - The contracts of the demo are invented. Real ones never enter the repository.
@@ -119,11 +120,12 @@ Two of three have to agree: picked, given away by its words, found when looked a
 - **Law:** chains that end in the current text, each article on both sides of each change, quotes with one word changed.
 - **Rules:** every kind on every date; every ruling has a unit in force that day.
 - **Page data:** up to date with the rules, valid against its schema, every sewn phrase is in its text.
-- **Browser:** the thread touches the words, 125 rulings print their own law, twelve sizes, two languages, keyboard, a phone, no motion, no data, and no request to anybody else.
+- **Browser:** the thread touches the words, 125 rulings print their own law, twelve sizes, letters twice as big, two languages, keyboard, a phone, blanks that are empty or impossible, no motion, no data, and no request to anybody else.
 - **Quality:** the exam, with [its protocol](EVALUATION-PROTOCOL.md). It has not been sat yet.
 
 ## Known limits
 
 - The table covers what we thought a rental clause can do. Something new falls in "other" and gets no objection.
-- The rules were written by reading statutes. No lawyer has reviewed them.
-- The key of the exam comes from two AI agents that agree with each other. That is not the same as being right.
+- The rules were written by reading statutes, with an AI model. No lawyer has reviewed them. Two AI reviewers did, and they found mistakes that are now corrected: there may be more.
+- The key of the exam comes from two AI agents that agree with each other. They are copies of the model that wrote the rules, so they can also be wrong together.
+- The page takes the word of whoever fills in the form about who wrote the text and who the landlord is.

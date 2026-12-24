@@ -22,4 +22,4 @@ The debate stays as a rival in the exam and as something to read in the page. It
 
 ## Consequences
 
-The same clause always gets the same ruling, a lawyer can review 109 rules in an afternoon, and an answer is explained by the rule that gave it. In exchange, the table only knows what somebody wrote in it, and a new law means new rules.
+The same clause always gets the same ruling, a lawyer can review 130 rules in an afternoon, and an answer is explained by the rule that gave it. In exchange, the table only knows what somebody wrote in it, and a new law means new rules.

@@ -21,6 +21,20 @@ CONSUMER_ACT = {
 }
 
 
+# A form that one side wrote, or took from someone else, and the other could only sign (article 984).
+ADHESION = ("988.b", "984.1")
+ADHESION_WHY = {
+    "es": "Entre particulares esta cláusula vale. Pero si no pudiste discutir el texto, el Código da por "
+    "no escritas las renuncias a tus derechos. Que haya sido así lo decide un juez.",
+    "en": "Between private people this clause holds. But if you could not discuss the text, the Code "
+    "takes waivers of your rights as not written. Whether it was so is for a judge.",
+}
+ADHESION_ACT = {
+    "es": "Guardá los mensajes que muestren que te dieron el texto ya escrito.",
+    "en": "Keep the messages that show you were handed the text already written.",
+}
+
+
 @dataclass(frozen=True)
 class Point:
     """One thing that a clause does, and the words where it does it."""
@@ -57,18 +71,25 @@ class Verdict:
 
 
 def judge(
-    points: list[Point], day: date, *, term_years: float | None = None, business: bool = False
+    points: list[Point],
+    day: date,
+    *,
+    term_years: float | None = None,
+    business: bool = False,
+    adhesion: bool = False,
 ) -> Verdict:
     if day < days()["code"]:
         raise ValueError("this book of laws begins on 1 August 2015")
     case = {"term_years": term_years or DEFAULT_TERM}
-    rulings = [_rule_on(point, day, case, business) for point in points or [Point("other")]]
+    rulings = [
+        _rule_on(point, day, case, business, adhesion) for point in points or [Point("other")]
+    ]
     worst = max(rulings, key=lambda r: RANK[r.verdict]).verdict
     units = dict.fromkeys(u for r in rulings if r.verdict == worst for u in r.units)
     return Verdict(worst, tuple(units), tuple(rulings))
 
 
-def _rule_on(point: Point, day: date, case: dict, business: bool) -> Ruling:
+def _rule_on(point: Point, day: date, case: dict, business: bool, adhesion: bool) -> Ruling:
     values = case | point.values
     for rule in kinds()[point.kind].rules:
         if not rule.rules_on(day) or (rule.condition and not rule.condition(values)):
@@ -76,6 +97,9 @@ def _rule_on(point: Point, day: date, case: dict, business: bool) -> Ruling:
         if business and rule.gives_up and rule.ruling != "void":
             units = (CONSUMER[0], *rule.units)
             return Ruling("void", units, CONSUMER_WHY, CONSUMER_ACT, point, rule)
+        if adhesion and rule.gives_up and rule.ruling == "stands":
+            units = (*ADHESION, *rule.units)
+            return Ruling("disputed", units, ADHESION_WHY, ADHESION_ACT, point, rule)
         cap = rule.cap(values) if rule.cap else None
         why = {k: v.replace("{cap}", _months(cap, k)) for k, v in rule.why.items()}
         part = bool(rule.part and rule.part(values))
@@ -86,9 +110,9 @@ def _rule_on(point: Point, day: date, case: dict, business: bool) -> Ruling:
 def _months(count: float | None, language: str) -> str:
     if count is None:
         return ""
-    number = f"{count:g}".replace(".", "," if language == "es" else ".")
+    number = f"{round(count, 1):g}".replace(".", "," if language == "es" else ".")
     word = ("mes", "meses") if language == "es" else ("month", "months")
-    return f"{number} {word[count != 1]}"
+    return f"{number} {word[number != '1']}"
 
 
 def text_of(unit: str, day: date) -> str | None:

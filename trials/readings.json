@@ -19,7 +19,7 @@
   "owner/o3": [{"kind": "adjustment", "words": "cada seis meses según la variación del índice de precios al consumidor", "every_months": 6, "how": "other_index"}],
   "owner/o4": [{"kind": "deposit", "words": "un mes de alquiler como depósito", "months": 1, "gives_back": "updated", "days_to_give_back": 0}],
   "owner/o5": [{"kind": "expenses", "words": "Las extraordinarias también quedan a su cargo", "extraordinary": true}],
-  "owner/o6": [{"kind": "early_exit", "words": "un mes y medio de alquiler si se va durante el primer año", "forbidden": false, "fee_months": 1.5, "notice_days": 30}],
+  "owner/o6": [{"kind": "early_exit", "words": "un mes y medio de alquiler si se va durante el primer año", "forbidden": false, "fee_months": 1.5, "same_fee_always": false, "notice_days": 30}],
   "owner/o7": [
     {"kind": "payment_demand", "words": "diez días corridos para pagar antes de iniciar el desalojo", "no_demand": false, "days": 10},
     {"kind": "arrears", "words": "debe dos meses", "unpaid_months": 2}

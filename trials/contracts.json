@@ -9,6 +9,7 @@
     "landlord": "Altos del Sauce Propiedades S.A.",
     "tenant": "Renata Ibarguren",
     "business": true,
+    "adhesion": true,
     "months": 24,
     "clauses": [
       {"id": "a1", "head": "PRIMERA. Plazo.", "text": "El plazo de la locación se fija en veinticuatro (24) meses, contados desde la firma del presente contrato.",
@@ -35,12 +36,13 @@
     "id": "owner",
     "title": {"es": "El de la dueña", "en": "The owner's"},
     "about": {
-      "es": "Una jubilada alquila su único departamento y copió un modelo de internet.",
-      "en": "A retired woman lets her only flat and copied a form from the internet."
+      "es": "Una jubilada alquila su único departamento. Copió un modelo de internet y el inquilino lo firmó sin cambios.",
+      "en": "A retired woman lets her only flat. She copied a form from the internet and the tenant signed it unchanged."
     },
     "landlord": "Elvira Montes de Oca",
     "tenant": "Joaquín Saldívar",
     "business": false,
+    "adhesion": true,
     "months": 36,
     "clauses": [
       {"id": "o1", "head": "1. Plazo.", "text": "El contrato dura tres años a partir de hoy.",
@@ -71,6 +73,7 @@
     "landlord": "Baltasar Quiroga",
     "tenant": "Milagros Arce",
     "business": false,
+    "adhesion": false,
     "months": 12,
     "clauses": [
       {"id": "u1", "head": "Artículo 1.", "text": "La locación se conviene por el término de doce meses, con destino a vivienda permanente de la locataria.",

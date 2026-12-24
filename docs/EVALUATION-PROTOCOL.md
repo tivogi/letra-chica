@@ -1,6 +1,6 @@
 # How this is measured
 
-Written and committed before the exam exists. The commit history shows the order.
+Written and committed before the exam exists. The commit history gives the order, but it does not prove it: whoever has a repository can write its history, and two of those commits are one second apart. What can be checked is that the exam, its key and the table that sits it are each in one exact commit.
 
 ## The question
 
@@ -10,7 +10,7 @@ Someone signs a rental contract for a home on a given day. Is this clause void, 
 
 Not the author of the system. An outside examiner writes 60 clauses and answers each one for five dates, reading only [the law by date](../exam/lawbook.md). A second examiner answers the same clauses without seeing those answers. They do not see the rules, the prompts or the code of this project.
 
-**Both examiners are AI agents, not lawyers.** This measures agreement with a careful reading of the statutes. It does not measure what a court would say. A lawyer has not reviewed the answers, and the report has to say it next to the headline.
+**Both examiners are AI agents, not lawyers:** two separate sessions of Claude Opus 5.6, the model that also helped to write the rules. That they agree says less than if they were two different models or two people. This measures agreement with a careful reading of the statutes. It does not measure what a court would say. A lawyer has not reviewed the answers, and the report has to say it next to the headline.
 
 - The key is what both say. Where they differ, a third examiner reads both reasons and decides. How often they differ is published with Cohen's kappa.
 - The examiners also mark which articles support each answer.
@@ -39,6 +39,7 @@ The contract is signed, and the argument happens, on that day. New laws and runn
 | System | What it is |
 |---|---|
 | Always the commonest answer | The floor |
+| The commonest answer of each date | A higher floor: the law of the day alone says a lot |
 | Model alone | One question, without the law |
 | Model with the law | One question, with the articles a search finds for that day |
 | Model with the right articles | The same, with the articles of the key: the best a search could do |
@@ -52,7 +53,7 @@ All of them but the last rival use the same local model, `qwen2.5:7b-instruct` i
 ## Measures
 
 1. **Headline: right answers** over the 300 pairs of clause and date, with a 95% interval drawing whole clauses.
-2. **Void clauses missed**, and lawful clauses called void.
+2. **Void clauses missed**, and lawful clauses called void. Also how many are right for each of the three answers, because most of the key is not "disputed" and a system could ignore it.
 3. **Every date right:** share of clauses with the five answers right.
 4. **Supported:** of the answers that are right, how many cite an article that the key also cites.
 5. **Reading:** how often the model understands what the clause is about.
@@ -88,4 +89,28 @@ On a rented graphics card in Google Colab, with the notebook in `cloud/`. The sa
 
 ## Changes after the notebook was closed, before its results were seen
 
-The notebook carries commit `cfa1ad5`. Later the table of rules learned to say that only a part of a clause falls, and one explanation was split in two. **No ruling changed:** the 2,874 cases of `web/tests/rulings.json` give the same answer and the same article with both tables.
+The notebook carries commit `cfa1ad5`. That commit has the tag `exam-sat-here`, and **the headline will be the number of its table**, whatever it is.
+
+Later the table learned to say that only a part of a clause falls, and one explanation was split in two. No ruling changed with that.
+
+## The review, and a second look
+
+After the notebook was closed and before its results were seen, two AI reviewers who had not worked on the project read it: one as a lawyer, the other as a designer. The first one checked the rules against the statutes and found mistakes. These were corrected:
+
+| What | Before | Now |
+|---|---|---|
+| Leaving early pays a percentage of what is left | No objection | Void when it goes over the months that the law allows (until December 2023) |
+| Giving up claims, said in general | No objection | Disputed: article 944 forbids giving up rights in general and in advance |
+| The owner can end the contract whenever they want, since December 2023 | No objection | Disputed: article 1219 accepts causes written in the contract, but it is about breaches by the tenant |
+| A stay of more than three months called temporary | Void | Disputed: the owner can prove that it was |
+| The owner refuses to take the keys back, before 2020 | No objection | Disputed |
+| Waivers in a text that one side wrote and the other only signed | Not asked | Disputed (articles 984 and 988) |
+| Banning people by origin, sex, religion or the like | Not asked | Void (Law 23.592) |
+
+On the 2,874 cases that compared both languages, 80 give another answer. The advice was also rewritten for somebody who already signed, and where the clause does not say enough, the table now says so instead of answering.
+
+So there will be two numbers. The first one is of the frozen table. The second one, the corrected table over the same recorded readings, is **a second look** and is labelled like that.
+
+What the author knows about the exam, for judging that second number: besides the 15 clauses of the list above, the reviewer read the exam and mentioned two questions (q10, on the first date, and q23) and an estimate, that with a perfect reading the frozen table would get about 281 of 300. The corrections come from the statutes, not from those questions, but nobody can prove it.
+
+One more thing that the reviewer found: two of the word patterns that help to read a clause (`irse` and `aunque … avise`) were added after the key existed. They were written with the practice clauses.

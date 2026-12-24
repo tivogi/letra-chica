@@ -1,7 +1,8 @@
 /** Under the case: how it decides, what it does not do and how often it is right. */
-import type { Book, Exam } from './book.ts'
-import { copy, fill, longDate, number, systems } from './copy.ts'
-import type { Language } from './rules.ts'
+import { article, type Book, type Exam, passageOn, sewn } from './book.ts'
+import { copy, dayBefore, fill, longDate, marks, number, systems } from './copy.ts'
+import { type Language, verdict } from './rules.ts'
+import { sign } from './stamp.ts'
 
 const REPO: string | undefined = import.meta.env.VITE_REPO
 
@@ -9,16 +10,36 @@ export function more(book: Book, l: Language): string {
   const t = copy[l]
   const rules = Object.values(book.kinds).reduce((n, k) => n + k.rules.length, 0)
   const steps = book.recorded ? t.how_steps : [t.by_hand, ...t.how_steps.slice(1)]
+  const shown = example(book, l)
   return `${book.exam ? exam(book.exam, l) : ''}
-  <section class="how"><h2>${t.how}</h2><ol>${steps.map(([head, body]) => `<li><h3>${head}</h3><p>${fill(body!, { rules })}</p></li>`).join('')}</ol></section>
+  <section class="how"><h2>${t.how}</h2><ol>${steps.map(([head, body], i) => `<li><h3>${head}</h3><p>${fill(body!, { rules })}</p>${shown[i]}</li>`).join('')}</ol></section>
   <section class="limits"><h2>${t.limits}</h2><ul>${t.limits_list.map((x) => `<li>${x}</li>`).join('')}</ul></section>`
+}
+
+/** The same three steps with one clause: the deposit of the contract that looks normal, in June 2021. */
+function example(book: Book, l: Language): [string, string, string] {
+  const t = copy[l].example
+  const day = book.days.B
+  const clause = book.contracts[0]!.clauses.find((c) => c.points[0]!.kind === 'deposit')!
+  const [point] = clause.points as [(typeof clause.points)[0]]
+  const v = verdict(book, [point], { day, years: 1, business: false, adhesion: false })!
+  const { rule, units } = v.judged[0]
+  const law = passageOn(book, units[0]!, day)!
+  const words = sewn(law, v.judged[0], l)
+  const until = fill(t.until, { from: longDate(rule.from, l), to: longDate(dayBefore(rule.to!), l) })
+  const line = [[t.kind, book.kinds[point.kind]!.title[l]], [t.from, until], [t.when, t.over], [t.then, `${sign(v.mark)} ${marks[l][v.mark]}`], [t.by, article(law.unit, l)]]
+  return [
+    `<p class="typed" lang="es">${clause.text.replace(point.words!, `<b class="seam">${point.words}</b>`)}</p><p class="hand">${book.kinds[point.kind]!.title[l]}: ${t.asks}.</p>`,
+    `<dl class="line">${line.map(([k, x]) => `<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}</dl>`,
+    `<p class="cited"><span class="gap">[…]</span> <b class="seam">${words}</b> <span class="gap">[…]</span></p>`,
+  ]
 }
 
 export function foot(book: Book, l: Language): string {
   const t = copy[l]
   const infoleg = '<a href="https://www.infoleg.gob.ar" target="_blank" rel="noreferrer">InfoLEG</a>'
-  const repo = REPO ? `<a href="${REPO}">${t.repo}</a>` : t.repo
-  return `<p>${fill(t.sources, { infoleg, date: longDate(book.checked, l), repo })} ${t.made}</p>`
+  const code = REPO ? `${fill(t.code, { repo: `<a href="${REPO}">${t.repo}</a>` })} ` : ''
+  return `<p>${t.made}</p><p>${fill(t.sources, { infoleg, date: longDate(book.checked, l) })} ${code}</p>`
 }
 
 function exam(e: Exam, l: Language): string {

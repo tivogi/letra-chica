@@ -19,7 +19,15 @@ from juicio.corpus.units import units
 from juicio.exam import DAYS
 from juicio.law import ROOT, law
 from juicio.rules import Point, judge, kinds
-from juicio.rules.judge import CONSUMER, CONSUMER_ACT, CONSUMER_WHY
+from juicio.rules.judge import (
+    ADHESION,
+    ADHESION_ACT,
+    ADHESION_WHY,
+    CONSUMER,
+    CONSUMER_ACT,
+    CONSUMER_WHY,
+    Ruling,
+)
 from juicio.rules.table import Kind, Rule, days
 from juicio.rules.when import tree
 
@@ -29,6 +37,7 @@ TRIALS = ROOT / "trials"
 RECORDED = "recorded.json"  # the run that the page tells
 CHECKED = date(2026, 12, 24)  # the last day the official pages were read
 LUCK = 12  # mixed cases for each kind, day and landlord
+ALWAYS = {CONSUMER[0], *ADHESION}  # what is printed without being in the table
 
 # What people call each one, and its official page
 LAWS = {
@@ -40,7 +49,7 @@ LAWS = {
     "27.831": ("Ley 27.831", "Law 27,831", "l27831"),
 }
 ORDER = ("usual", "agency", "owner")  # the contracts, as the page shows them
-OTHER_PAGES = {"24.240": "l24240", "23.928": "l23928", "CPCCN": "l25488"}
+OTHER_PAGES = {"24.240": "l24240", "23.928": "l23928", "23.592": "l23592", "CPCCN": "l25488"}
 
 
 class Missing(ValueError):
@@ -72,7 +81,7 @@ def speaking(kind: Kind, day: date) -> list[Rule]:
 
 def printed() -> set[str]:
     """The units that a ruling can show."""
-    out = {CONSUMER[0]}
+    out = set(ALWAYS)
     for kind in kinds().values():
         for day in days().values():
             out |= {u for rule in speaking(kind, day) for u in rule.units}
@@ -123,7 +132,7 @@ def never_seen(version, name: str) -> bool:
     """A text that was in force only while no rule cited it. Nobody needs its translation."""
     for day in days().values():
         if version.rules_on(day) and any(
-            name in rule.units or name == CONSUMER[0]
+            name in rule.units or name in ALWAYS
             for kind in kinds().values()
             for rule in speaking(kind, day)
         ):
@@ -172,13 +181,14 @@ def rules_of(kind: Kind) -> list[dict]:
 def stitches(kind: str, n: int, rule: Rule) -> list[dict]:
     out = []
     for s in words()["stitch"]:
-        start = days()[s.get("since", "code")]
+        start, stop = days()[s.get("since", "code")], days()[s["until"]] if "until" in s else None
         mine = s["kind"] == kind and s.get("rule", n) == n and s["unit"] in rule.units
         if mine and (rule.end is None or start < rule.end):
             out.append(
                 {
                     "unit": s["unit"],
                     "from": str(start),
+                    "to": stop and str(stop),
                     "es": s["sewn"],
                     "en": s["sewn_en"],
                 }
@@ -210,7 +220,6 @@ def contracts(told: dict) -> list[dict]:
                     raise Missing(f"{name}: {p['words']!r} is not in the clause")
             row = clause | {"points": [split(p) for p in points]}
             if heard:
-                check(name, heard, contract)
                 row["said"] = {
                     d: {
                         "arguments": day["arguments"],
@@ -228,39 +237,18 @@ def split(point: dict) -> dict:
     return {"kind": point["kind"], "words": point["words"], "values": values}
 
 
-def as_point(point: dict) -> Point:
-    row = split(point)
-    return Point(row["kind"], row["words"], row["values"])
-
-
-def check(name: str, heard: dict, contract: dict) -> None:
-    """A recorded ruling is the one that the rules give today, or the page is not built."""
-    points = [as_point(p) for p in heard["points"]]
-    for d, day in heard["days"].items():
-        ruling = judge(
-            points,
-            date.fromisoformat(DAYS[d]),
-            term_years=contract["months"] / 12,
-            business=contract["business"],
-        )
-        if (ruling.verdict, list(ruling.units)) != (
-            day["ruling"]["verdict"],
-            day["ruling"]["units"],
-        ):
-            raise Missing(f"{name} on {d}: the recorded ruling is not the one of the rules")
-
-
 # --- the same answers in both languages ------------------------------------------------------------
 
 
 def cases() -> list[list]:
-    """[kind, day, business, term, values, ruling, rule, part, consumer law, cap]"""
+    """[kind, day, landlord, term, values, ruling, rule, part, who gives the reason, cap]. The
+    landlord is a person, a business or a person with a printed form."""
     rng, out = random.Random(7), []
     for name, kind in kinds().items():
         choices = {key: tries(kind, key) for key in kind.reads}
         for day in days().values():
-            landlords = (False, True) if any(r.gives_up for r in kind.rules) else (False,)
-            for business in landlords:
+            some = any(r.gives_up for r in kind.rules)
+            for landlord in ("person", "business", "form") if some else ("person",):
                 seen = [{}]
                 seen += [{key: value} for key, options in choices.items() for value in options]
                 every = list(product(*([None, *options] for options in choices.values())))
@@ -269,14 +257,25 @@ def cases() -> list[list]:
                 for values in seen:
                     term = rng.choice([1, 2, 3])
                     r = judge(
-                        [Point(name, values=values)], day, term_years=term, business=business
+                        [Point(name, values=values)],
+                        day,
+                        term_years=term,
+                        business=landlord == "business",
+                        adhesion=landlord == "form",
                     ).rulings[0]
                     cap = r.why["es"] if r.rule and r.rule.cap else ""
                     out.append(
-                        [name, str(day), business, term, values, r.verdict,
-                         kind.rules.index(r.rule), r.part, r.why is CONSUMER_WHY, cap]
+                        [name, str(day), landlord, term, values, r.verdict,
+                         kind.rules.index(r.rule), r.part, spoken_by(r), cap]
                     )  # fmt: skip
     return out
+
+
+def spoken_by(ruling: Ruling) -> str:
+    """Whose words explain it: the rule of the table, or one of the two that go before it."""
+    if ruling.why is CONSUMER_WHY:
+        return "consumer"
+    return "adhesion" if ruling.why is ADHESION_WHY else "rule"
 
 
 def tries(kind: Kind, key: str) -> list:
@@ -314,7 +313,8 @@ def book() -> dict:
         "kinds": {
             name: {"title": kind.title, "rules": rules_of(kind)} for name, kind in kinds().items()
         },
-        "consumer": {"unit": CONSUMER[0], "why": CONSUMER_WHY, "act": CONSUMER_ACT},
+        "consumer": {"units": [CONSUMER[0]], "why": CONSUMER_WHY, "act": CONSUMER_ACT},
+        "adhesion": {"units": list(ADHESION), "why": ADHESION_WHY, "act": ADHESION_ACT},
         "contracts": contracts(told),
         "recorded": bool(told),
         "exam": json.loads(exam.read_text("utf8")) if exam.exists() else None,

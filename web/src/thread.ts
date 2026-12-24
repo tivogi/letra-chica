@@ -5,14 +5,16 @@
 const PASS = 15 // from one stitch to the next
 const LONG = 9.5
 const STITCH = 13 // ms each
+const SEAM = 260 // ms at most for the stitches of one end
 const CROSS = 460
 const FALL = 170
 
 interface Place {
   /** One box for each line of the sewn words. */
   lines: DOMRect[]
-  /** The paper they are printed on. */
+  /** The paper they are printed on, and where its text begins and ends. */
   paper: DOMRect
+  text: [number, number]
 }
 const NS = 'http://www.w3.org/2000/svg'
 const make = (name: string, attributes: Record<string, string | number>) => {
@@ -30,7 +32,13 @@ export function place(words: Element, paper: Element): Place {
     if (last && Math.abs(last.bottom - r.bottom) < 4) lines[lines.length - 1] = new DOMRect(last.x, last.y, r.right - last.x, last.height)
     else lines.push(r)
   }
-  return { lines, paper: paper.getBoundingClientRect() }
+  return { lines, ...edges(paper) }
+}
+
+export function edges(paper: Element): Pick<Place, 'paper' | 'text'> {
+  const box = paper.getBoundingClientRect()
+  const { paddingLeft, paddingRight } = getComputedStyle(paper)
+  return { paper: box, text: [box.left + Number.parseFloat(paddingLeft), box.right - Number.parseFloat(paddingRight)] }
 }
 
 function stitches(lines: DOMRect[], dx: number, dy: number): SVGElement[] {
@@ -54,6 +62,8 @@ export class Thread {
   private first: SVGElement[] = []
   private second: SVGElement[] = []
   private loose: SVGElement[] = []
+  /** The first time it is worth watching. After that, it is in the way. */
+  private pace = 1
 
   constructor(svg: SVGSVGElement) {
     this.svg = svg
@@ -73,8 +83,10 @@ export class Thread {
       const [a, b] = [from.lines.at(-1)!, to.lines[0]!]
       const [y1, y2] = [a.bottom - box.y + 1.5, b.bottom - box.y + 1.5]
       const edge1 = from.paper.right - box.x
-      const [edge2, x2] = wide ? [to.paper.left - box.x, b.left - box.x] : [to.paper.right - box.x, b.right - box.x]
-      const x1 = a.right - box.x
+      const edge2 = (wide ? to.paper.left : to.paper.right) - box.x
+      // Behind the paper it only shows through in the margins: under the text it would strike it out.
+      const x1 = Math.max(a.right, from.text[1]) - box.x
+      const x2 = (wide ? Math.min(b.left, to.text[0]) : Math.max(b.right, to.text[1])) - box.x
       let across: string
       if (wide) {
         const gap = edge2 - edge1
@@ -94,31 +106,34 @@ export class Thread {
     this.svg.append(...this.loose, ...this.first, ...this.second)
   }
 
-  /** Returns when the stamp may fall. */
+  /** Returns when the stamp has fallen and the paper is still again. */
   async sew(stamp: Element | null, paper: Element): Promise<void> {
     for (const a of document.getAnimations()) if (a.id === 'sew') a.cancel()
     const go = (e: Element, frames: Keyframe[], delay: number, duration: number, easing = 'linear') =>
       e.animate(frames, { delay, duration, easing, fill: 'backwards', id: 'sew' })
-    let t = 140
+    let t = 100 * this.pace
     const sewn = (all: SVGElement[]) => {
-      for (const s of all) go(s, [{ opacity: 0 }, { opacity: 1 }], (t += STITCH), 40)
+      const step = Math.min(STITCH, SEAM / all.length) * this.pace
+      for (const s of all) go(s, [{ opacity: 0 }, { opacity: 1 }], (t += step), 40)
     }
     sewn(this.first)
     if (this.loose.length) {
       const draw = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }]
       const [out, shade, yarn, twist, back] = this.loose as [SVGElement, SVGElement, SVGElement, SVGElement, SVGElement]
+      const cross = CROSS * this.pace
       go(out, draw, t, 90)
-      for (const e of [shade, yarn]) go(e, draw, t + 80, CROSS, 'cubic-bezier(.6,.05,.3,1)')
-      go(twist, [{ opacity: 0 }, { opacity: 0, offset: 0.9 }, { opacity: 1 }], t + 80, CROSS)
-      go(back, draw, t + 60 + CROSS, 90)
-      t += CROSS + 140
+      for (const e of [shade, yarn]) go(e, draw, t + 80, cross, 'cubic-bezier(.6,.05,.3,1)')
+      go(twist, [{ opacity: 0 }, { opacity: 0, offset: 0.9 }, { opacity: 1 }], t + 80, cross)
+      go(back, draw, t + 60 + cross, 90)
+      t += cross + 100
       sewn(this.second)
     }
+    this.pace = 0.6
     if (!stamp) return
     const letters = stamp.querySelector('.letters') ?? stamp
     const fall = go(stamp, [{ opacity: 0, transform: 'scale(1.75)' }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: 'none' }], t + 60, FALL, 'cubic-bezier(.5,0,.9,.5)')
     go(letters, [{ opacity: 0.55 }, { opacity: 1 }], t + 60 + FALL, 220)
-    go(paper, [{ transform: 'translateY(0)' }, { transform: 'translateY(3px)' }, { transform: 'translateY(0)' }], t + 60 + FALL, 160, 'ease-out')
-    await fall.finished.catch(() => undefined)
+    const shake = go(paper, [{ transform: 'translateY(0)' }, { transform: 'translateY(3px)' }, { transform: 'translateY(0)' }], t + 60 + FALL, 160, 'ease-out')
+    await Promise.all([fall, shake].map((a) => a.finished.catch(() => undefined)))
   }
 }

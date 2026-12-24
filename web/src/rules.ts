@@ -17,11 +17,18 @@ export interface Rule {
   cap?: Condition
   part?: Condition
   gives_up?: true
-  sewn?: { unit: string; from: string; es: string; en: string }[]
+  sewn?: { unit: string; from: string; to: string | null; es: string; en: string }[]
+}
+interface Before {
+  units: string[]
+  why: Both
+  act: Both
 }
 export interface Rules {
   kinds: Record<string, { title: Both; rules: Rule[] }>
-  consumer: { unit: string; why: Both; act: Both }
+  /** Two laws that go before the table when a clause gives up a right. */
+  consumer: Before
+  adhesion: Before
 }
 export interface Point {
   kind: string
@@ -32,6 +39,8 @@ export interface Case {
   day: string
   years: number
   business: boolean
+  /** The tenant could only sign a text that was already written. */
+  adhesion: boolean
 }
 export interface Judged {
   point: Point
@@ -54,6 +63,8 @@ const COMPARE: Record<string, (a: never, b: never) => boolean> = {
   in: (a, b) => (b as Value[]).includes(a),
 }
 
+const SUM: Record<string, (a: number, b: number) => number> = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b }
+
 /** A comparison with something that the clause does not say is never true. */
 export function work(node: Condition, values: Values): Worked {
   if (!Array.isArray(node)) return node
@@ -75,9 +86,10 @@ export function work(node: Condition, values: Values): Worked {
       return known.length ? Math[sign](...known) : null
     }
   }
-  const compare = COMPARE[sign]
-  if (!compare) throw new Error(`nobody knows the sign ${sign}`)
+  const [compare, sum] = [COMPARE[sign], SUM[sign]]
+  if (!compare && !sum) throw new Error(`nobody knows the sign ${sign}`)
   const [a, b] = parts.map((p) => work(p, values))
+  if (!compare) return typeof a === 'number' && typeof b === 'number' ? sum!(a, b) : null
   return a !== null && b !== null && compare(a as never, b as never)
 }
 const truth = (v: Worked) => Boolean(v)
@@ -88,8 +100,12 @@ export function judge(book: Rules, point: Point, at: Case): Judged {
     if (at.day < rule.from || (rule.to !== null && at.day >= rule.to)) continue
     if (rule.when !== undefined && !truth(work(rule.when, values))) continue
     if (at.business && rule.gives_up && rule.ruling !== 'void') {
-      const { unit, why, act } = book.consumer
-      return { point, rule, ruling: 'void', part: false, units: [unit, ...rule.units], why, act }
+      const { units, why, act } = book.consumer
+      return { point, rule, ruling: 'void', part: false, units: [...units, ...rule.units], why, act }
+    }
+    if (at.adhesion && rule.gives_up && rule.ruling === 'stands') {
+      const { units, why, act } = book.adhesion
+      return { point, rule, ruling: 'disputed', part: false, units: [...units, ...rule.units], why, act }
     }
     const cap = rule.cap === undefined ? null : (work(rule.cap, values) as number | null)
     const why = { es: rule.why.es.replace('{cap}', months(cap, 'es')), en: rule.why.en.replace('{cap}', months(cap, 'en')) }
@@ -102,7 +118,8 @@ function months(n: number | null, l: Language): string {
   if (n === null) return ''
   const one = l === 'es' ? 'mes' : 'month'
   const many = l === 'es' ? 'meses' : 'months'
-  return `${String(n).replace('.', l === 'es' ? ',' : '.')} ${n === 1 ? one : many}`
+  const short = String(Math.round(n * 10) / 10)
+  return `${short.replace('.', l === 'es' ? ',' : '.')} ${short === '1' ? one : many}`
 }
 
 /** What is stamped: the clause is as good as its worst part. */

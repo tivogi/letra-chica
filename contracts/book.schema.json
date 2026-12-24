@@ -4,7 +4,7 @@
   "description": "Everything the page shows. Written by `python -m juicio.page.build`, read by `web/src`.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["checked", "days", "laws", "passages", "kinds", "consumer", "contracts", "recorded", "exam"],
+  "required": ["checked", "days", "laws", "passages", "kinds", "consumer", "adhesion", "contracts", "recorded", "exam"],
   "properties": {
     "checked": { "$ref": "#/$defs/day", "description": "The last day the official pages were read" },
     "days": { "type": "object", "additionalProperties": { "$ref": "#/$defs/day" }, "minProperties": 5, "maxProperties": 5 },
@@ -42,11 +42,8 @@
         "properties": { "title": { "$ref": "#/$defs/both" }, "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } } }
       }
     },
-    "consumer": {
-      "description": "What happens to a right given up when the landlord is a business",
-      "type": "object", "additionalProperties": false, "required": ["unit", "why", "act"],
-      "properties": { "unit": { "$ref": "#/$defs/unit" }, "why": { "$ref": "#/$defs/both" }, "act": { "$ref": "#/$defs/both" } }
-    },
+    "consumer": { "$ref": "#/$defs/before", "description": "What happens to a right given up when the landlord is a business" },
+    "adhesion": { "$ref": "#/$defs/before", "description": "The same between private people, when the tenant could only sign a text already written" },
     "contracts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/contract" } },
     "recorded": { "type": "boolean", "description": "Whether a model read these clauses. If not, they were read by hand and nobody argued" },
     "exam": { "type": ["object", "null"], "description": "docs/evaluation.json, or null until the exam was run" }
@@ -60,11 +57,15 @@
       "type": "object", "additionalProperties": false, "required": ["es", "en"],
       "properties": { "es": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
     },
+    "before": {
+      "type": "object", "additionalProperties": false, "required": ["units", "why", "act"],
+      "properties": { "units": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unit" } }, "why": { "$ref": "#/$defs/both" }, "act": { "$ref": "#/$defs/both" } }
+    },
     "condition": {
       "description": "Nested lists: [\">\", [\"the\", \"months\"], 1]",
       "oneOf": [
         { "type": ["number", "string"] },
-        { "type": "array", "minItems": 2, "prefixItems": [{ "enum": ["the", "list", "and", "or", "not", ">", ">=", "<", "<=", "==", "!=", "in", "max", "min"] }], "items": { "$ref": "#/$defs/condition" } }
+        { "type": "array", "minItems": 2, "prefixItems": [{ "enum": ["the", "list", "and", "or", "not", ">", ">=", "<", "<=", "==", "!=", "in", "max", "min", "+", "-", "*", "/"] }], "items": { "$ref": "#/$defs/condition" } }
       ]
     },
     "rule": {
@@ -83,18 +84,18 @@
         "sewn": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["unit", "from", "es", "en"],
-            "properties": { "unit": { "$ref": "#/$defs/unit" }, "from": { "$ref": "#/$defs/day" }, "es": { "type": "string" }, "en": { "type": "string" } }
+            "type": "object", "additionalProperties": false, "required": ["unit", "from", "to", "es", "en"],
+            "properties": { "unit": { "$ref": "#/$defs/unit" }, "from": { "$ref": "#/$defs/day" }, "to": { "oneOf": [{ "$ref": "#/$defs/day" }, { "type": "null" }] }, "es": { "type": "string" }, "en": { "type": "string" } }
           }
         }
       }
     },
     "contract": {
       "type": "object", "additionalProperties": false,
-      "required": ["id", "title", "about", "landlord", "tenant", "business", "months", "clauses"],
+      "required": ["id", "title", "about", "landlord", "tenant", "business", "adhesion", "months", "clauses"],
       "properties": {
         "id": { "type": "string" }, "title": { "$ref": "#/$defs/both" }, "about": { "$ref": "#/$defs/both" },
-        "landlord": { "type": "string" }, "tenant": { "type": "string" }, "business": { "type": "boolean" }, "months": { "type": "integer" },
+        "landlord": { "type": "string" }, "tenant": { "type": "string" }, "business": { "type": "boolean" }, "adhesion": { "type": "boolean", "description": "The tenant could only sign a text already written" }, "months": { "type": "integer" },
         "clauses": {
           "type": "array", "minItems": 1,
           "items": {

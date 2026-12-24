@@ -60,6 +60,16 @@
 "Efecto vinculante" = "Binding effect"
 "Carácter de las normas legales" = "Nature of the legal rules"
 "Desocupación inmediata" = "Immediate vacating"
+"Renuncia" = "Giving up the law"
+"Caracteres" = "Giving up a right"
+"Dispensa anticipada de la responsabilidad" = "Freeing someone in advance from liability"
+"Actos discriminatorios" = "Acts of discrimination"
+"Personas incapaces de ejercicio" = "People without full legal capacity"
+"Mora del deudor" = "Default"
+"Casos en que procede" = "When a payment can be deposited in court"
+"Exclusión convencional" = "Agreeing not to set debts off"
+"Definición" = "What a standard-form contract is"
+"Cláusulas abusivas" = "Unfair terms in standard forms"
 
 [[passage]]
 unit = "1189.b"
@@ -177,14 +187,14 @@ sewn_en = "the legal minimum of two years"
 unit = "1198.1"
 since = "27.551"
 sewn = "el plazo mínimo legal de tres (3) años"
-en = "The rental of a property, whatever its use, if it does not state a longer fixed term, is considered made for the legal minimum of three (3) years, except in the cases of article 1,199. The tenant may waive this term if they already have the property."
+en = "The rental of a property, whatever its use, if it does not state a longer fixed term, is considered made for the legal minimum of three (3) years, except in the cases of article 1199. The tenant may waive this term if they already have the property."
 sewn_en = "the legal minimum of three (3) years"
 
 [[passage]]
 unit = "1198.1"
 since = "27.737"
 sewn = "el plazo mínimo legal de tres (3) años"
-en = "The rental of a property, whatever its use, if it does not state a longer fixed term, is considered made for the legal minimum of three (3) years, except in the cases of article 1,199."
+en = "The rental of a property, whatever its use, if it does not state a longer fixed term, is considered made for the legal minimum of three (3) years, except in the cases of article 1199."
 sewn_en = "the legal minimum of three (3) years"
 
 [[passage]]
@@ -721,6 +731,97 @@ sewn_en = "on a sworn undertaking"
 
 # --- other places for the thread -----------------------------------------------------------------
 
+[[passage]]
+unit = "13.1"
+since = "code"
+sewn = "Está prohibida la renuncia general de las leyes"
+en = "Giving up the laws in general is forbidden."
+sewn_en = "Giving up the laws in general is forbidden"
+
+[[passage]]
+unit = "24.b"
+since = "code"
+sewn = "la persona que no cuenta con la edad y grado de madurez suficiente"
+en = "The following cannot exercise their rights by themselves: a person who is not old or mature enough, as set out in Section 2 of this Chapter;"
+sewn_en = "a person who is not old or mature enough"
+
+[[passage]]
+unit = "886.4"
+since = "code"
+sewn = "se rehúsa injustificadamente a recibirlo"
+en = "The creditor is in default if the debtor makes an offer of payment as article 867 says and the creditor refuses to receive it without a good reason."
+sewn_en = "refuses to receive it without a good reason"
+
+[[passage]]
+unit = "904.a"
+since = "code"
+sewn = "el acreedor fue constituido en mora"
+en = "Payment into court is possible when: the creditor was put in default;"
+sewn_en = "the creditor was put in default"
+
+[[passage]]
+unit = "929.1"
+since = "code"
+sewn = "puede ser excluida convencionalmente"
+en = "Set-off can be ruled out by agreement."
+sewn_en = "can be ruled out by agreement"
+
+[[passage]]
+unit = "944.1"
+since = "code"
+sewn = "cuando la renuncia no está prohibida"
+en = "Anyone may give up the rights that the law gives them when giving them up is not forbidden and only affects private interests."
+sewn_en = "when giving them up is not forbidden"
+
+[[passage]]
+unit = "944.2"
+since = "code"
+sewn = "No se admite la renuncia anticipada de las defensas"
+en = "Giving up in advance the defences that could be used in court is not allowed."
+sewn_en = "Giving up in advance the defences"
+
+[[passage]]
+unit = "984.1"
+since = "code"
+sewn = "sin que el adherente haya participado en su redacción"
+en = "A standard-form contract is one in which one of the parties adheres to general terms set by one side alone, by the other party or by a third person, without having taken part in writing them."
+sewn_en = "without having taken part in writing them"
+
+[[passage]]
+unit = "988.b"
+since = "code"
+sewn = "las que importan renuncia o restricción a los derechos del adherente"
+en = "In the contracts of this section, the following must be taken as not written: those that give up or restrict the rights of the adhering party, or widen rights of the party that set the terms which come from default rules;"
+sewn_en = "those that give up or restrict the rights of the adhering party"
+
+[[passage]]
+unit = "1198.2"
+since = "70/2023"
+sewn = "será de dos (2) años"
+en = "If no length was set, (i) in temporary rentals the customs of the place where the property is will apply, (ii) in rentals for a permanent home, furnished or not, it will be two (2) years and (iii) for other uses it will be three (3) years."
+sewn_en = "it will be two (2) years"
+
+[[passage]]
+unit = "1743.1"
+since = "code"
+sewn = "o son abusivas"
+en = "Clauses that remove or limit the duty to compensate are invalid when they affect rights that cannot be given up, go against good faith, good customs or mandatory laws, or are unfair."
+sewn_en = "or are unfair"
+
+[[passage]]
+unit = "23.592/1.1"
+since = "code"
+sewn = "dejar sin efecto el acto discriminatorio"
+en = "Whoever arbitrarily prevents, obstructs, restricts or in any way impairs the full exercise, on equal terms, of the fundamental rights and guarantees recognised in the National Constitution will be bound, at the request of the person harmed, to set aside the discriminatory act or stop it, and to repair the moral and material harm caused."
+sewn_en = "set aside the discriminatory act"
+
+[[passage]]
+unit = "23.592/1.2"
+since = "code"
+sewn = "raza, religión, nacionalidad"
+en = "For the purposes of this article, special consideration will be given to discriminatory acts or omissions based on reasons such as race, religion, nationality, ideology, political or trade union opinion, sex, economic position, social condition or physical features."
+sewn_en = "race, religion, nationality"
+
 [[stitch]]  # the third rule of deposits is about how it is returned, not about how much
 kind = "deposit"
 rule = 3
@@ -730,10 +831,101 @@ sewn_en = "a sum equal to the rent of the last month"
 
 [[stitch]]
 kind = "early_exit"
-rule = 2
+rule = 4
 unit = "1221.a"
 sewn = "no corresponde el pago de indemnización alguna"
 sewn_en = "no compensation is due"
+
+[[stitch]]
+kind = "early_exit"
+rule = 2
+unit = "1221.a"
+until = "27.551"
+sewn = "la de un mes si la opción se ejercita transcurrido dicho lapso"
+sewn_en = "one month if they leave after that"
+
+[[stitch]]
+kind = "early_exit"
+rule = 2
+unit = "1221.a"
+since = "27.551"
+sewn = "la de un (1) mes si la opción se ejercita transcurrido dicho lapso"
+sewn_en = "one (1) month if they leave after that"
+
+[[stitch]]
+kind = "early_exit"
+rule = 3
+unit = "1221.a"
+until = "27.551"
+sewn = "la suma equivalente a un mes y medio de alquiler"
+sewn_en = "compensation equal to a month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 3
+unit = "1221.a"
+since = "27.551"
+until = "27.737"
+sewn = "la suma equivalente a un (1) mes y medio de alquiler"
+sewn_en = "compensation equal to one (1) month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 3
+unit = "1221.a"
+since = "27.737"
+sewn = "la suma equivalente a un mes y medio"
+sewn_en = "compensation equal to a month and a half"
+
+[[stitch]]
+kind = "early_exit"
+rule = 5
+unit = "1221.a"
+until = "27.551"
+sewn = "la suma equivalente a un mes y medio de alquiler"
+sewn_en = "compensation equal to a month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 5
+unit = "1221.a"
+since = "27.551"
+until = "27.737"
+sewn = "la suma equivalente a un (1) mes y medio de alquiler"
+sewn_en = "compensation equal to one (1) month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 5
+unit = "1221.a"
+since = "27.737"
+sewn = "la suma equivalente a un mes y medio"
+sewn_en = "compensation equal to a month and a half"
+
+[[stitch]]
+kind = "early_exit"
+rule = 6
+unit = "1221.a"
+until = "27.551"
+sewn = "la suma equivalente a un mes y medio de alquiler"
+sewn_en = "compensation equal to a month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 6
+unit = "1221.a"
+since = "27.551"
+until = "27.737"
+sewn = "la suma equivalente a un (1) mes y medio de alquiler"
+sewn_en = "compensation equal to one (1) month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 6
+unit = "1221.a"
+since = "27.737"
+sewn = "la suma equivalente a un mes y medio"
+sewn_en = "compensation equal to a month and a half"
 
 [[stitch]]
 kind = "expenses"

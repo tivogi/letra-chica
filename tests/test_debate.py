@@ -128,4 +128,16 @@ def test_counts():
     assert (got["count"], got["right"]) == (4, 0.4)
     assert (got["void_missed"], got["lawful_struck"], got["every_date"]) == (0.2, 1.0, 0.0)
     assert got["interval"][0] <= 0.4 <= got["interval"][1]
+    assert got["by_answer"]["void"] == {"asked": 5, "right": 4}
+    assert got["by_answer"]["stands"] == {"asked": 5, "right": 0}
     assert score.measure(key, score.commonest(key))["right"] == 0.5
+
+
+def test_looking_at_the_date_is_a_higher_floor():
+    def row(name, *verdicts):
+        answers = {d: {"verdict": v, "units": []} for d, v in zip(DAYS, verdicts, strict=True)}
+        return {"id": name, "answers": answers}
+
+    key = [row(n, "void", "void", "void", "stands", "stands") for n in "ab"]
+    assert score.measure(key, score.commonest(key))["right"] == 0.6
+    assert score.measure(key, score.commonest(key, dated=True))["right"] == 1

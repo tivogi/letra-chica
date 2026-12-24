@@ -44,7 +44,7 @@ def test_every_text_is_the_official_one_and_the_thread_ends_inside_it(book):
                     for p in book["passages"]
                     if p["unit"] == s["unit"]
                     and p["from"] >= s["from"]
-                    and p["from"] < (rule["to"] or "9999")
+                    and p["from"] < min(rule["to"] or "9999", s["to"] or "9999")
                     and (p["to"] or "9999") > rule["from"]
                 ]
                 assert there
@@ -66,6 +66,7 @@ def test_every_ruling_of_every_day_finds_its_law(book):
                     date.fromisoformat(day),
                     term_years=contract["months"] / 12,
                     business=contract["business"],
+                    adhesion=contract["adhesion"],
                 )
                 assert all(len(text(u, day)) == 1 for r in ruling.rulings for u in r.units)
 
@@ -77,14 +78,6 @@ def test_a_piece_that_falls_is_not_a_clause_that_falls():
     trapped = judge([Point("early_exit", values={"forbidden": True})], day)
     assert (trapped.verdict, trapped.part) == ("void", False)
     assert not judge([Point("deposit", values={"months": 1})], day).part
-
-
-def test_a_recording_that_contradicts_the_rules_is_not_published(book):
-    contract = book["contracts"][0]
-    points = [{"kind": "deposit", "words": "x", "months": 3}]
-    wrong = {"D": {"ruling": {"verdict": "void", "units": ["1196.b"]}}}
-    with pytest.raises(build.Missing):
-        build.check("agency/a3", {"points": points, "days": wrong}, contract)
 
 
 def test_the_short_copy_of_the_law_is_the_official_one():

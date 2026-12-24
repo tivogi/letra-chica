@@ -27,7 +27,7 @@ def speaking(kind, day):
 
 
 def verdicts(kind, days_=(A, B, C, D, E), **values):
-    case = {k: values.pop(k) for k in ("term_years", "business") if k in values}
+    case = {k: values.pop(k) for k in ("term_years", "business", "adhesion") if k in values}
     return [judge([Point(kind, values=values)], day, **case).verdict for day in days_]
 
 
@@ -93,6 +93,57 @@ def test_a_business_cannot_make_tenants_give_up_rights():
     assert verdicts("early_exit", (D, E), business=True, **exits) == ["void", "void"]
     # A price is not a right: the consumer law does not touch it.
     assert verdicts("deposit", (D,), months=6, business=True) == ["stands"]
+
+
+def test_a_form_that_could_not_be_discussed_leaves_waivers_to_a_judge():
+    exits = {"forbidden": True}
+    assert verdicts("early_exit", (D,), adhesion=True, **exits) == ["disputed"]
+    assert verdicts("early_exit", (D,), adhesion=True, business=True, **exits) == ["void"]
+    # It is about waivers: prices and what the law already forbids stay the same.
+    assert verdicts("deposit", (B, D), months=6, adhesion=True) == ["void", "stands"]
+
+
+def test_leaving_early_never_costs_more_than_the_cap_of_the_date():
+    """The cap was in months until the decree: a percentage has to be turned into months."""
+    assert verdicts("early_exit", fee_percent=25) == ["void"] * 3 + ["stands"] * 2
+    # 25% of the six months left after the first six is a month and a half: the cap itself.
+    assert verdicts("early_exit", (A,), fee_percent=25, term_years=1) == ["stands"]
+    assert verdicts("early_exit", (A,), fee_percent=26, term_years=1) == ["void"]
+    assert verdicts("early_exit", (B,), fee_months=1.5) == ["stands"]
+    flat = judge([Point("early_exit", values={"fee_months": 1.5, "same_fee_always": True})], B)
+    assert (flat.verdict, flat.part) == ("void", True)
+
+
+def test_giving_up_everything_is_forbidden_and_one_right_is_argued_about():
+    assert set(verdicts("gives_up_claims", defences=True)) == {"void"}
+    assert set(verdicts("gives_up_claims", every_right=True)) == {"void"}
+    assert set(verdicts("gives_up_claims", damages=True)) == {"disputed"}
+    assert set(verdicts("gives_up_claims")) == {"disputed"}
+
+
+def test_what_a_reader_of_the_law_corrected():
+    assert verdicts("key_return", can_refuse=True)[0] == "disputed"
+    assert verdicts("landlord_exit") == ["void", "void", "void", "disputed", "disputed"]
+    assert verdicts("landlord_exit", (D,), because_of_sale=True) == ["stands"]
+    assert verdicts("term", (A, B, C), temporary=True, months=6) == ["disputed"] * 3
+    assert verdicts("guarantee", (B,), worth_months=8) == ["void"]
+    assert verdicts("guarantee", (B,), worth_months=8, payslip=True) == ["stands"]
+    assert verdicts("guarantee", (B,), worth_months=11, payslip=True) == ["void"]
+    assert set(verdicts("excludes_people", discriminates=True)) == {"void"}
+
+
+def test_silence_is_never_told_as_a_fact():
+    """What is missing is said to be missing: the page never invents what the clause does."""
+    for name in ("deposit", "early_exit", "payment_demand", "arrears", "term", "penalty"):
+        for day in (A, B, C, D, E):
+            r = judge([Point(name)], day).rulings[0]
+            fixed = name == "deposit" and day >= D or name == "early_exit" and day >= D
+            assert fixed or "no dice" in r.why["es"], (name, day, r.why["es"])
+
+
+def test_a_cap_is_written_with_one_decimal():
+    ruling = judge([Point("deposit", values={"months": 4})], A, term_years=40 / 12).rulings[0]
+    assert "3,3 meses" in ruling.why["es"] and "3.3 months" in ruling.why["en"]
 
 
 def test_a_clause_is_as_good_as_its_worst_part():

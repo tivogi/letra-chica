@@ -22,6 +22,9 @@ SHELF = [
     "27.551/13", "27.551/14", "24.240/2", "24.240/37", "CPCCN/684 bis",
     "23.928/7", "23.928/10",
 ]  # fmt: skip
+# What a reader of the law found missing after the exam had been written. The rules use it, but the
+# exam and its rivals keep reading the shelf that the examiners had.
+LATER = ["13", "24", "886", "904", "929", "944", "1743", "23.592/1"]
 
 
 SHORT = files("juicio.corpus") / "shelf.jsonl"
@@ -49,9 +52,9 @@ def short() -> dict[str, list[Version]]:
 
 
 def shorten() -> str:
-    """What `shelf.jsonl` has to say."""
+    """What `shelf.jsonl` has to say: the shelf and what came later."""
     book = law()
-    rows = (asdict(v) for number in shelf(book) for v in book[number])
+    rows = (asdict(v) for number in (*shelf(book), *LATER) for v in book[number])
     return "".join(json.dumps(row, ensure_ascii=False, default=str) + "\n" for row in rows)
 
 

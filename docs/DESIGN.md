@@ -8,7 +8,7 @@ First, "that is my contract". Then the surprise of changing the date and watchin
 
 ## Signature
 
-A red thread is sewn under the words of the clause, goes behind the paper, crosses to the law and is sewn again under the words that decide. Only then does the stamp fall. If there is no text behind a ruling, there is no thread.
+A red thread is sewn under the words of the clause, goes behind the paper, crosses to the law and is sewn again under the words that decide. Only then does the stamp fall. If there is no text behind a ruling, there is no thread. Behind the paper it only shows through in the margins, because under the letters it would strike them out.
 
 ## Tokens
 
@@ -17,9 +17,9 @@ A red thread is sewn under the words of the clause, goes behind the paper, cross
 | Name | Value | Meaning |
 |---|---|---|
 | Stamped paper | `#D5E6DF` | The contract |
-| Ink | `#17362E` | Text, and "debatable" |
+| Ink | `#17362E` | Text, and "disputed" |
 | Cover | `#D9B45B` | The table where the file is open |
-| Folder | `#C99F3F` | The tabs that are behind |
+| Folder | `#BE9336` | The tabs that are behind |
 | Slip | `#F3F7F4` | The law |
 | Red | `#A81F38` | The thread and "void" |
 | Violet | `#4B2E83` | "No objection", as the ink of an office stamp, and keyboard focus |
@@ -30,11 +30,15 @@ A red thread is sewn under the words of the clause, goes behind the paper, cross
 
 The contract on the left and the law on the right, like an open file. Tabs do the choosing: the ones on the left change the contract, the ones on the right change the law. Each date also carries the fate of the clause that is open, so the story can be read before pressing anything.
 
-The law comes before the explanation, because the explanation follows from it. It stays in view while a long contract scrolls.
+The law comes before the explanation, because the explanation follows from it. Dates and law stay in view while a long contract scrolls, and a long article scrolls under the dates.
 
-On a phone the dates go first, and the law opens right under its clause, as if the file were unfolded there. The thread goes down the right margin and never crosses a text. What was pressed does not move.
+It opens on June 2021 and on the contract that looks normal, because that is where the surprise is: three void clauses in a text that nobody would stop to read.
 
-**Yours** is the same paper as a printed form with blanks, the kind that is bought in a stationer's.
+On a phone the dates go first and stay at the top as a thin strip, and the law opens right under its clause, as if the file were unfolded there. The thread goes down the right margin and never crosses a text. What was pressed does not move.
+
+**Yours** is the same paper as a printed form with blanks, the kind that is bought in a stationer's. It starts empty: a form that comes filled in answers for somebody else.
+
+Under the case, one clause goes through the three steps on the same stamped paper: its words, the row of the table that decides, the words of the law.
 
 ## Motion
 
@@ -42,8 +46,8 @@ Web Animations API, no library.
 
 | What moves | Why | How |
 |---|---|---|
-| Stitches | They mark the words | One every 13 ms |
-| The loose thread | Shows where the ruling comes from | 460 ms, slow at both ends |
+| Stitches | They mark the words | One every 13 ms, never more than 260 ms for each end |
+| The loose thread | Shows where the ruling comes from | 460 ms, slow at both ends. After the first time, everything takes 60 % |
 | The stamp | The decision is final | A fall of 170 ms, a push of 3 px on the paper |
 | The other stamps | The date changed for all of them | 150 ms each, one after the other |
 
@@ -51,13 +55,13 @@ Web Animations API, no library.
 
 ## Stamps
 
-Four shapes, so that they can be told apart in grey: a double rectangle for void, a filled half for void in part, an angular frame for debatable, an oval for no objection. The same shapes are the small signs of the dates and the count. The ink is weaker on one side, a different one each time, because nobody presses evenly.
+Four shapes, so that they can be told apart in grey: a double rectangle for void, a filled half for void in part, an angular frame for disputed, an oval for no objection. The same shapes are the small signs of the dates and the count. The ink is weaker on one side, a different one each time, because nobody presses evenly.
 
 "No objection" and not "valid": the page knows that no rule forbids the clause, which is less than saying that it is right.
 
 ## States
 
-Reading the book of laws, no connection with a way to try again, a clause that needs no stamp, a date before the Code, an empty blank, a quote struck out, a text whose force is argued, a passage that goes on, a trial that was not recorded, an exam that was not sat.
+Reading the book of laws, no connection with a way to try again, a clause that needs no stamp, a date that is missing, before the Code or in the future, a blank that is empty or impossible, an answer that depends on another blank, a quote struck out, a text whose force is argued, a passage that goes on, a trial that was not recorded, an exam that was not sat.
 
 ## References
 

@@ -80,7 +80,7 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
             await page.click(`[data-day=${d}]`)
             await page.click(`[data-id=${k.id}] .pick`)
             const day = book.days[d as 'A']
-            const quote = await text(page, '#slip blockquote')
+            const quote = await text(page, '#slip blockquote .exact')
             const found = book.passages.find((p) => p.from <= day && (!p.to || day < p.to) && p.text.es.startsWith(quote.trim()))
             assert.ok(found, `${c.id}/${k.id} on ${d}: ${quote}`)
             assert.ok(found.text.en.includes(await text(page, '#cited')))
@@ -114,10 +114,18 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
     await page.keyboard.press('Enter')
     assert.equal(await open(page), 'a3')
     assert.equal(await page.evaluate(() => document.activeElement?.closest('li')?.getAttribute('data-id')), 'a3')
-    await page.locator('[data-day=B]').focus()
+    await page.locator('[data-day=C]').focus()
     await page.keyboard.press('Enter')
-    assert.equal(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.day), 'B')
+    assert.equal(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.day), 'C')
     assert.match(await page.locator('#status').textContent().then(String), /^Nula en parte\. /)
+    for (const c of ['owner', 'yours', 'agency']) {
+      await page.locator(`[data-contract=${c}]`).focus()
+      await page.keyboard.press('Enter')
+      assert.equal(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.contract), c)
+    }
+    await page.click('[data-id=a9] .pick')
+    await page.locator('[data-do=next]').press('Enter')
+    assert.equal(await open(page), 'a1', 'after the last one comes the first')
     await page.locator('[data-l=en]').focus()
     await page.keyboard.press('Enter')
     assert.equal(await page.evaluate(() => (document.activeElement as HTMLElement).dataset.l), 'en')
@@ -128,23 +136,46 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
   async 'your own contract is judged while you type'(browser) {
     const { page, asked, errors } = await visit(browser, '?l=es&still')
     await page.click('[data-contract=yours]')
+    assert.equal(await page.locator('.stamp').count(), 0, 'nothing is stamped before anything is said')
+    assert.match(await text(page, '#tally'), /^0 de \d+ respondidas/)
     await page.fill('[data-blank="deposit.months"]', '3')
     assert.equal(await open(page), 'deposit')
+    assert.match(await text(page, '#hearing'), /Completá lo que falta/)
+    await page.selectOption('[data-blank="deposit.back"]', 'not_said')
     assert.equal(await mark(page), 'SIN OBJECIÓN')
-    await page.fill('#signed-on', '2021-06-01')
+    assert.match(await text(page, '#tally'), /^1 de \d+ respondidas/)
+    await page.fill('#signed-on', '2021-08-15')
     assert.equal(await mark(page), 'NULA EN PARTE')
+    assert.match(await text(page, '[data-day=B]'), /^ago 2021/, 'the card has the date that was typed')
+    await page.fill('#signed-on', '2018-03-01')
+    assert.match(await text(page, '#hearing'), /depende de cuánto dura/)
     await page.fill('[data-blank="deposit.months"]', '')
-    assert.match(await text(page, '#hearing'), /no necesita sello/)
+    assert.match(await text(page, '#hearing'), /Completá lo que falta/)
+    for (const [name, n] of [['deposit.months', '999999999'], ['term.months', '0'], ['rise.every', '-3']] as const) {
+      await page.fill(`[data-blank="${name}"]`, n)
+      assert.match(await text(page, '#hearing'), /poné un número entre/, `${name} ${n}`)
+      assert.equal(await page.getAttribute(`[data-blank="${name}"]`, 'aria-invalid'), 'true')
+      assert.equal(await mark(page), '')
+    }
     await page.selectOption('[data-blank="demand.what"]', 'lock')
     assert.equal(await mark(page), 'NULA')
-    await page.fill('#signed-on', '2014-01-01')
-    assert.match(await text(page, '#early'), /1 de agosto de 2015/)
-    assert.equal(await page.locator('.stamp').count(), 0)
+    for (const [typed, said] of [['2014-01-01', /1 de agosto de 2015/], ['2031-01-01', /Elegí una fecha anterior/], ['', /Falta la fecha/]] as const) {
+      await page.fill('#signed-on', typed)
+      assert.match(await text(page, '#early'), said)
+      assert.equal(await page.locator('.stamp').count(), 0)
+      assert.ok(await page.locator('[data-do=next]').isVisible(), 'and there is a way to go on')
+    }
     await page.click('[data-day=C]')
     assert.equal(await page.inputValue('#signed-on'), book.days.C)
+    assert.ok(await page.locator('#early').isHidden())
     await page.click('[data-l=en]')
     assert.equal(await page.inputValue('[data-blank="demand.what"]'), 'lock', 'what was typed stays')
     assert.ok(!page.url().includes('lock'), 'and does not go to the address')
+    await page.reload()
+    await page.waitForSelector('[data-state=ready]')
+    assert.equal(await page.inputValue('[data-blank="demand.what"]'), 'lock', 'nor is it lost when the page is loaded again')
+    const other = await visit(browser, '?l=es&still&c=yours')
+    assert.equal(await other.page.inputValue('[data-blank="demand.what"]'), '', 'but another window starts empty')
     assert.deepEqual([asked, errors], [[], []])
     return 'typed, judged, not sent'
   },
@@ -179,6 +210,50 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
     assert.equal(await open(wrong.page), book.contracts[0]!.clauses[0]!.id)
     assert.deepEqual(wrong.errors, [])
     return 'also when it is wrong'
+  },
+
+  async 'the words of a contract can be selected, and pressing them opens the clause'(browser) {
+    const { page } = await visit(browser, '?l=es&still&c=agency')
+    await page.locator('[data-id=a2]').scrollIntoViewIfNeeded()
+    const box = (await page.locator('[data-id=a2] .text').boundingBox())!
+    await page.mouse.move(box.x + 5, box.y + 14)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 220, box.y + 14, { steps: 4 })
+    await page.mouse.up()
+    assert.ok((await page.evaluate(() => String(getSelection()))).length > 8)
+    assert.equal(await open(page), 'a1', 'selecting is not pressing')
+    await page.mouse.click(box.x + 60, box.y + 14)
+    await page.mouse.click(box.x + 60, box.y + 14)
+    assert.equal(await open(page), 'a2')
+    return 'both'
+  },
+
+  async 'on a phone the date stays in view all the way down'(browser) {
+    const { page } = await visit(browser, '?l=es&still&c=agency&k=a8', PHONE)
+    const strip = await page.locator('#dates').boundingBox()
+    assert.ok(Math.abs(strip!.y) < 1 && strip!.height < 70, JSON.stringify(strip))
+    const clause = await page.locator('[data-id=a8] .pick').boundingBox()
+    assert.ok(clause!.y >= strip!.height - 1, 'and it does not cover the clause')
+    await page.locator('[data-day=E]').tap()
+    assert.equal(await page.getAttribute('[data-day=E]', 'aria-pressed'), 'true')
+    return `${strip!.height} px`
+  },
+
+  async 'with letters twice as big nothing is cut'(browser) {
+    for (const width of [390, 1440]) for (const c of ['agency', 'yours']) {
+      const { page } = await visit(browser, `?l=es&still&d=B&c=${c}`, { viewport: { width, height: 900 } }, async (p) => {
+        await (await p.context().newCDPSession(p)).send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } })
+      })
+      assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), '32px')
+      const bad = await page.evaluate(() => {
+        const out = document.documentElement.scrollWidth > innerWidth ? ['scrolls sideways'] : []
+        for (const e of document.querySelectorAll<HTMLElement>('button, h1, h2, h3, .kind, .text, .deed, .ruling, .slip'))
+          if (e.getClientRects().length && !e.classList.contains('unseen') && (e.scrollWidth > e.clientWidth + 2 || e.getBoundingClientRect().right > innerWidth + 1)) out.push(`${e.className || e.tagName} ${e.textContent?.slice(0, 30)}`)
+        return out
+      })
+      assert.deepEqual(bad, [], `${width} ${c}`)
+    }
+    return 'two sizes'
   },
 
   async 'on a phone the law opens under its clause and nothing jumps'(browser) {
@@ -254,7 +329,7 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
     assert.match(await text(page, '.debate .side:nth-of-type(2)'), /demasiado corta/)
     assert.match(await text(page, '.model'), /discutible/)
     assert.match(await text(page, '.exam .lead'), /270 de 300/)
-    assert.equal(await page.locator('.exam .row').count(), 9)
+    assert.equal(await page.locator('.exam .row').count(), 10)
     assert.deepEqual(errors, [])
     return 'struck out'
   },

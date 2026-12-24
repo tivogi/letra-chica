@@ -13,6 +13,7 @@ from juicio.search.recall import article
 DRAWS = 10_000
 NAMES = {
     "commonest": "Always the commonest answer",
+    "commonest-dated": "The commonest answer of each date",
     "alone": "Model alone",
     "searched": "Model with the law found by search",
     "given": "Model with the right articles",
@@ -78,6 +79,17 @@ def measure(key: list[dict], said: dict[str, dict]) -> dict:
         "right": round(float(t["right"].mean()), 3),
         "interval": interval(t["right"]),
         "count": int(t["right"].sum()),
+        "by_answer": {
+            verdict: {
+                "asked": kinds[verdict],
+                "right": sum(
+                    said[row["id"]][d]["verdict"] == verdict == row["answers"][d]["verdict"]
+                    for row in key
+                    for d in DAYS
+                ),
+            }
+            for verdict in ("void", "disputed", "stands")
+        },
         "by_day": {d: round(float(t["right"][:, j].mean()), 3) for j, d in enumerate(DAYS)},
         "every_date": round(float((t["right"].mean(axis=1) == 1).mean()), 3),
         "void_missed": round(float(t["missed"].sum() / kinds["void"]), 3),
@@ -87,15 +99,20 @@ def measure(key: list[dict], said: dict[str, dict]) -> dict:
     }
 
 
-def commonest(key: list[dict]) -> dict[str, dict]:
-    best = Counter(r["answers"][d]["verdict"] for r in key for d in DAYS).most_common(1)[0][0]
-    answer = {"verdict": best, "units": [], "read": 0, "written": 0}
-    return {row["id"]: dict.fromkeys(DAYS, answer) for row in key}
+def commonest(key: list[dict], *, dated: bool = False) -> dict[str, dict]:
+    """The floors: what somebody gets right without reading. `dated`: who at least looks at the day."""
+
+    def best(days) -> dict:
+        count = Counter(row["answers"][d]["verdict"] for row in key for d in days)
+        return {"verdict": count.most_common(1)[0][0], "units": [], "read": 0, "written": 0}
+
+    answers = {d: best([d] if dated else DAYS) for d in DAYS}
+    return {row["id"]: answers for row in key}
 
 
 def answers_of(system: str, key: list[dict]) -> dict[str, dict]:
-    if system == "commonest":
-        return commonest(key)
+    if system.startswith("commonest"):
+        return commonest(key, dated=system == "commonest-dated")
     return {row["id"]: row["answers"] for row in read(f"results/{system}")}
 
 
@@ -148,7 +165,7 @@ def hostile() -> dict:
 
 def numbers() -> dict:
     key = read("key")
-    said = {s: answers_of(s, key) for s in NAMES if s == "commonest" or kept(s)}
+    said = {s: answers_of(s, key) for s in NAMES if s.startswith("commonest") or kept(s)}
     rest = [row for row in key if row["id"] not in TOLD]
     kinds = Counter(row["answers"][d]["verdict"] for row in key for d in DAYS)
     return {

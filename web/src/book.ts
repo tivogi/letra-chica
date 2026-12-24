@@ -36,6 +36,7 @@ export interface Contract {
   landlord: string
   tenant: string
   business: boolean
+  adhesion: boolean
   months: number
   clauses: Clause[]
 }
@@ -79,7 +80,7 @@ export function cardOf(book: Book, day: string): DayName {
 
 /** The words of the passage where the thread ends for this ruling. */
 export function sewn(passage: Passage, judged: Judged, l: Language): string {
-  const own = judged.rule.sewn?.find((s) => s.unit === passage.unit && s.from <= passage.from)
+  const own = judged.rule.sewn?.find((s) => s.unit === passage.unit && s.from <= passage.from && (s.to === null || passage.from < s.to))
   return own?.[l] ?? passage.sewn[l]
 }
 
