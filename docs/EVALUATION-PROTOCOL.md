@@ -62,3 +62,7 @@ All of them use the same local model, `qwen2.5:7b-instruct` in 4 bits, with temp
 - If the exam shows a mistake, it is written down. A corrected version may be measured again, but it is labelled as a second look and the first number stays.
 - The answers of every system to every question are published, also the wrong ones.
 - If the debate does not beat the same number of tokens without debate, the report says so and the debate decides nothing.
+
+## Changes after the exam was written, before anything sat it
+
+1. The first examiner found a hole in the law book: it mentioned the ban on indexing (Law 23.928, articles 7 and 10) without printing it. Both articles were added. The first examiner looked again only at the answers that depend on them, and the second one read the complete book. The author had seen neither the questions nor the answers.

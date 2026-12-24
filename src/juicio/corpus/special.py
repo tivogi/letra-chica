@@ -9,6 +9,8 @@ from juicio.corpus.history import BrokenHistory, Version
 from juicio.corpus.split import NOTE, SPACE, is_note, lines
 
 NEXT = re.compile(r"^\s*(?:ART[IÍ]CULO|Art\.)\s*\d+", re.IGNORECASE)
+# What is left at the end when a note of the site is taken out.
+LEFTOVER = re.compile(r"(?<=\.)(?:\s+\.|\s*\(Ver Notas? Infoleg[^)]*\)\.?)+\s*$", re.IGNORECASE)
 CHAPTER = re.compile(r"^\s*(?:T[IÍ]TULO|CAP[IÍ]TULO)\b", re.IGNORECASE)
 
 
@@ -53,4 +55,4 @@ def read(page: bytes, begins: str) -> str:
     for note in NOTE.finditer(body):
         if is_note(note.group(0)):
             body = body.replace(note.group(0), " ")
-    return SPACE.sub(" ", body).strip()
+    return LEFTOVER.sub("", SPACE.sub(" ", body)).strip()

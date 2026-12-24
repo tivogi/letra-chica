@@ -1218,3 +1218,19 @@ _No act has settled which of the two texts is in force._
 - `CPCCN/684 bis.1` En los supuestos en los que la causal invocada para el desalojo fuere la de falta de pago o vencimiento del contrato, el actor podrá obtener, bajo caución juratoria, la desocupación inmediata de acuerdo al procedimiento y plazo previsto por las partes.
 - `CPCCN/684 bis.2` En caso de que las partes no lo hubieran pactado se aplicará el procedimiento del artículo 680 bis.
 - `CPCCN/684 bis.3` Para el supuesto en que se probare que el actor obtuvo esa medida ocultando hechos o documentos que configuraren la relación locativa o el pago de alquileres, se le impondrá una multa de hasta diez (10) veces el monto del último canon locativo, en favor de la contraparte.
+
+## 23.928/7. Deudas en pesos sin actualización
+
+**2015-08-01 to today** (Ley 23.928, artículo 7 (texto según Ley 25.561)) in force
+
+- `23.928/7.1` El deudor de una obligación de dar una suma determinada de pesos cumple su obligación dando el día de su vencimiento la cantidad nominalmente expresada.
+- `23.928/7.2` En ningún caso se admitirá actualización monetaria, indexación por precios, variación de costos o repotenciación de deudas, cualquiera fuere su causa, haya o no mora del deudor, con las salvedades previstas en la presente ley.
+- `23.928/7.3` Quedan derogadas las disposiciones legales y reglamentarias y serán inaplicables las disposiciones contractuales o convencionales que contravinieren lo aquí dispuesto.
+
+## 23.928/10. Prohibición de indexar
+
+**2015-08-01 to today** (Ley 23.928, artículo 10 (texto según Ley 25.561)) in force
+
+- `23.928/10.1` Mantiénense derogadas, con efecto a partir del 1° de abril de 1991, todas las normas legales o reglamentarias que establecen o autorizan la indexación por precios, actualización monetaria, variación de costos o cualquier otra forma de repotenciación de las deudas, impuestos, precios o tarifas de los bienes, obras o servicios.
+- `23.928/10.2` Esta derogación se aplicará aun a los efectos de las relaciones y situaciones jurídicas existentes, no pudiendo aplicarse ni esgrimirse ninguna cláusula legal, reglamentaria, contractual o convencional —inclusive convenios colectivos de trabajo— de fecha anterior, como causa de ajuste en las sumas de pesos que corresponda pagar.
+- `23.928/10.3` La indicada derogación no comprende a los estados contables, respecto de los cuales continuará siendo de aplicación lo dispuesto en el artículo 62 in fine de la Ley General de Sociedades 19.550 (t.o. 1984) y sus modificatorias.

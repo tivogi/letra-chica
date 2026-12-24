@@ -45,3 +45,19 @@ versions = [
   { page = "l25488", begins = "En los supuestos en que la causal invocada", from = 2015-08-01, to = 2026-12-15, act = "Ley 25.488, artículo 1" },
   { page = "l27831", begins = "Artículo 684 bis: ", from = 2026-12-15, act = "Ley 27.831, artículo 20" },
 ]
+
+[[article]]
+statute = "23.928"
+number = "7"
+title = "Deudas en pesos sin actualización"
+versions = [
+  { page = "l23928", begins = "ARTICULO 7º — ", from = 2015-08-01, act = "Ley 23.928, artículo 7 (texto según Ley 25.561)" },
+]
+
+[[article]]
+statute = "23.928"
+number = "10"
+title = "Prohibición de indexar"
+versions = [
+  { page = "l23928", begins = "ARTICULO 10. — ", from = 2015-08-01, act = "Ley 23.928, artículo 10 (texto según Ley 25.561)" },
+]
