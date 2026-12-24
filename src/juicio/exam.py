@@ -58,3 +58,29 @@ def differences() -> None:
         answers = [one, two] if len(rows) % 2 else [two, one]
         rows.append(clauses[name] | {"day": day, "answers": answers})
     write("differences", rows)
+
+
+VERDICTS = {"void": "void", "disputed": "disputed", "valid": "stands"}
+
+
+def key() -> list[dict]:
+    """What both say, and what the third one decided where they differ."""
+    first, second = pairs("answers-first"), pairs("answers-second")
+    decided = {(row["id"], row["day"]): row for row in read("decisions")}
+    rows = []
+    for clause in read("exam"):
+        answers = {}
+        for day in DAYS:
+            at = clause["id"], day
+            one, two = first[at], second[at]
+            agree = one["verdict"] == two["verdict"]
+            final = one if agree else decided[at]
+            units = one["units"] + two["units"] if agree else final["units"]
+            answers[day] = {
+                "verdict": VERDICTS[final["verdict"]],
+                "units": sorted(set(units)),
+                "agreed": agree,
+            }
+        rows.append(clause | {"answers": answers})
+    write("key", rows)
+    return rows
