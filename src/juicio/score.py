@@ -3,11 +3,14 @@
 import json
 import re
 from collections import Counter
+from datetime import date
 
 import numpy as np
 
-from juicio.exam import DAYS, EXAM, agreement, read
+from juicio.exam import DAYS, EXAM, agreement, read, term_years
 from juicio.law import ROOT
+from juicio.reader import understand
+from juicio.rules import Point, judge
 from juicio.search.recall import article
 
 DRAWS = 10_000
@@ -116,6 +119,31 @@ def answers_of(system: str, key: list[dict]) -> dict[str, dict]:
     return {row["id"]: row["answers"] for row in read(f"results/{system}")}
 
 
+def again(key: list[dict]) -> dict[str, dict]:
+    """The second look: what the model answered in the exam, with everything corrected since then.
+    `table` keeps the reading of the exam and changes only the rules."""
+    first = {row["id"]: row["points"] for row in read("results/project")}
+    heard = {row["id"]: row for row in read("results/heard")}
+    out: dict[str, dict] = {"table": {}, "table and reading": {}}
+    for row in key:
+        old = [
+            Point(p["kind"], values={k: v for k, v in p.items() if k not in ("kind", "words")})
+            for p in first[row["id"]]
+        ]
+        new = understand(row["clause"], heard[row["id"]]["picked"], heard[row["id"]]["heard"])
+        for name, points in (("table", old), ("table and reading", new)):
+            out[name][row["id"]] = {
+                d: ruled(list(points), date.fromisoformat(day), row) for d, day in DAYS.items()
+            }
+    return out
+
+
+def ruled(points: list[Point], day: date, row: dict) -> dict:
+    years, business = term_years(row["facts"]), row["business"]
+    ruling = judge(points, day, term_years=years, business=business)
+    return {"verdict": ruling.verdict, "units": list(ruling.units), "read": 0, "written": 0}
+
+
 def beaten(key: list[dict], one: dict, other: dict) -> dict:
     """How much better one is than the other on the same questions."""
     gap = table(key, one)["right"] - table(key, other)["right"]
@@ -179,6 +207,10 @@ def numbers() -> dict:
         "project_over": {
             s: beaten(key, said["project"], a) for s, a in said.items() if s != "project"
         },
+        "second_look": {
+            name: measure(key, a) | {"without_told": measure(rest, a)["right"]}
+            for name, a in again(key).items()
+        },
         "debate_over_several": beaten(key, said["debate"], said["several"]),
         "debate_over_searched": beaten(key, said["debate"], said["searched"]),
         "quotes": quotes(key, said["debate"]),
@@ -193,4 +225,4 @@ def report() -> None:
     result = numbers()
     path = ROOT / "docs" / "evaluation.json"
     path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", "utf8", newline="\n")
-    print(json.dumps(result, indent=1, ensure_ascii=False))
+    print(f"right: {result['systems']['project']['count']} of {result['questions']}")

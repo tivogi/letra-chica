@@ -10,3 +10,4 @@
 | [0006](0006-search-in-memory.md) | Search in memory, by meaning only | Accepted |
 | [0007](0007-one-table-two-languages.md) | One table of rules, two evaluators | Accepted |
 | [0008](0008-exam-once.md) | The exam is written by others and sat once, in the cloud | Accepted |
+| [0009](0009-the-debate-lost.md) | The debate can be read, and decides nothing | Accepted |

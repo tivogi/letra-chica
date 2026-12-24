@@ -28,21 +28,33 @@ Not a language model.
 
 What the model reads is checked too: a number that is not written in the clause does not count, and words that are not there are not underlined.
 
-**In the page of today no model has read anything yet.** The three contracts were read by hand, and the page says so. In "Yours" the visitor does the reading, by filling in the blanks.
+The three contracts of the page were read by that model once, on a rented graphics card, and its answers are in the repository. They lead to the same rulings as our own reading, on every date; a test compares them. The underlined words were chosen by hand. In "Yours" the visitor does the reading, by filling in the blanks.
 
-Two sides and a judge, played by the same model, still argue about each clause. Their debate can be read in the page once it is recorded, and it decides nothing.
+Two sides and a judge, played by a model twice as big, also argued about each clause. That can be opened in the page, with the quotes that do not exist struck out. It decides nothing, for the reason below.
 
 ## Is it right?
 
-**Not measured yet, and the page says that no lawyer has reviewed it.** The exam is ready: 60 clauses on five dates, answered by [two examiners](docs/EVALUATION-PROTOCOL.md) who never saw the rules, committed before anything sat it. The numbers will be here whatever they say.
+**It gave the answer of the key in 244 of 300 questions: 81.3% (95% interval: 72 to 89).** 60 new clauses on five dates, sat once, by a version that was closed before.
 
-What that exam can and cannot show, before anybody sees its result:
+| Who answers | Right |
+|---|---|
+| **This project** | 81.3% |
+| Always the commonest answer of each date | 65.7% |
+| A model twice as big, with the law found by search | 64.0% |
+| The same model, with the law found by search | 59.7% |
+| Two sides and a judge | 53.7% |
 
-- The examiners are AI agents, not lawyers, and they are the same model that wrote the rules, Claude Opus 5.6. They agreed in 298 of 300 answers, but two copies of one model can share a mistake.
-- The rivals are small local models. If this system wins, it will show that a written table beats asking them, not that it beats the best model there is.
-- Two reviewers then read the rules against the statutes and found mistakes. They are corrected here, and [the protocol](docs/EVALUATION-PROTOCOL.md) lists them. The first number of the exam will be the one of the table as it was, mistakes included.
+- **The debate was the first idea of this project, and it lost.** It costs 3.4 times what one question costs and gets no more right, so a table decides. [Why](docs/adr/0009-the-debate-lost.md).
+- **The key was written by AI agents, not lawyers.** [Two examiners](docs/EVALUATION-PROTOCOL.md) who never saw the rules agreed in 298 of 300 answers, but they are the same model that helped to write the rules, Claude Opus 5.6, and can share a mistake. No lawyer has reviewed it, and the page says so.
+- **The rivals are small local models.** This shows that a written table beats asking them, not that it beats the best model there is.
+- Later corrections take it to 254 of 300 (84.7%) on the same questions. That is a second look, and it does not replace the first number.
+- It misses 25% of the void answers. It strikes out 4% of the lawful ones.
 
-What is checked today, by tests:
+![Ten ways of answering and their 95% intervals. This system is at 81.3%, apart from the rest, which go from 48.7% to 65.7%](docs/img/exam.png)
+
+Every system, the attacks hidden in clauses and the 18 clauses where it still fails: [the full report](docs/EVALUATION.md).
+
+What tests check on every change:
 
 - The official texts of 2015 and of today are joined by every act in between, and each chain has to end, word for word, in the text in force.
 - The table answers the same in Python, where the exam runs, and in the browser: 4,710 cases.

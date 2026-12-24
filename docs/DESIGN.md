@@ -61,7 +61,7 @@ Four shapes, so that they can be told apart in grey: a double rectangle for void
 
 ## States
 
-Reading the book of laws, no connection with a way to try again, a clause that needs no stamp, a date that is missing, before the Code or in the future, a blank that is empty or impossible, an answer that depends on another blank, a quote struck out, a text whose force is argued, a passage that goes on, a trial that was not recorded, an exam that was not sat.
+Reading the book of laws, no connection with a way to try again, a clause that needs no stamp, a date that is missing, before the Code or in the future, a blank that is empty or impossible, an answer that depends on another blank, a quote struck out, a text whose force is argued, a passage that goes on, a side that found no quote that exists.
 
 ## References
 

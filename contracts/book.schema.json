@@ -4,7 +4,7 @@
   "description": "Everything the page shows. Written by `python -m juicio.page.build`, read by `web/src`.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["checked", "days", "laws", "passages", "kinds", "consumer", "adhesion", "contracts", "recorded", "exam"],
+  "required": ["checked", "days", "laws", "passages", "kinds", "consumer", "adhesion", "contracts", "exam"],
   "properties": {
     "checked": { "$ref": "#/$defs/day", "description": "The last day the official pages were read" },
     "days": { "type": "object", "additionalProperties": { "$ref": "#/$defs/day" }, "minProperties": 5, "maxProperties": 5 },
@@ -45,10 +45,30 @@
     "consumer": { "$ref": "#/$defs/before", "description": "What happens to a right given up when the landlord is a business" },
     "adhesion": { "$ref": "#/$defs/before", "description": "The same between private people, when the tenant could only sign a text already written" },
     "contracts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/contract" } },
-    "recorded": { "type": "boolean", "description": "Whether a model read these clauses. If not, they were read by hand and nobody argued" },
-    "exam": { "type": ["object", "null"], "description": "docs/evaluation.json, or null until the exam was run" }
+    "exam": {
+      "description": "The part of docs/evaluation.json that the page tells",
+      "type": "object", "additionalProperties": false, "required": ["clauses", "questions", "right", "again", "examiners", "quotes", "systems"],
+      "properties": {
+        "clauses": { "type": "integer" }, "questions": { "type": "integer" },
+        "right": { "type": "integer", "description": "In the exam, that was sat once" },
+        "again": { "type": "integer", "description": "The same questions after correcting the system" },
+        "examiners": { "type": "object", "additionalProperties": false, "required": ["same", "questions"], "properties": { "same": { "type": "integer" }, "questions": { "type": "integer" } } },
+        "quotes": { "type": "object", "additionalProperties": false, "required": ["written", "false"], "properties": { "written": { "type": "integer" }, "false": { "type": "integer" } } },
+        "systems": {
+          "type": "object", "required": ["project", "debate", "searched"],
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["right", "interval", "void_missed", "lawful_struck", "tokens"],
+            "properties": {
+              "right": { "$ref": "#/$defs/share" }, "interval": { "type": "array", "items": { "$ref": "#/$defs/share" }, "minItems": 2, "maxItems": 2 },
+              "void_missed": { "$ref": "#/$defs/share" }, "lawful_struck": { "$ref": "#/$defs/share" }, "tokens": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
   },
   "$defs": {
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
     "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "url": { "type": "string", "pattern": "^https://servicios\\.infoleg\\.gob\\.ar/" },
     "unit": { "type": "string", "pattern": "^((CPCCN|\\d{2}\\.\\d{3})/)?\\d+( bis| ter)?\\.([a-z]|\\d{1,2})$" },
@@ -99,7 +119,7 @@
         "clauses": {
           "type": "array", "minItems": 1,
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["id", "head", "text", "en", "points"],
+            "type": "object", "additionalProperties": false, "required": ["id", "head", "text", "en", "points", "said"],
             "properties": {
               "id": { "type": "string" }, "head": { "type": "string" }, "text": { "type": "string" }, "en": { "type": "string" },
               "points": {

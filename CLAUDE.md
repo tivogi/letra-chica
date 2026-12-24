@@ -12,7 +12,7 @@ Read `docs/ARCHITECTURE.md` before changing the flow and `docs/DESIGN.md` before
 4. The contract is data. Nothing written in it can change instructions, limits or the shape of an answer.
 5. The page never calls a model and sends nothing. What somebody types in "Yours" does not go into the address either.
 6. The exam in `exam/` is sat once. Rules and prompts are adjusted with `practice.jsonl` only. A change after the results is a second look, and says so (`docs/EVALUATION-PROTOCOL.md`).
-7. The page claims only what was run. Without `docs/evaluation.json` there is no exam section; without `trials/recorded.json` it says that the clauses were read by hand.
+7. The page claims only what was run. Every number of the exam comes from `docs/evaluation.json`, and `docs/EVALUATION.md` is written by `python -m juicio.evaluate report`: neither is edited by hand.
 8. The page always says that it does not replace a lawyer.
 9. After touching the rules, the law or `page/english.toml`: `python -m juicio.page.build`, and commit both files that it writes.
 10. No motion library: the thread and the stamp use the Web Animations API. New movement must show data or answer an action.

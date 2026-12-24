@@ -9,6 +9,7 @@ the same. `contracts/book.schema.json` describes the file.
 
 import json
 import random
+import re
 import tomllib
 from datetime import date
 from importlib.resources import files
@@ -34,7 +35,9 @@ from juicio.rules.when import tree
 BOOK = ROOT / "web" / "public" / "book.json"
 CASES = ROOT / "web" / "tests" / "rulings.json"
 TRIALS = ROOT / "trials"
-RECORDED = "recorded.json"  # the run that the page tells
+DEBATE = "recorded-14b.json"  # the two sides, by the model that writes better
+HEARD = "heard-7b.json"  # what the reader of this project answered about the same clauses
+CUT = re.compile(r"[^\u0000-\u024f\u2010-\u20bf].*$", re.DOTALL)  # the model lost its language here
 CHECKED = date(2026, 12, 24)  # the last day the official pages were read
 LUCK = 12  # mixed cases for each kind, day and landlord
 ALWAYS = {CONSUMER[0], *ADHESION}  # what is printed without being in the table
@@ -199,37 +202,53 @@ def stitches(kind: str, n: int, rule: Rule) -> list[dict]:
 # --- the contracts -------------------------------------------------------------------------------
 
 
-def recorded() -> dict:
-    path = TRIALS / RECORDED
-    return json.loads(path.read_text("utf8")) if path.exists() else {}
+def saved(name: str) -> dict | list:
+    return json.loads((TRIALS / name).read_text("utf8"))
 
 
-def contracts(told: dict) -> list[dict]:
-    """The clauses, what each one does, and what the two sides said when the trial was recorded."""
-    by_hand = json.loads((TRIALS / "readings.json").read_text("utf8"))
+def contracts() -> list[dict]:
+    """The clauses, what each one does, and what the two sides said when the trial was recorded.
+
+    The words that are underlined were chosen by hand. The model read the same: a test compares the
+    rulings of both readings on every date."""
+    by_hand, told = saved("readings.json"), saved(DEBATE)
     out = []
-    for contract in json.loads((TRIALS / "contracts.json").read_text("utf8")):
+    for contract in saved("contracts.json"):
         clauses = []
         for clause in contract["clauses"]:
             name = f"{contract['id']}/{clause['id']}"
-            heard = told.get(name)
-            points = heard["points"] if heard else by_hand[name]
+            points = by_hand[name]
             whole = f"{clause['head']} {clause['text']}"
             for p in points:
                 if p["words"] not in whole:
                     raise Missing(f"{name}: {p['words']!r} is not in the clause")
-            row = clause | {"points": [split(p) for p in points]}
-            if heard:
-                row["said"] = {
-                    d: {
-                        "arguments": day["arguments"],
-                        "model": day["model_would_say"]["verdict"],
-                    }
-                    for d, day in heard["days"].items()
+            said = {
+                d: {
+                    "arguments": spoken(day["arguments"]),
+                    "model": day["model_would_say"]["verdict"],
                 }
-            clauses.append(row)
+                for d, day in told[name]["days"].items()
+            }
+            clauses.append(clause | {"points": [split(p) for p in points], "said": said})
         out.append(contract | {"clauses": clauses})
     return sorted(out, key=lambda contract: ORDER.index(contract["id"]))
+
+
+def spoken(arguments: list[dict]) -> list[dict]:
+    """What a side said, once: a second try often repeats the first word for word."""
+    out: list[dict] = []
+    for a in arguments:
+        if any(a["side"] == b["side"] and a["quote"] == b["quote"] for b in out):
+            continue
+        whole = {k: finished(a[k]) for k in ("argument", "english")}
+        out.append({k: a[k] for k in ("side", "unit", "quote", "reason")} | whole)
+    return out
+
+
+def finished(text: str) -> str:
+    """An answer that ran out of room says so."""
+    text = CUT.sub("", text).strip()
+    return text if text.endswith((".", "!", "?", '"', "”", "»")) else text.rstrip(",;: ") + "…"
 
 
 def split(point: dict) -> dict:
@@ -299,9 +318,22 @@ def numbers(node: object) -> list[float]:
 # --- all together --------------------------------------------------------------------------------
 
 
+def exam() -> dict:
+    """The part of docs/evaluation.json that the page tells."""
+    d = json.loads((ROOT / "docs" / "evaluation.json").read_text("utf8"))
+    shown = ("right", "interval", "void_missed", "lawful_struck", "tokens")
+    return {
+        "clauses": d["clauses"],
+        "questions": d["questions"],
+        "right": d["systems"]["project"]["count"],
+        "again": d["second_look"]["table and reading"]["count"],
+        "examiners": {k: d["examiners"][k] for k in ("same", "questions")},
+        "quotes": {k: d["quotes"][k] for k in ("written", "false")},
+        "systems": {name: {k: m[k] for k in shown} for name, m in d["systems"].items()},
+    }
+
+
 def book() -> dict:
-    told = recorded()
-    exam = ROOT / "docs" / "evaluation.json"
     return {
         "checked": str(CHECKED),
         "days": DAYS,
@@ -315,9 +347,8 @@ def book() -> dict:
         },
         "consumer": {"units": [CONSUMER[0]], "why": CONSUMER_WHY, "act": CONSUMER_ACT},
         "adhesion": {"units": list(ADHESION), "why": ADHESION_WHY, "act": ADHESION_ACT},
-        "contracts": contracts(told),
-        "recorded": bool(told),
-        "exam": json.loads(exam.read_text("utf8")) if exam.exists() else None,
+        "contracts": contracts(),
+        "exam": exam(),
     }
 
 

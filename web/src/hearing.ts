@@ -79,7 +79,7 @@ function list(others: Passage[], main: Passage, l: Language): string {
 const marked = (text: string, words: string, here: boolean) => text.replace(words, () => `<b${here ? ' id="cited"' : ''}>${words}</b>`)
 
 function debate(s: Shown): string {
-  const said = s.clause?.said?.[s.card]
+  const said = s.clause?.said[s.card]
   if (!said) return ''
   const t = copy[s.l]
   const side = (name: Argument['side']) => {
@@ -88,7 +88,7 @@ function debate(s: Shown): string {
     return `<div class="side"><h4>${sides[s.l][s.contract]![name]}</h4>${tries.map((a) => argument(a, s.l)).join('')}${stands ? '' : `<p>${t.silent}</p>`}</div>`
   }
   const model = said.model !== s.verdict.judged[0].ruling ? `<p class="model">${t.model} ${sign(said.model)} ${marks[s.l][said.model].toLowerCase()}.</p>` : ''
-  return `<section class="debate"><h3>${t.debate}</h3><p class="note">${t.debate_note}</p>${side('tenant')}${side('landlord')}${model}</section>`
+  return `<details class="debate"><summary>${t.debate}</summary><p class="note">${t.debate_note}</p>${side('tenant')}${side('landlord')}${model}</details>`
 }
 
 function argument(a: Argument, l: Language): string {

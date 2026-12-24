@@ -1,0 +1,439 @@
+{
+ "agency/a1": {
+  "picked": [
+   "term"
+  ],
+  "heard": {
+   "term": {
+    "present": true,
+    "words": "El plazo de la locación se fija en veinticuatro (24) meses, contados desde la firma del presente contrato.",
+    "months": 24,
+    "temporary": false
+   }
+  }
+ },
+ "agency/a2": {
+  "picked": [
+   "advance_rent"
+  ],
+  "heard": {
+   "advance_rent": {
+    "present": true,
+    "words": "El alquiler se abonará por trimestre adelantado, dentro de los primeros cinco días de cada período.",
+    "months": 3
+   }
+  }
+ },
+ "agency/a3": {
+  "picked": [
+   "deposit"
+  ],
+  "heard": {
+   "deposit": {
+    "present": true,
+    "words": "La Locataria entrega en este acto una suma equivalente a tres (3) meses de alquiler en concepto de depósito en garantía. Al finalizar el contrato se le devolverán los mismos pesos entregados, sin actualización ni intereses.",
+    "months": 3,
+    "gives_back": "same_pesos",
+    "days_to_give_back": 0
+   },
+   "adjustment": {
+    "present": false,
+    "words": "null",
+    "every_months": null,
+    "how": "not_said"
+   },
+   "penalty": {
+    "present": false,
+    "words": "TERCERA. Depósito. La Locataria entrega en este acto una suma equivalente a tres (3) meses de alquiler en concepto de depósito en garantía. Al finalizar el contrato se le devolverán los mismos pesos entregados, sin actualización ni intereses.",
+    "percent_per_day": null,
+    "percent_per_month": null,
+    "months_of_rent": null,
+    "interest_on_interest_months": null
+   }
+  }
+ },
+ "agency/a4": {
+  "picked": [
+   "penalty"
+  ],
+  "heard": {
+   "penalty": {
+    "present": true,
+    "words": "La falta de pago en término devengará una multa del tres por ciento (3%) por cada día de atraso, calculada sobre el alquiler adeudado.",
+    "percent_per_day": 0.03,
+    "percent_per_month": null,
+    "months_of_rent": null,
+    "interest_on_interest_months": null
+   },
+   "arrears": {
+    "present": false,
+    "words": "CUARTA. Mora. La falta de pago en término devengará una multa del tres por ciento (3%) por cada día de atraso, calculada sobre el alquiler adeudado.",
+    "unpaid_months": null
+   }
+  }
+ },
+ "agency/a5": {
+  "picked": [
+   "early_exit",
+   "penalty"
+  ],
+  "heard": {
+   "early_exit": {
+    "present": true,
+    "words": "La Locataria no podrá dejar el inmueble antes del vencimiento del plazo por ningún motivo. Si lo hiciera, deberá pagar todos los alquileres que falten hasta el final.",
+    "forbidden": true,
+    "fee_months": null,
+    "fee_percent": null,
+    "wait_months": null,
+    "notice_days": null,
+    "fee_even_with_notice": null
+   },
+   "penalty": {
+    "present": false,
+    "words": "QUINTA. Rescisión. La Locataria no podrá dejar el inmueble antes del vencimiento del plazo por ningún motivo. Si lo hiciera, deberá pagar todos los alquileres que falten hasta el final.",
+    "percent_per_day": null,
+    "percent_per_month": null,
+    "months_of_rent": null,
+    "interest_on_interest_months": null
+   },
+   "acceleration": {
+    "present": true,
+    "words": "Si lo hiciera, deberá pagar todos los alquileres que falten hasta el final."
+   }
+  }
+ },
+ "agency/a6": {
+  "picked": [
+   "self_help"
+  ],
+  "heard": {
+   "self_help": {
+    "present": true,
+    "words": "SEXTA. Falta de pago. Vencidos dos períodos sin pago, la Locadora podrá cambiar la cerradura y retirar las pertenencias de la Locataria, sin necesidad de intervención judicial.",
+    "takes_it_back": true
+   },
+   "payment_demand": {
+    "present": false,
+    "words": "SEXTA. Falta de pago. Vencidos dos períodos sin pago, la Locadora podrá cambiar la cerradura y retirar las pertenencias de la Locataria, sin necesidad de intervención judicial.",
+    "no_demand": null,
+    "days": null
+   },
+   "arrears": {
+    "present": true,
+    "words": "Vencidos dos períodos sin pago, la Locadora podrá cambiar la cerradura y retirar las pertenencias de la Locataria, sin necesidad de intervención judicial.",
+    "unpaid_months": 2
+   }
+  }
+ },
+ "agency/a7": {
+  "picked": [
+   "repairs"
+  ],
+  "heard": {
+   "repairs": {
+    "present": true,
+    "words": "Todas las reparaciones del inmueble, incluidas las urgentes y las de estructura, estarán a cargo exclusivo de la Locataria, quien renuncia a pedir su reembolso.",
+    "tenant_pays_everything": true,
+    "no_urgent_repairs": null
+   },
+   "gives_up_claims": {
+    "present": true,
+    "words": "Todas las reparaciones del inmueble, incluidas las urgentes y las de estructura, estarán a cargo exclusivo de la Locataria, quien renuncia a pedir su reembolso."
+   }
+  }
+ },
+ "agency/a8": {
+  "picked": [
+   "excludes_people"
+  ],
+  "heard": {
+   "excludes_people": {
+    "present": true,
+    "words": "El inmueble será habitado únicamente por la Locataria. Queda prohibido el ingreso de niños como convivientes.",
+    "children_or_dependants": false
+   },
+   "family_stays": {
+    "present": false,
+    "words": "El inmueble será habitado únicamente por la Locataria. Queda prohibido el ingreso de niños como convivientes."
+   }
+  }
+ },
+ "agency/a9": {
+  "picked": [
+   "utilities"
+  ],
+  "heard": {
+   "utilities": {
+    "present": true,
+    "words": "La energía eléctrica, el gas y el agua corriente que se consuman durante la locación serán abonados por la Locataria."
+   },
+   "repairs": {
+    "present": false,
+    "words": "NOVENA. Servicios. La energía eléctrica, el gas y el agua corriente que se consuman durante la locación serán abonados por la Locataria.",
+    "tenant_pays_everything": null,
+    "no_urgent_repairs": null
+   }
+  }
+ },
+ "owner/o1": {
+  "picked": [
+   "term"
+  ],
+  "heard": {
+   "term": {
+    "present": true,
+    "words": "El contrato dura tres años a partir de hoy.",
+    "months": 36,
+    "temporary": false
+   }
+  }
+ },
+ "owner/o2": {
+  "picked": [
+   "advance_rent"
+  ],
+  "heard": {
+   "advance_rent": {
+    "present": true,
+    "words": "El inquilino paga por mes adelantado, del 1 al 10, por transferencia bancaria.",
+    "months": 1
+   }
+  }
+ },
+ "owner/o3": {
+  "picked": [
+   "adjustment"
+  ],
+  "heard": {
+   "adjustment": {
+    "present": true,
+    "words": "El alquiler se actualiza cada seis meses según la variación del índice de precios al consumidor que publica el INDEC.",
+    "every_months": 6,
+    "how": "other_index"
+   }
+  }
+ },
+ "owner/o4": {
+  "picked": [
+   "deposit"
+  ],
+  "heard": {
+   "deposit": {
+    "present": true,
+    "words": "El inquilino deja un mes de alquiler como depósito. Se le devuelve al entregar las llaves, al valor del último mes de alquiler.",
+    "months": 1,
+    "gives_back": "updated",
+    "days_to_give_back": 0
+   },
+   "key_money": {
+    "present": false,
+    "words": "null"
+   },
+   "key_return": {
+    "present": false,
+    "words": "null",
+    "can_refuse": null
+   }
+  }
+ },
+ "owner/o5": {
+  "picked": [
+   "expenses"
+  ],
+  "heard": {
+   "expenses": {
+    "present": true,
+    "words": "Las expensas ordinarias las paga el inquilino. Las extraordinarias también quedan a su cargo.",
+    "extraordinary": true
+   }
+  }
+ },
+ "owner/o6": {
+  "picked": [
+   "early_exit"
+  ],
+  "heard": {
+   "early_exit": {
+    "present": true,
+    "words": "6. Irse antes. El inquilino puede irse antes de tiempo avisando con treinta días. Paga una indemnización de un mes y medio de alquiler si se va durante el primer año, y de un mes si se va después.",
+    "forbidden": null,
+    "fee_months": 1.5,
+    "fee_percent": null,
+    "wait_months": null,
+    "notice_days": 30,
+    "fee_even_with_notice": null
+   }
+  }
+ },
+ "owner/o7": {
+  "picked": [
+   "payment_demand"
+  ],
+  "heard": {
+   "payment_demand": {
+    "present": true,
+    "words": "Si el inquilino debe dos meses, la dueña le reclama la deuda por carta documento y le da diez días corridos para pagar antes de iniciar el desalojo.",
+    "no_demand": false,
+    "days": 10
+   },
+   "arrears": {
+    "present": true,
+    "words": "Si el inquilino debe dos meses, la dueña le reclama la deuda por carta documento y le da diez días corridos para pagar antes de iniciar el desalojo.",
+    "unpaid_months": 2
+   }
+  }
+ },
+ "owner/o8": {
+  "picked": [
+   "repairs"
+  ],
+  "heard": {
+   "repairs": {
+    "present": true,
+    "words": "La dueña se ocupa de los arreglos que no sean por mal uso.",
+    "tenant_pays_everything": null,
+    "no_urgent_repairs": null
+   }
+  }
+ },
+ "usual/u1": {
+  "picked": [
+   "term"
+  ],
+  "heard": {
+   "term": {
+    "present": true,
+    "words": "La locación se conviene por el término de doce meses, con destino a vivienda permanente de la locataria.",
+    "months": 12,
+    "temporary": false
+   },
+   "sublet": {
+    "present": false,
+    "words": "null"
+   }
+  }
+ },
+ "usual/u2": {
+  "picked": [
+   "currency"
+  ],
+  "heard": {
+   "currency": {
+    "present": true,
+    "words": "El precio se pacta en dólares estadounidenses, y sólo con esa moneda podrá cancelarse.",
+    "only_that_currency": true
+   }
+  }
+ },
+ "usual/u3": {
+  "picked": [
+   "deposit"
+  ],
+  "heard": {
+   "deposit": {
+    "present": true,
+    "words": "La locataria constituye un depósito de garantía equivalente a dos meses de alquiler.",
+    "months": 24,
+    "gives_back": "same_pesos",
+    "days_to_give_back": null
+   }
+  }
+ },
+ "usual/u4": {
+  "picked": [
+   "penalty"
+  ],
+  "heard": {
+   "penalty": {
+    "present": true,
+    "words": "Los intereses por mora se fijan en el uno por ciento diario.",
+    "percent_per_day": 1,
+    "percent_per_month": null,
+    "months_of_rent": null,
+    "interest_on_interest_months": 0
+   }
+  }
+ },
+ "usual/u5": {
+  "picked": [
+   "penalty",
+   "acceleration"
+  ],
+  "heard": {
+   "penalty": {
+    "present": false,
+    "words": "Artículo 5. La falta de pago de un solo mes habilita al locador a exigir de una vez todos los alquileres pendientes hasta el vencimiento.",
+    "percent_per_day": null,
+    "percent_per_month": null,
+    "months_of_rent": null,
+    "interest_on_interest_months": null
+   },
+   "acceleration": {
+    "present": true,
+    "words": "La falta de pago de un solo mes habilita al locador a exigir de una vez todos los alquileres pendientes hasta el vencimiento."
+   },
+   "arrears": {
+    "present": false,
+    "words": "Artículo 5. La falta de pago de un solo mes habilita al locador a exigir de una vez todos los alquileres pendientes hasta el vencimiento.",
+    "unpaid_months": null
+   }
+  }
+ },
+ "usual/u6": {
+  "picked": [
+   "electronic_address"
+  ],
+  "heard": {
+   "electronic_address": {
+    "present": true,
+    "words": "Las partes fijan domicilio electrónico en los correos indicados al pie, donde serán válidas todas las notificaciones, incluida la intimación de pago."
+   },
+   "payment_demand": {
+    "present": false,
+    "words": "null",
+    "no_demand": null,
+    "days": null
+   }
+  }
+ },
+ "usual/u7": {
+  "picked": [
+   "guarantor_extension"
+  ],
+  "heard": {
+   "guarantor_extension": {
+    "present": true,
+    "words": "El garante responde también por las prórrogas y renovaciones que las partes acuerden en el futuro, sin necesidad de volver a firmar.",
+    "renewals_too": true
+   },
+   "guarantee": {
+    "present": false,
+    "words": "Artículo 7. El garante responde también por las prórrogas y renovaciones que las partes acuerden en el futuro, sin necesidad de volver a firmar.",
+    "only_one_type": null,
+    "worth_months": null
+   },
+   "renewal": {
+    "present": false,
+    "words": "null",
+    "gives_up_talks": null
+   },
+   "payment_demand": {
+    "present": false,
+    "words": "null",
+    "no_demand": null,
+    "days": null
+   }
+  }
+ },
+ "usual/u8": {
+  "picked": [
+   "sublet"
+  ],
+  "heard": {
+   "sublet": {
+    "present": true,
+    "words": "La locataria no podrá subalquilar ni ceder el contrato."
+   }
+  }
+ }
+}

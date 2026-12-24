@@ -140,3 +140,5 @@ The three contracts of the page were also read by the model, and there I could c
 These corrections are code around the model. They need no new answers: what it answered in the exam was recorded, and `reader.understand` reads those answers again. The practice clauses, where everything was already right (320 of 320 rulings), stay the same.
 
 So this will be **a second look**, with the same 60 clauses, the corrected table and the corrected arithmetic over the same recorded answers. It is measured once, and published next to the first number whatever it is. The headline stays with what sat the exam. Nobody has looked at a mistake of the exam when this is written.
+
+It was measured once, on 24 December 2026: 254 of 300. Only then were the mistakes read, and [the report](EVALUATION.md) says what they are. Nothing was changed because of them.

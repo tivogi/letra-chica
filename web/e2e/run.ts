@@ -281,7 +281,7 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
     const sizes = [[320, 640], [360, 740], [390, 844], [844, 390], [768, 1024], [999, 700], [1000, 700], [1024, 768], [1240, 800], [1300, 800], [1440, 900], [1920, 1080]] as const
     await Promise.all(sizes.map(async ([width, height]) => {
       for (const l of ['es', 'en']) for (const c of ['usual', 'agency', 'yours']) {
-        const { page } = await visit(browser, `?l=${l}&still&d=B&c=${c}`, { viewport: { width, height } }, faked)
+        const { page } = await visit(browser, `?l=${l}&still&d=B&c=${c}`, { viewport: { width, height } })
         const bad = await page.evaluate(() => {
           const out: string[] = []
           if (document.documentElement.scrollWidth > innerWidth) out.push('scrolls sideways')
@@ -309,10 +309,10 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
     return `${sizes.length} sizes`
   },
 
-  async 'accessible: the contracts, the form, the phone and the parts that need a recording'(browser) {
+  async 'accessible: the contracts, the form, the phone and everything that opens'(browser) {
     const views: [string, BrowserContextOptions][] = [['?l=es&still&c=agency&d=B', {}], ['?l=en&still&c=owner&d=C&k=o5', {}], ['?l=es&still&c=yours', {}], ['?l=en&still&c=usual', PHONE]]
     await Promise.all(views.map(async ([query, options]) => {
-      const { page } = await visit(browser, query, options, faked)
+      const { page } = await visit(browser, query, options)
       for (const s of await page.locator('summary').all()) await s.click()
       await page.evaluate(axe)
       const found = await page.evaluate(() => (window as unknown as { axe: { run(): Promise<{ violations: { id: string; nodes: { html: string; failureSummary: string }[] }[] }> } }).axe.run())
@@ -323,22 +323,35 @@ const checks: Record<string, (browser: Browser) => Promise<string>> = {
 
   async 'a quote that is not in the law is shown struck out, and what a model wrote is only text'(browser) {
     const { page, errors } = await visit(browser, '?l=es&still&c=usual&d=B', {}, faked)
+    await page.click('.debate summary')
     assert.match(await text(page, '.rejected'), /una frase inventada para probar.*no está en la ley/s)
     assert.match(await text(page, '.argument'), /<b>texto<\/b> de prueba/)
     assert.equal(await page.locator('.debate .argument b').count(), 0)
     assert.match(await text(page, '.debate .side:nth-of-type(2)'), /demasiado corta/)
     assert.match(await text(page, '.model'), /discutible/)
-    assert.match(await text(page, '.exam .lead'), /270 de 300/)
-    assert.equal(await page.locator('.exam .row').count(), 10)
     assert.deepEqual(errors, [])
     return 'struck out'
   },
 
-  async 'the page only claims what was recorded'(browser) {
+  async 'the exam is told with its own numbers, the bad ones too'(browser) {
     const { page } = await visit(browser)
-    assert.equal(await page.locator('.exam').count(), book.exam ? 1 : 0)
-    assert.equal((await page.locator('.how').innerText()).includes('hecho a mano'), !book.recorded)
-    return book.recorded ? 'read by a model' : 'read by hand, and it says so'
+    const { right, again, questions, systems } = book.exam
+    assert.match(await text(page, '.exam .lead'), new RegExp(`${right} de ${questions}`))
+    assert.match(await text(page, '.exam .said'), new RegExp(`${again} de ${questions}, pero ya no eran nuevas`))
+    assert.match(await text(page, '.exam .said'), new RegExp(`Acertó ${Math.round(100 * systems.debate!.right)} de cada 100`))
+    assert.equal(await page.locator('.exam .row').count(), Object.keys(systems).length)
+    return `${right} of ${questions}`
+  },
+
+  async 'the argument that was recorded is one press away, and it is of the date on screen'(browser) {
+    const { page } = await visit(browser, '?l=es&still&c=agency&d=B&k=a6')
+    assert.equal(await page.locator('.debate .side').first().isVisible(), false)
+    await page.click('.debate summary')
+    const said = await text(page, '.debate')
+    const { arguments: recorded } = book.contracts.find((c) => c.id === 'agency')!.clauses.find((c) => c.id === 'a6')!.said.B
+    for (const a of recorded.filter((a) => a.reason === 'ok')) assert.ok(said.includes(a.argument), a.argument)
+    assert.equal(await page.locator('.debate .rejected').count(), recorded.filter((a) => a.reason !== 'ok').length)
+    return `${recorded.length} tries`
   },
 
   async 'less movement: everything is in its place at once'(browser) {

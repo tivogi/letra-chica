@@ -1,11 +1,13 @@
 """The exam: what the examiners said, how much they agree, and the key."""
 
 import json
+import re
 from collections import Counter
 
 from juicio.law import ROOT
 
 EXAM = ROOT / "exam"
+YEARS = re.compile(r"plazo[^:;]*: *(\d+) *(mes|año)", re.IGNORECASE)
 DAYS = {
     "A": "2018-03-01",
     "B": "2021-06-01",
@@ -84,3 +86,10 @@ def key() -> list[dict]:
         rows.append(clause | {"answers": answers})
     write("key", rows)
     return rows
+
+
+def term_years(facts: str) -> float | None:
+    found = YEARS.search(facts)
+    if not found:
+        return None
+    return int(found[1]) / (12 if found[2].lower() == "mes" else 1)

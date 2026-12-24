@@ -10,6 +10,7 @@ from juicio.corpus.units import units
 from juicio.exam import DAYS
 from juicio.law import RAW, ROOT, SHORT, law, on, shorten
 from juicio.page import build
+from juicio.reader import understand
 from juicio.rules import Point, judge
 
 
@@ -69,6 +70,37 @@ def test_every_ruling_of_every_day_finds_its_law(book):
                     adhesion=contract["adhesion"],
                 )
                 assert all(len(text(u, day)) == 1 for r in ruling.rulings for u in r.units)
+
+
+def test_the_model_reads_the_contracts_of_the_page_like_we_do(book):
+    """The page says so. What it answered was recorded; the checks around it are today's."""
+    heard = build.saved(build.HEARD)
+    dates = [*DAYS.values(), *(entry["from"] for entry in book["laws"])]
+    for contract in book["contracts"]:
+        case = {
+            "term_years": contract["months"] / 12,
+            "business": contract["business"],
+            "adhesion": contract["adhesion"],
+        }
+        for clause in contract["clauses"]:
+            said = heard[f"{contract['id']}/{clause['id']}"]
+            text = f"{clause['head']} {clause['text']}"
+            model = list(understand(text, said["picked"], said["heard"]))
+            ours = [Point(p["kind"], p["words"], p["values"]) for p in clause["points"]]
+            for day in map(date.fromisoformat, dates):
+                a, b = judge(model, day, **case), judge(ours, day, **case)
+                assert (a.verdict, a.part) == (b.verdict, b.part), (clause["id"], day)
+
+
+def test_nothing_that_a_model_said_is_left_half_way(book):
+    for contract in book["contracts"]:
+        for clause in contract["clauses"]:
+            assert set(clause["said"]) == set(DAYS)
+            for day in clause["said"].values():
+                assert {a["side"] for a in day["arguments"]} == {"tenant", "landlord"}
+                for a in day["arguments"]:
+                    assert a["argument"].endswith((".", "!", "?", "…", '"', "”", "»"))
+                    assert a["english"] and not build.CUT.search(a["argument"] + a["english"])
 
 
 def test_a_piece_that_falls_is_not_a_clause_that_falls():

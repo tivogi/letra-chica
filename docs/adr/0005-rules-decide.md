@@ -16,8 +16,8 @@ The debate stays as a rival in the exam and as something to read in the page. It
 
 ## Alternatives
 
-- **The model rules, with the articles in front:** simpler, and measured in the exam as a rival.
-- **The debate rules:** the original idea. It costs several times more, and the exam says whether it is worth it.
+- **The model rules, with the articles in front:** simpler. Measured later as a rival: 59.7% against 81.3%, and 64.0% with a model twice as big.
+- **The debate rules:** the original idea. It costs several times more, and the exam said that it is not worth it ([0009](0009-the-debate-lost.md)).
 - **Train a model:** there is no public set of clauses with their rulings.
 
 ## Consequences

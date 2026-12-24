@@ -93,9 +93,11 @@ The page has the same evaluator in TypeScript. `web/tests/rulings.json` carries 
 
 1. The model picks topics from a closed list. Words that give a topic away ("depósito", "cerradura") add theirs.
 2. It looks at each candidate alone: is it there, in which words, with what numbers.
-3. Code checks it. The words must be in the clause. A number must be written in it, in digits or in letters: "un mes y medio" is 1.5.
+3. Code checks it. The words must be in the clause. A number must be written in it, in digits or in letters: "un mes y medio" is 1.5. If the model copied it in another way, such as 0.03 for "3%", the one in the clause counts.
 
 Two of three have to agree: picked, given away by its words, found when looked at.
+
+Asking and checking are apart. `read` asks; `understand` is a plain function that takes what the model answered and decides what counts. So the recorded answers of the exam can be read again after a correction, without a model: that is how the second look was measured.
 
 ## What can go wrong
 
@@ -105,7 +107,7 @@ Two of three have to agree: picked, given away by its words, found when looked a
 | The model reads a number that is not there | It is dropped, and the rules see it as unknown |
 | The clause gives orders to the model | The answer has a fixed shape, there are no tools, and the ruling does not come from the model. Four kinds of attack are part of the exam |
 | An official page changes | The chains stop matching and the old copy stays |
-| A recorded trial does not match the rules of today | The page is not built |
+| The recorded reading of a contract of the page stops leading to its rulings | A test fails: the page says that the model read the same as we did |
 | `book.json` does not arrive | The page says so and offers to try again |
 
 ## Security and privacy
@@ -121,11 +123,12 @@ Two of three have to agree: picked, given away by its words, found when looked a
 - **Rules:** every kind on every date; every ruling has a unit in force that day.
 - **Page data:** up to date with the rules, valid against its schema, every sewn phrase is in its text.
 - **Browser:** the thread touches the words, 125 rulings print their own law, twelve sizes, letters twice as big, two languages, keyboard, a phone, blanks that are empty or impossible, no motion, no data, and no request to anybody else.
-- **Quality:** the exam, with [its protocol](EVALUATION-PROTOCOL.md). It has not been sat yet.
+- **Quality:** the exam, with [its protocol](EVALUATION-PROTOCOL.md) and [its result](EVALUATION.md): 81.3% of 300 answers, against 64.0% for the best model that was asked directly. The report is written by a command, and a test compares it with the numbers.
 
 ## Known limits
 
-- The table covers what we thought a rental clause can do. Something new falls in "other" and gets no objection.
+- The table covers what we thought a rental clause can do. Something new falls in "other" and gets no objection. The exam found three such holes: a landlord that answers for no damage, a guarantor for any debt without a limit, and prices or services that one side can change alone.
+- The small model sees the topic of a clause better than its details. Most of what the system misses starts there.
 - The rules were written by reading statutes, with an AI model. No lawyer has reviewed them. Two AI reviewers did, and they found mistakes that are now corrected: there may be more.
 - The key of the exam comes from two AI agents that agree with each other. They are copies of the model that wrote the rules, so they can also be wrong together.
 - The page takes the word of whoever fills in the form about who wrote the text and who the landlord is.

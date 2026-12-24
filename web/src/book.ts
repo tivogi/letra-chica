@@ -27,7 +27,7 @@ export interface Clause {
   text: string
   en: string
   points: Point[]
-  said?: Record<DayName, { arguments: Argument[]; model: Ruling }>
+  said: Record<DayName, { arguments: Argument[]; model: Ruling }>
 }
 export interface Contract {
   id: string
@@ -50,7 +50,10 @@ export interface Score {
 export interface Exam {
   clauses: number
   questions: number
-  examiners: { questions: number; same: number; kappa: number }
+  /** Right answers in the exam, and with the same questions after correcting the system. */
+  right: number
+  again: number
+  examiners: { questions: number; same: number }
   systems: Record<string, Score>
   quotes: { written: number; false: number }
 }
@@ -60,9 +63,7 @@ export interface Book extends Rules {
   laws: { name: string; from: string; es: string; en: string; url: string }[]
   passages: Passage[]
   contracts: Contract[]
-  /** Whether a model read these clauses. If not, they were read by hand. */
-  recorded: boolean
-  exam: Exam | null
+  exam: Exam
 }
 
 export const DAY_NAMES: DayName[] = ['A', 'B', 'C', 'D', 'E']

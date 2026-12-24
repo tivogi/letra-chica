@@ -12,6 +12,6 @@
 
 **Do not:** let a system that sits the exam write or change its answers, or change the expected answers after seeing results.
 
-**What happened:** the plan was that a person would review the expected answers. No lawyer was available, so two AI examiners wrote them, each one alone. That is weaker, and the protocol says so next to the result.
+**What happened:** the plan was that a person would review the expected answers. No lawyer was available, so two AI examiners wrote them, each one alone. That is weaker, and the protocol says so next to the result. The debate lost, and [ADR 0009](../docs/adr/0009-the-debate-lost.md) records what follows.
 
 **Done when:** I approved the budget, the report was generated, and there is a decision record: keep the debate, simplify it, or change the size of the model. If a single call does as well, say it in the first line.
