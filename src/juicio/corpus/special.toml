@@ -1,0 +1,47 @@
+# Articles outside the Code that a rental contract meets. Each version names the
+# official page it is read from and the line it begins with. The dates come from
+# the acts themselves.
+
+[[article]]
+statute = "27.551"
+number = "13"
+title = "Garantía"
+versions = [
+  { page = "l27551", begins = "Art. 13.- Garantía. ", from = 2020-07-01, to = 2023-12-29, act = "Ley 27.551, artículo 13" },
+]
+ended_by = "Decreto 70/2023, artículo 249"
+
+[[article]]
+statute = "27.551"
+number = "14"
+title = "Ajustes"
+versions = [
+  { page = "l27551", begins = "Art. 14.- Ajustes. ", from = 2020-07-01, to = 2023-10-18, act = "Ley 27.551, artículo 14" },
+  { page = "l27737", begins = "Artículo 14: Ajustes. ", from = 2023-10-18, to = 2023-12-29, act = "Ley 27.737, artículo 5" },
+]
+ended_by = "Decreto 70/2023, artículo 249"
+
+[[article]]
+statute = "24.240"
+number = "2"
+title = "Proveedor"
+versions = [
+  { page = "l24240", begins = "ARTICULO 2º — PROVEEDOR.", from = 2015-08-01, act = "Ley 24.240, artículo 2" },
+]
+
+[[article]]
+statute = "24.240"
+number = "37"
+title = "Interpretación"
+versions = [
+  { page = "l24240", begins = "ARTICULO 37. — Interpretación. ", from = 2015-08-01, act = "Ley 24.240, artículo 37" },
+]
+
+[[article]]
+statute = "CPCCN"
+number = "684 bis"
+title = "Desocupación inmediata"
+versions = [
+  { page = "l25488", begins = "En los supuestos en que la causal invocada", from = 2015-08-01, to = 2026-12-15, act = "Ley 25.488, artículo 1" },
+  { page = "l27831", begins = "Artículo 684 bis: ", from = 2026-12-15, act = "Ley 27.831, artículo 20" },
+]

@@ -1,0 +1,149 @@
+# Acts that changed articles of the Civil and Commercial Code.
+# Dates were read in the notes of the official text, never from memory.
+# `in_force` follows the act itself or, when it says nothing, article 5 of the
+# Code: laws rule after the eighth day of their publication.
+
+[code]
+name = "Código Civil y Comercial"
+act = "Ley 26.994"
+in_force = 2015-08-01
+why = "Law 27.077, article 1, moved the start to 1 August 2015"
+original = "ccc_original"
+current = "ccc_vigente"
+
+[acts."27.551"]
+name = "Ley 27.551"
+page = "l27551"
+published = 2020-06-30
+in_force = 2020-07-01
+why = "article 23: the day after its publication, for contracts signed from then on"
+only_new_contracts = true
+
+[acts."27.737"]
+name = "Ley 27.737"
+page = "l27737"
+published = 2023-10-17
+in_force = 2023-10-18
+why = "article 12: the day after its publication"
+
+[acts."70/2023"]
+name = "Decreto 70/2023"
+page = "dnu70"
+published = 2023-12-21
+in_force = 2023-12-29
+why = "it gives no date, so article 5 of the Code applies: after the eighth day"
+
+[acts."27.831"]
+name = "Ley 27.831"
+page = "l27831"
+published = 2026-12-14
+in_force = 2026-12-15
+why = "article 40: the day after its publication"
+
+# Acts that touched other articles, each of them once. Their pages are not
+# needed: the text before is the original one and the text after is today's.
+
+[[single]]
+name = "Decreto 70/2023, artículo 260"
+articles = ["1219"]
+in_force = 2023-12-29
+why = "adds point d); same date as the rest of the decree"
+
+[[single]]
+name = "Decreto 338/2025, artículo 11"
+articles = ["75"]
+in_force = 2025-05-20
+why = "the official note says the day of its publication"
+
+[[single]]
+name = "Ley 27.271"
+articles = ["2189", "2210"]
+in_force = 2016-09-15
+why = "the official note says from its publication"
+
+[[single]]
+name = "Ley 27.363, artículo 2"
+articles = ["702"]
+in_force = 2017-07-04
+why = "published 26 June 2017, no date in the note: article 5 of the Code"
+
+[[single]]
+name = "Ley 27.440"
+articles = ["1673", "1692", "1693", "1839"]
+in_force = 2018-05-19
+why = "published 11 May 2018, no date in the note: article 5 of the Code"
+
+[[single]]
+name = "Decreto 62/2019, artículo 2"
+articles = ["1907"]
+in_force = 2019-01-22
+why = "the official note says the day of its publication"
+
+[[single]]
+name = "Ley 27.586"
+articles = ["2537", "2561"]
+in_force = 2020-12-24
+why = "published 16 December 2020, no date in the note: article 5 of the Code"
+
+[[single]]
+name = "Ley 27.587"
+articles = ["2386", "2457", "2458", "2459"]
+in_force = 2020-12-24
+why = "published 16 December 2020, no date in the note: article 5 of the Code"
+
+[[single]]
+name = "Decreto 1017/2024, artículo 14"
+articles = ["2071"]
+in_force = 2024-11-13
+why = "the official note says the day of its publication"
+
+[[single]]
+name = "Ley 27.799"
+articles = ["2532", "2560"]
+in_force = 2026-01-02
+why = "the official note says the day of its publication"
+
+# One character differs between the two official copies and no act explains it.
+[[slip]]
+article = "2277"
+what = "a hyphen that today's copy does not have"
+
+[[slip]]
+article = "2446"
+what = "a capital i typed where the other copy has a lower case L"
+
+# The decree repealed Law 27.551, which had written these articles again, and did
+# not say what replaced them. Two readings exist: the text of that law stays, or
+# the one from before comes back. The official copy keeps the text of the law.
+
+[[disputed]]
+article = "1222"
+from = 2023-12-29
+to = 2026-12-15
+act = "Decreto 70/2023, artículo 249"
+why = "Law 27.831 had to bring this article back in 2026, which suggests that it had fallen with Law 27.551. The texts of 2015 and 2020 both ask for ten days."
+
+[[disputed]]
+article = "75"
+from = 2023-12-29
+to = 2025-05-20
+act = "Decreto 70/2023, artículo 249"
+why = "Decree 338/2025 brought this article back, which suggests that it had fallen with Law 27.551."
+
+[[disputed]]
+article = "1203"
+from = 2023-12-29
+act = "Decreto 70/2023, artículo 249"
+why = "No act has settled which of the two texts is in force."
+
+[[disputed]]
+article = "1209"
+from = 2023-12-29
+act = "Decreto 70/2023, artículo 249"
+why = "No act has settled which of the two texts is in force. The one of 2015 let the parties agree who pays; the one of 2020 did not."
+
+[[disputed]]
+article = "1351"
+from = 2023-12-29
+act = "Decreto 70/2023, artículo 249"
+why = "No act has settled which of the two texts is in force."
