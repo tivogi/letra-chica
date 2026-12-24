@@ -1,0 +1,1163 @@
+# What the law says about each thing a rental clause can do.
+#
+# `reads`  what the model must find in the clause. The model never sees the rules.
+# `rule`   the first one that is true on the day of the case gives the ruling.
+#          `from` and `to` name laws (days.toml). Without `when`, it always applies.
+# `gives_up`  the clause gives up a right that the law of that day gives the tenant. Between two
+#          private people it stands. If the landlord is a business, Law 24.240 strikes it out.
+#
+# Ruling: "void", "disputed" or "stands" (nothing in the law against it).
+
+# ----------------------------------------------------------------- money to get in
+
+[deposit]
+es = "Depósito de garantía"
+en = "Deposit"
+says = "cuánto dinero se deja como depósito de garantía, o cómo y cuándo se devuelve"
+cues = ["dep[oó]sito", "en garant[ií]a la suma"]
+[deposit.reads]
+months = "number: a cuántos meses de alquiler equivale el depósito"
+gives_back = "one of: updated | same_pesos | not_said: si se devuelve a valor actualizado o del último alquiler (updated), o la misma suma que se entregó sin actualizar (same_pesos)"
+days_to_give_back = "number: cuántos días después de la entrega del inmueble se devuelve; 0 si es en el acto"
+[[deposit.rule]]
+to = "27.551"
+when = "months > max(1, term_years)"
+ruling = "void"
+units = ["1196.b"]
+cap = "max(1, term_years)"
+why_es = "Para una vivienda se puede pedir hasta un mes de alquiler por cada año de contrato. Acá el tope es {cap}."
+why_en = "For a home, the deposit can be up to one month of rent for each year of the contract. Here the cap is {cap}."
+do_es = "Podés reclamar lo que pagaste de más."
+do_en = "You can ask for the excess back."
+[[deposit.rule]]
+from = "27.551"
+to = "70/2023"
+when = "months > 1"
+ruling = "void"
+units = ["1196.b"]
+cap = "1"
+why_es = "Para una vivienda no se puede pedir más que el primer mes de alquiler."
+why_en = "For a home, the deposit cannot be more than the first month of rent."
+do_es = "Podés reclamar lo que pagaste de más."
+do_en = "You can ask for the excess back."
+[[deposit.rule]]
+from = "27.551"
+to = "70/2023"
+when = "gives_back == 'same_pesos' or days_to_give_back > 0"
+ruling = "void"
+units = ["1196.b"]
+why_es = "El depósito vuelve en el momento de entregar la vivienda y al valor del último mes de alquiler."
+why_en = "The deposit is returned when the home is handed back, at the value of the last month of rent."
+do_es = "Pedí la devolución al valor del último alquiler el mismo día que entregás las llaves."
+do_en = "Ask for the value of the last rent on the day you hand over the keys."
+[[deposit.rule]]
+to = "27.551"
+ruling = "stands"
+units = ["1196.b"]
+why_es = "No pasa el tope de un mes por año de contrato. El Código de 2015 no dice a qué valor se devuelve."
+why_en = "It does not go over one month for each year. The Code of 2015 does not say at what value it is returned."
+[[deposit.rule]]
+from = "27.551"
+to = "70/2023"
+ruling = "stands"
+units = ["1196.b"]
+why_es = "No pasa del primer mes de alquiler."
+why_en = "It is not more than the first month of rent."
+[[deposit.rule]]
+from = "70/2023"
+ruling = "stands"
+units = ["1196.1"]
+why_es = "Desde el decreto 70/2023 el monto, la moneda y la forma de devolverlo se acuerdan libremente."
+why_en = "Since Decree 70/2023 the amount, the currency and the way it is returned are freely agreed."
+do_es = "Ya no hay tope: se negocia antes de firmar."
+do_en = "There is no cap any more: negotiate it before signing."
+
+[advance_rent]
+es = "Alquiler por adelantado"
+en = "Rent paid in advance"
+says = "cuántos meses de alquiler se pagan juntos o por adelantado, o cada cuánto tiempo se paga"
+cues = ["adelantad", "anticipad", "por semana", "semanal", "quincenal", "trimestr", "semestre", "bimestr"]
+[advance_rent.reads]
+months = "number: cuántos meses de alquiler se pagan juntos o por adelantado (1 si se paga mes a mes; 0.5 si es por quincena; 0.25 si es por semana)"
+[[advance_rent.rule]]
+to = "70/2023"
+when = "months > 1"
+ruling = "void"
+units = ["1196.a"]
+why_es = "Para una vivienda no se puede exigir más de un mes de alquiler por adelantado."
+why_en = "For a home, no more than one month of rent can be demanded in advance."
+do_es = "Podés pagar mes a mes."
+do_en = "You can pay month by month."
+[[advance_rent.rule]]
+from = "27.551"
+to = "70/2023"
+when = "months < 1"
+ruling = "void"
+units = ["27.551/14.2"]
+why_es = "El precio se fija por períodos mensuales."
+why_en = "The price is set by the month."
+do_es = "Podés pagar por mes."
+do_en = "You can pay by the month."
+[[advance_rent.rule]]
+from = "70/2023"
+when = "months < 1"
+ruling = "void"
+units = ["1196.2"]
+why_es = "Cada cuánto se paga se acuerda, pero nunca en períodos de menos de un mes."
+why_en = "How often rent is paid is agreed, but never for periods shorter than a month."
+do_es = "Podés pagar por mes."
+do_en = "You can pay by the month."
+[[advance_rent.rule]]
+to = "70/2023"
+ruling = "stands"
+units = ["1196.a"]
+why_es = "Un mes por adelantado está permitido."
+why_en = "One month in advance is allowed."
+[[advance_rent.rule]]
+from = "70/2023"
+ruling = "stands"
+units = ["1196.2"]
+why_es = "Desde el decreto 70/2023 se puede acordar pagar varios meses juntos."
+why_en = "Since Decree 70/2023 the parties may agree to pay several months together."
+do_es = "Es legal: se negocia antes de firmar."
+do_en = "It is legal: negotiate it before signing."
+
+[key_money]
+es = "Valor llave o pago de ingreso"
+en = "Key money"
+says = "un pago único por entrar o por firmar (valor llave, derecho de ingreso, gastos de reserva) que no es alquiler, depósito ni comisión"
+cues = ["llave", "derecho de ingreso", "pago de ingreso", "gastos? de (ingreso|reserva|admisi)", "por [uú]nica vez"]
+[[key_money.rule]]
+to = "70/2023"
+ruling = "void"
+units = ["1196.c"]
+why_es = "Para una vivienda no se puede pedir valor llave ni un pago parecido."
+why_en = "For a home, key money or anything like it cannot be demanded."
+do_es = "Podés reclamar que te lo devuelvan."
+do_en = "You can ask for it back."
+[[key_money.rule]]
+from = "70/2023"
+ruling = "stands"
+units = []
+why_es = "El decreto 70/2023 sacó la prohibición y la ley no dice nada más."
+why_en = "Decree 70/2023 removed the ban and the law says nothing else."
+do_es = "Es legal: se negocia antes de firmar."
+do_en = "It is legal: negotiate it before signing."
+
+[promissory_note]
+es = "Pagarés"
+en = "Promissory notes"
+says = "que el inquilino firme pagarés, cheques u otros documentos de deuda aparte del contrato"
+cues = ["pagar[eé]s?\\b", "cheques?", "letra de cambio", "documentos? (en blanco|de deuda)"]
+[[promissory_note.rule]]
+from = "27.551"
+to = "70/2023"
+ruling = "void"
+units = ["1196.d"]
+why_es = "Para una vivienda no se puede pedir la firma de pagarés ni de otro documento fuera del contrato."
+why_en = "For a home, promissory notes or any document outside the contract cannot be demanded."
+do_es = "Podés pedir que te devuelvan los documentos firmados."
+do_en = "You can ask for the signed documents back."
+[[promissory_note.rule]]
+ruling = "stands"
+units = []
+why_es = "En esta fecha ninguna regla lo prohíbe."
+why_en = "No rule forbids it on this date."
+do_es = "Si firmás, que el documento diga a qué contrato corresponde."
+do_en = "If you sign, make sure the document names the contract."
+
+[guarantee]
+es = "Garantía exigida"
+en = "Required guarantee"
+says = "qué tipo de garantía o garante exige el locador para firmar, o por cuánto valor"
+cues = ["garant[ií]a propietaria", "garante", "cauci[oó]n", "aval", "[uú]nica garant", "recibo de sueldo"]
+[guarantee.reads]
+only_one_type = "yes/no: el locador acepta solamente un tipo de garantía y rechaza cualquier otra"
+worth_months = "number: por cuántos meses de alquiler tiene que responder o valer la garantía"
+[[guarantee.rule]]
+from = "27.551"
+to = "70/2023"
+when = "worth_months > 10"
+ruling = "void"
+units = ["27.551/13.2"]
+why_es = "La garantía no puede pasar de cinco veces el alquiler mensual, o diez si es con recibo de sueldo."
+why_en = "The guarantee cannot be worth more than five times the monthly rent, or ten with a payslip."
+do_es = "Podés ofrecer una garantía dentro del tope."
+do_en = "You can offer a guarantee within the cap."
+[[guarantee.rule]]
+from = "27.551"
+to = "70/2023"
+when = "worth_months > 5"
+ruling = "void"
+units = ["27.551/13.2"]
+why_es = "La garantía no puede pasar de cinco veces el alquiler mensual."
+why_en = "The guarantee cannot be worth more than five times the monthly rent."
+do_es = "Podés ofrecer una garantía dentro del tope."
+do_en = "You can offer a guarantee within the cap."
+[[guarantee.rule]]
+from = "27.551"
+to = "70/2023"
+when = "only_one_type"
+ruling = "void"
+units = ["27.551/13.3"]
+why_es = "Proponés al menos dos garantías de la lista de la ley y el locador tiene que aceptar una."
+why_en = "You offer at least two guarantees from the list in the law, and the landlord must accept one."
+do_es = "Ofrecé dos: por ejemplo, seguro de caución y recibo de sueldo."
+do_en = "Offer two: for example, a surety bond and a payslip."
+[[guarantee.rule]]
+ruling = "stands"
+units = []
+why_es = "En esta fecha ninguna regla limita la garantía que se puede pedir así."
+why_en = "No rule limits a guarantee asked for like this on this date."
+
+# ----------------------------------------------------------------- time
+
+[term]
+es = "Duración del contrato"
+en = "Length of the contract"
+says = "cuánto dura el contrato"
+cues = ["plazo de (la|esta|duraci)", "duraci[oó]n", "vigencia", "por el (plazo|t[eé]rmino) de", "vencer?[aá]? el d[ií]a"]
+[term.reads]
+months = "number: cuántos meses dura el contrato (2 años son 24)"
+temporary = "yes/no: es un alquiler temporario, turístico o por una necesidad pasajera"
+[[term.rule]]
+when = "months > 240"
+ruling = "void"
+units = ["1197.1"]
+why_es = "Un alquiler de vivienda no puede durar más de veinte años."
+why_en = "A rental of a home cannot last more than twenty years."
+do_es = "Vale hasta los veinte años."
+do_en = "It holds up to twenty years."
+[[term.rule]]
+to = "27.551"
+when = "months < 24 and not temporary"
+ruling = "void"
+units = ["1198.1"]
+why_es = "El plazo mínimo es de dos años. Si el contrato dice menos, vale por dos años."
+why_en = "The minimum is two years. If the contract says less, it lasts two years."
+do_es = "Podés quedarte hasta cumplir los dos años."
+do_en = "You can stay until the two years are over."
+[[term.rule]]
+from = "27.551"
+to = "70/2023"
+when = "months < 36 and not temporary"
+ruling = "void"
+units = ["1198.1"]
+why_es = "El plazo mínimo es de tres años. Si el contrato dice menos, vale por tres años."
+why_en = "The minimum is three years. If the contract says less, it lasts three years."
+do_es = "Podés quedarte hasta cumplir los tres años."
+do_en = "You can stay until the three years are over."
+[[term.rule]]
+to = "70/2023"
+when = "temporary and months > 3"
+ruling = "void"
+units = ["1199.b"]
+why_es = "Si pasa de tres meses se presume que no es temporario, y rige el plazo mínimo."
+why_en = "Beyond three months it is presumed not to be temporary, and the minimum length applies."
+do_es = "Podés pedir el plazo mínimo legal."
+do_en = "You can ask for the legal minimum."
+[[term.rule]]
+ruling = "stands"
+units = ["1198.1"]
+why_es = "Respeta el plazo que pide la ley de esta fecha."
+why_en = "It respects the length the law of this date asks for."
+
+[landlord_exit]
+es = "El locador puede terminarlo antes"
+en = "The landlord can end it early"
+says = "que el locador pueda terminar el contrato antes de tiempo sin que el inquilino haya incumplido (por venta, para uso propio, o porque quiere)"
+cues = ["el (locador|propietario) podr[aá] (rescindir|resolver|dar por|poner fin)", "sin expresi[oó]n de causa", "necesidad de(l)? (inmueble|vivienda)", "uso propio", "venta del inmueble", "vende"]
+[landlord_exit.reads]
+because_of_sale = "yes/no: termina solamente si el inmueble se vende"
+[[landlord_exit.rule]]
+to = "70/2023"
+when = "because_of_sale"
+ruling = "disputed"
+units = ["1189.b", "1198.1"]
+why_es = "Se puede pactar que la venta termine el contrato, pero el plazo mínimo legal protege a quien alquila. Lo decide un juez."
+why_en = "The parties may agree that a sale ends the contract, but the legal minimum protects the tenant. A judge decides."
+do_es = "Si venden antes del plazo mínimo, podés resistir la salida."
+do_en = "If they sell before the legal minimum, you can refuse to leave."
+[[landlord_exit.rule]]
+to = "70/2023"
+ruling = "void"
+units = ["1198.1"]
+why_es = "El plazo mínimo es de quien alquila: el locador no puede cortarlo sin un incumplimiento."
+why_en = "The minimum length belongs to the tenant: the landlord cannot cut it without a breach."
+do_es = "Podés quedarte hasta el final del plazo mínimo."
+do_en = "You can stay until the end of the legal minimum."
+[[landlord_exit.rule]]
+from = "70/2023"
+when = "because_of_sale"
+ruling = "stands"
+units = ["1189.b"]
+why_es = "La ley deja pactar que la venta termine el contrato."
+why_en = "The law lets the parties agree that a sale ends the contract."
+do_es = "Negociá un aviso de varios meses antes de firmar."
+do_en = "Negotiate several months of notice before signing."
+[[landlord_exit.rule]]
+from = "70/2023"
+ruling = "stands"
+gives_up = true
+units = ["1219.d"]
+why_es = "Desde el decreto 70/2023 el locador puede terminar el contrato por cualquier causa escrita en él."
+why_en = "Since Decree 70/2023 the landlord can end the contract for any cause written in it."
+do_es = "Negociá un aviso de varios meses antes de firmar."
+do_en = "Negotiate several months of notice before signing."
+
+[early_exit]
+es = "Irse antes de tiempo"
+en = "Leaving early"
+says = "si el inquilino puede irse antes del final, cuánto paga por irse, o con cuánto aviso"
+cues = ["rescisi[oó]n anticipada", "resoluci[oó]n anticipada", "rescindir", "antes del vencimiento", "desocupar", "irse antes", "retirarse antes", "abandonar el contrato"]
+[early_exit.reads]
+forbidden = "yes/no: el inquilino no puede irse antes del final, o debe pagar todos los meses que faltan"
+fee_months = "number: cuántos meses de alquiler paga por irse antes (el número más alto si hay varios)"
+fee_percent = "number: qué porcentaje de los alquileres que faltan paga por irse antes"
+wait_months = "number: cuántos meses tienen que pasar antes de poder irse"
+notice_days = "number: con cuántos días de aviso tiene que irse"
+fee_even_with_notice = "yes/no: paga igual aunque avise con mucha anticipación"
+[[early_exit.rule]]
+to = "70/2023"
+when = "forbidden or wait_months > 6 or fee_months > 1.5"
+ruling = "void"
+units = ["1221.a"]
+why_es = "Después de seis meses podés irte pagando como mucho un mes y medio de alquiler, o uno si ya pasó el primer año."
+why_en = "After six months you can leave paying at most a month and a half of rent, or one month after the first year."
+do_es = "Avisá por carta documento y pagá solo lo que marca la ley."
+do_en = "Give formal notice in writing and pay only what the law says."
+[[early_exit.rule]]
+from = "27.551"
+to = "70/2023"
+when = "fee_even_with_notice or notice_days > 92"
+ruling = "void"
+units = ["1221.a"]
+why_es = "En una vivienda, si avisás con tres meses o más y ya pasaron seis de contrato, no pagás nada por irte."
+why_en = "For a home, with three months of notice and after six months of contract, you pay nothing to leave."
+do_es = "Avisá por carta documento con tres meses."
+do_en = "Give formal notice three months ahead."
+[[early_exit.rule]]
+to = "70/2023"
+ruling = "stands"
+units = ["1221.a"]
+why_es = "No pide más de lo que la ley deja cobrar."
+why_en = "It does not ask for more than the law allows."
+[[early_exit.rule]]
+from = "70/2023"
+when = "forbidden or wait_months > 0 or fee_percent > 10 or fee_months > 0"
+ruling = "stands"
+gives_up = true
+units = ["958.2", "1221.1"]
+why_es = "La ley te deja irte cuando quieras pagando el 10% de lo que falta, pero desde el decreto 70/2023 el contrato puede decir otra cosa."
+why_en = "The law lets you leave at any time paying 10% of what is left, but since Decree 70/2023 the contract may say otherwise."
+do_es = "Pedí que el contrato repita la regla del 10% antes de firmar."
+do_en = "Ask for the 10% rule to be written in the contract before signing."
+[[early_exit.rule]]
+from = "70/2023"
+ruling = "stands"
+units = ["1221.1"]
+why_es = "No es peor que la regla de la ley: irte cuando quieras pagando el 10% de lo que falta."
+why_en = "It is no worse than the rule in the law: leave at any time paying 10% of what is left."
+
+[renewal]
+es = "Renovación"
+en = "Renewal"
+says = "qué pasa con la renovación: que el inquilino renuncie a pedirla o a conversarla, o que se renueve sola"
+cues = ["renovaci[oó]n", "renovar", "pr[oó]rroga", "reconducci[oó]n"]
+[renewal.reads]
+gives_up_talks = "yes/no: el inquilino renuncia a pedir o conversar la renovación, o a irse sin pagar si no hay acuerdo"
+[[renewal.rule]]
+from = "27.551"
+to = "70/2023"
+when = "gives_up_talks"
+ruling = "void"
+units = ["1221 bis.1", "1221 bis.2"]
+why_es = "En los últimos tres meses podés convocar al locador a acordar la renovación. Si calla o se niega, podés irte sin pagar."
+why_en = "In the last three months you can call the landlord to agree on a renewal. If there is no answer or a refusal, you can leave without paying."
+do_es = "Convocalo por carta documento: tiene quince días."
+do_en = "Call for it by formal letter: the landlord has fifteen days."
+[[renewal.rule]]
+ruling = "stands"
+units = ["1218.1"]
+why_es = "En esta fecha nadie está obligado a renovar. Si te quedás, siguen las mismas condiciones hasta que alguien avise."
+why_en = "On this date nobody has to renew. If you stay, the same terms go on until someone gives notice."
+
+# ----------------------------------------------------------------- rent
+
+[adjustment]
+es = "Aumentos del alquiler"
+en = "Rent increases"
+says = "cómo o cada cuánto aumenta el alquiler: por un índice, por el dólar, en escalones fijos o como decida el locador"
+cues = ["ajust", "actualiz", "[ií]ndice", "\\bIPC\\b", "\\bICL\\b", "\\bUVA\\b", "\\bCER\\b", "aumentar", "increment", "escalonad", "casa propia"]
+[adjustment.reads]
+every_months = "number: cada cuántos meses aumenta"
+how = "one of: icl | casa_propia | other_index | dollar | fixed_steps | landlord_decides | not_said: por índice ICL del Banco Central (icl), por índice Casa Propia o CVS/CER de la ley 27.737 (casa_propia), por otro índice como IPC, UVA o inflación (other_index), según el dólar (dollar), con montos o porcentajes fijados de antemano (fixed_steps), como decida el locador (landlord_decides)"
+[[adjustment.rule]]
+when = "how == 'landlord_decides'"
+ruling = "void"
+units = ["959.2"]
+why_es = "Un contrato solo se cambia con el acuerdo de las dos partes. Una sola no puede fijar el precio."
+why_en = "A contract only changes when both sides agree. One of them cannot set the price alone."
+do_es = "Seguí pagando el último valor acordado y contestá por escrito."
+do_en = "Keep paying the last agreed rent and answer in writing."
+[[adjustment.rule]]
+to = "27.551"
+when = "how in ('icl', 'casa_propia', 'other_index', 'dollar')"
+ruling = "void"
+units = ["23.928/7.2", "23.928/10.2"]
+why_es = "En esta fecha estaba prohibido actualizar deudas en pesos por índices o por el dólar. Se pactaban escalones fijos."
+why_en = "On this date, updating debts in pesos by an index or by the dollar was banned. People agreed on fixed steps instead."
+do_es = "Podés pagar la suma en pesos que figura en el contrato."
+do_en = "You can pay the sum in pesos written in the contract."
+[[adjustment.rule]]
+from = "27.551"
+to = "27.737"
+when = "every_months < 12"
+ruling = "void"
+units = ["27.551/14.2"]
+why_es = "El alquiler de una vivienda solo se ajusta una vez por año."
+why_en = "The rent of a home can only be adjusted once a year."
+do_es = "Podés pagar el mismo valor hasta que se cumpla el año."
+do_en = "You can pay the same rent until the year is over."
+[[adjustment.rule]]
+from = "27.551"
+to = "27.737"
+when = "how in ('casa_propia', 'other_index', 'dollar', 'fixed_steps')"
+ruling = "void"
+units = ["27.551/14.4"]
+why_es = "El único índice permitido es el del Banco Central que mezcla precios y salarios (ICL)."
+why_en = "The only index allowed is the one of the Central Bank that mixes prices and wages (ICL)."
+do_es = "Calculá el aumento con el ICL y pagá esa suma."
+do_en = "Work out the increase with the ICL and pay that."
+[[adjustment.rule]]
+from = "27.737"
+to = "70/2023"
+when = "every_months < 6"
+ruling = "void"
+units = ["27.551/14.2"]
+why_es = "Entre un aumento y otro tienen que pasar al menos seis meses."
+why_en = "At least six months must pass between increases."
+do_es = "Podés pagar el mismo valor hasta que se cumplan los seis meses."
+do_en = "You can pay the same rent until the six months are over."
+[[adjustment.rule]]
+from = "27.737"
+to = "70/2023"
+when = "how in ('icl', 'other_index', 'dollar', 'fixed_steps')"
+ruling = "void"
+units = ["27.551/14.3"]
+why_es = "El único coeficiente permitido es el que toma la menor variación entre salarios (CVS) y CER."
+why_en = "The only rate allowed takes the lower of wages (CVS) and CER."
+do_es = "Calculá el aumento con ese coeficiente y pagá esa suma."
+do_en = "Work out the increase with that rate and pay that."
+[[adjustment.rule]]
+from = "70/2023"
+when = "how == 'dollar'"
+ruling = "void"
+units = ["1199.4"]
+why_es = "Se puede usar cualquier índice, pero en la misma moneda del alquiler. Un alquiler en pesos no se ajusta por el dólar."
+why_en = "Any index can be used, but in the same currency as the rent. A rent in pesos is not adjusted by the dollar."
+do_es = "Pedí cambiarlo por un índice en pesos."
+do_en = "Ask to change it for an index in pesos."
+[[adjustment.rule]]
+from = "70/2023"
+ruling = "stands"
+units = ["1199.3", "1199.4"]
+why_es = "Desde el decreto 70/2023 las partes eligen el índice y cada cuánto se aplica."
+why_en = "Since Decree 70/2023 the parties choose the index and how often it applies."
+do_es = "Comparalo con el IPC antes de firmar."
+do_en = "Compare it with consumer inflation before signing."
+[[adjustment.rule]]
+to = "27.551"
+ruling = "stands"
+units = ["23.928/7.2"]
+why_es = "Los escalones fijados de antemano no son una indexación."
+why_en = "Steps fixed in advance are not indexing."
+[[adjustment.rule]]
+ruling = "stands"
+units = ["27.551/14.2"]
+why_es = "Respeta el plazo y el índice que pide la ley de esta fecha."
+why_en = "It respects the interval and the index that the law of this date asks for."
+
+[discount]
+es = "Bonificación por pagar a término"
+en = "Discount for paying on time"
+says = "un precio más alto con descuento o bonificación si se paga en fecha, o dos precios distintos"
+cues = ["bonific", "descuento", "quita"]
+[[discount.rule]]
+from = "27.551"
+to = "27.737"
+ruling = "void"
+units = ["27.551/14.3"]
+why_es = "El precio tiene que ser uno solo: no se permiten bonificaciones que induzcan a error."
+why_en = "There must be a single price: discounts that mislead the tenant are not allowed."
+do_es = "El alquiler es el valor con descuento."
+do_en = "The rent is the discounted price."
+[[discount.rule]]
+from = "27.737"
+to = "70/2023"
+ruling = "disputed"
+units = ["27.551/14.2"]
+why_es = "La reforma de 2023 sacó la prohibición expresa, pero el precio debe ser un valor único. Lo decide un juez."
+why_en = "The 2023 reform dropped the express ban, but the price must be a single one. A judge decides."
+do_es = "Pagá en fecha y guardá los recibos."
+do_en = "Pay on time and keep the receipts."
+[[discount.rule]]
+ruling = "stands"
+units = []
+why_es = "En esta fecha ninguna regla lo prohíbe."
+why_en = "No rule forbids it on this date."
+
+[currency]
+es = "Alquiler en dólares"
+en = "Rent in dollars"
+says = "que el alquiler o el depósito se fije o se pague en dólares u otra moneda extranjera"
+cues = ["d[oó]lar", "u\\$s", "usd", "moneda extranjera", "euros?", "billete"]
+[currency.reads]
+only_that_currency = "yes/no: el inquilino solo puede pagar en esa moneda; no se aceptan pesos"
+[[currency.rule]]
+from = "27.737"
+to = "70/2023"
+ruling = "void"
+units = ["27.551/14.2"]
+why_es = "El alquiler de una vivienda se fija en moneda nacional."
+why_en = "The rent of a home must be set in the national currency."
+do_es = "Podés pagar en pesos."
+do_en = "You can pay in pesos."
+[[currency.rule]]
+to = "70/2023"
+when = "only_that_currency"
+ruling = "disputed"
+units = ["765.2"]
+why_es = "El Código dejaba pagar en pesos una deuda en dólares. Si se puede renunciar a eso por contrato se discute en los tribunales."
+why_en = "The Code let people pay a debt in dollars with pesos. Whether a contract can waive that is argued in the courts."
+do_es = "Podés ofrecer el pago en pesos y, si lo rechazan, depositarlo ante un juez."
+do_en = "You can offer pesos and, if refused, deposit them with a judge."
+[[currency.rule]]
+to = "70/2023"
+ruling = "stands"
+units = ["765.2"]
+why_es = "Se podía pactar en dólares, y pagar el equivalente en pesos."
+why_en = "Dollars could be agreed, and the equivalent paid in pesos."
+do_es = "Podés pagar en pesos."
+do_en = "You can pay in pesos."
+[[currency.rule]]
+from = "70/2023"
+ruling = "stands"
+units = ["1199.1", "1199.2", "765.2"]
+why_es = "Desde el decreto 70/2023 se puede pactar en dólares y hay que pagar en la moneda pactada."
+why_en = "Since Decree 70/2023 dollars can be agreed, and rent must be paid in the agreed currency."
+do_es = "Es legal: pensá si cobrás en esa moneda antes de firmar."
+do_en = "It is legal: think about whether you earn in that currency before signing."
+
+[setoff]
+es = "Descontar gastos del alquiler"
+en = "Deducting costs from the rent"
+says = "que el inquilino no pueda descontar del alquiler los gastos o reparaciones que le corresponden al locador"
+cues = ["compensa", "descontar", "deducir", "retener (parte|suma|el alquiler)", "deducci[oó]n"]
+[[setoff.rule]]
+from = "27.551"
+to = "70/2023"
+ruling = "void"
+units = ["1204 bis.1"]
+why_es = "Lo que pagaste por el locador se descuenta del alquiler, si le avisás el detalle antes."
+why_en = "What you paid for the landlord can be deducted from the rent, if you send the details first."
+do_es = "Mandá el detalle por carta documento y descontalo."
+do_en = "Send the details by formal letter and deduct it."
+[[setoff.rule]]
+ruling = "stands"
+units = []
+why_es = "En esta fecha ninguna regla especial de alquileres lo impide."
+why_en = "No special rule about rentals prevents it on this date."
+do_es = "Podés reclamar esos gastos, pero no descontarlos por tu cuenta."
+do_en = "You can claim those costs, but not deduct them yourself."
+
+# ----------------------------------------------------------------- costs
+
+[taxes]
+es = "Impuestos de la propiedad"
+en = "Property taxes"
+says = "que el inquilino pague impuestos o tasas que gravan la propiedad (ABL, inmobiliario, tasa municipal)"
+cues = ["impuesto", "\\bABL\\b", "inmobiliario", "tasas?\\b", "contribuci[oó]n territorial", "grav(e|an|en|[aá]men)"]
+[[taxes.rule]]
+to = "27.551"
+ruling = "stands"
+units = ["1209.2"]
+why_es = "Le tocan al locador, salvo que el contrato diga otra cosa. Acá lo dice."
+why_en = "They belong to the landlord unless the contract says otherwise. Here it does."
+do_es = "Es legal: tenelo en cuenta en el precio."
+do_en = "It is legal: count it as part of the price."
+[[taxes.rule]]
+from = "27.551"
+to = "70/2023"
+ruling = "void"
+units = ["1209.2"]
+why_es = "Los impuestos que gravan la propiedad los paga el locador. La ley de esta fecha no deja pactar otra cosa."
+why_en = "The landlord pays the taxes on the property. The law of this date does not let the contract say otherwise."
+do_es = "Podés reclamar lo que pagaste."
+do_en = "You can ask for what you paid."
+[[taxes.rule]]
+from = "70/2023"
+ruling = "disputed"
+units = ["1209.2"]
+why_es = "Se discute qué texto quedó vigente después del decreto 70/2023: el de 2015 dejaba pactarlo, el de 2020 no."
+why_en = "It is argued which text stayed in force after Decree 70/2023: the one of 2015 let people agree on it, the one of 2020 did not."
+do_es = "Guardá los comprobantes de lo que pagues."
+do_en = "Keep the receipts of what you pay."
+
+[expenses]
+es = "Expensas"
+en = "Building expenses"
+says = "quién paga las expensas del edificio, comunes o extraordinarias"
+cues = ["expensas", "gastos comunes"]
+[expenses.reads]
+extraordinary = "yes/no: el inquilino paga también las expensas extraordinarias, o todas sin distinguir"
+[[expenses.rule]]
+to = "27.551"
+ruling = "stands"
+units = ["1209.2"]
+why_es = "En esta fecha se puede acordar que las pague quien alquila."
+why_en = "On this date the parties can agree that the tenant pays them."
+do_es = "Es legal: tenelo en cuenta en el precio."
+do_en = "It is legal: count it as part of the price."
+[[expenses.rule]]
+from = "27.551"
+to = "70/2023"
+when = "extraordinary"
+ruling = "void"
+units = ["1209.2", "1209.3"]
+why_es = "Solo te tocan las expensas por gastos habituales. Las extraordinarias son del locador."
+why_en = "You only pay for the usual running costs. The extraordinary ones belong to the landlord."
+do_es = "Podés reclamar lo que pagaste por gastos no habituales."
+do_en = "You can ask for what you paid for unusual costs."
+[[expenses.rule]]
+from = "70/2023"
+when = "extraordinary"
+ruling = "disputed"
+units = ["1209.2", "1209.3"]
+why_es = "Se discute qué texto quedó vigente después del decreto 70/2023: el de 2015 dejaba pactarlo, el de 2020 no."
+why_en = "It is argued which text stayed in force after Decree 70/2023: the one of 2015 let people agree on it, the one of 2020 did not."
+do_es = "Guardá las liquidaciones de expensas."
+do_en = "Keep the expense statements."
+[[expenses.rule]]
+ruling = "stands"
+units = ["1209.3"]
+why_es = "Las expensas por servicios habituales pueden quedar a tu cargo."
+why_en = "Expenses for the usual services can be yours to pay."
+
+[utilities]
+es = "Servicios"
+en = "Utilities"
+says = "que el inquilino pague luz, gas, agua, internet u otros servicios que usa"
+cues = ["\\bluz\\b", "\\bgas\\b", "agua corriente", "electricidad", "internet", "servicios p[uú]blicos"]
+[[utilities.rule]]
+ruling = "stands"
+units = ["1208.1"]
+why_es = "Pagar los servicios que usás se puede acordar siempre."
+why_en = "Paying for the services you use can always be agreed."
+
+[agent_fee]
+es = "Comisión inmobiliaria"
+en = "Agent's fee"
+says = "quién paga la comisión u honorarios de la inmobiliaria"
+cues = ["comisi[oó]n", "honorarios", "inmobiliaria", "corredor", "corretaje", "martillero"]
+[agent_fee.reads]
+no_licence = "yes/no: quien interviene no es un corredor matriculado"
+[[agent_fee.rule]]
+from = "27.551"
+to = "70/2023"
+when = "no_licence"
+ruling = "void"
+units = ["1351.3"]
+why_es = "Solo un corredor matriculado puede intermediar en un alquiler."
+why_en = "Only a licensed broker can act as agent in a rental."
+do_es = "Podés denunciarlo en el colegio de corredores."
+do_en = "You can report it to the brokers' association."
+[[agent_fee.rule]]
+from = "70/2023"
+when = "no_licence"
+ruling = "disputed"
+units = ["1351.3"]
+why_es = "Se discute si esa exigencia siguió vigente después del decreto 70/2023."
+why_en = "It is argued whether that requirement survived Decree 70/2023."
+do_es = "Pedí la matrícula antes de pagar."
+do_en = "Ask for the licence before paying."
+[[agent_fee.rule]]
+ruling = "stands"
+units = ["1351.1"]
+why_es = "El Código deja acordar quién paga. Algunas ciudades tienen su propia regla: en Buenos Aires, la comisión no la paga quien alquila su vivienda."
+why_en = "The Code lets the parties agree who pays. Some cities have their own rule: in Buenos Aires, people who rent their home do not pay the agent."
+do_es = "Fijate la regla de tu ciudad."
+do_en = "Check the rule of your city."
+
+# ----------------------------------------------------------------- the home
+
+[repairs]
+es = "Reparaciones"
+en = "Repairs"
+says = "quién paga o hace los arreglos del inmueble, o cuánto hay que esperar para hacerlos"
+cues = ["reparaci", "arregl", "ca[ñn]er[ií]", "techo", "humedad", "desperfecto", "mantenimiento", "conservaci[oó]n", "vicios"]
+[repairs.reads]
+tenant_pays_everything = "yes/no: el inquilino paga también los arreglos grandes, estructurales, o los que no causó; o el locador no responde por ninguno"
+no_urgent_repairs = "yes/no: el inquilino no puede hacer arreglos urgentes a cuenta del locador, o tiene que esperar mucho para hacerlos"
+[[repairs.rule]]
+to = "70/2023"
+when = "tenant_pays_everything or no_urgent_repairs"
+ruling = "disputed"
+gives_up = true
+units = ["1201.1", "962.1"]
+why_es = "Mantener la vivienda en condiciones de uso es la obligación central del locador. Hasta dónde se puede pactar lo contrario lo decide un juez."
+why_en = "Keeping the home fit to live in is the landlord's main duty. How far a contract can say otherwise is for a judge."
+do_es = "Reclamá el arreglo por escrito y guardá fotos y presupuestos."
+do_en = "Ask for the repair in writing and keep photos and estimates."
+[[repairs.rule]]
+from = "70/2023"
+when = "tenant_pays_everything or no_urgent_repairs"
+ruling = "stands"
+gives_up = true
+units = ["1201.1", "958.2"]
+why_es = "La ley pone los arreglos a cargo del locador, pero desde el decreto 70/2023 el contrato puede decir otra cosa."
+why_en = "The law puts repairs on the landlord, but since Decree 70/2023 the contract may say otherwise."
+do_es = "Pedí que los arreglos estructurales queden afuera antes de firmar."
+do_en = "Ask to leave structural repairs out before signing."
+[[repairs.rule]]
+ruling = "stands"
+units = ["1206.3", "1207.1"]
+why_es = "El mantenimiento simple y lo que rompas te toca a vos."
+why_en = "Simple upkeep and whatever you break is yours to fix."
+
+[unusable_home]
+es = "Pagar aunque no se pueda usar"
+en = "Paying when the home cannot be used"
+says = "que el inquilino pague el alquiler o no pueda irse aunque la vivienda no se pueda usar (incendio, inundación, fuerza mayor)"
+cues = ["fuerza mayor", "caso fortuito", "inhabitable", "inundaci", "aunque no pueda usar", "suspender el pago", "corte"]
+[[unusable_home.rule]]
+to = "70/2023"
+ruling = "disputed"
+gives_up = true
+units = ["1203.1"]
+why_es = "Si la vivienda no se puede usar, la ley deja irse o no pagar ese tiempo. Si se puede renunciar a eso lo decide un juez."
+why_en = "If the home cannot be used, the law lets you leave or stop paying for that time. Whether that can be waived is for a judge."
+do_es = "Avisá por escrito el mismo día y guardá pruebas."
+do_en = "Give notice in writing on the same day and keep proof."
+[[unusable_home.rule]]
+from = "70/2023"
+ruling = "disputed"
+gives_up = true
+units = ["1203.1"]
+why_es = "Se discute qué texto de este artículo quedó vigente después del decreto 70/2023."
+why_en = "It is argued which text of this article stayed in force after Decree 70/2023."
+do_es = "Avisá por escrito el mismo día y guardá pruebas."
+do_en = "Give notice in writing on the same day and keep proof."
+
+[improvements]
+es = "Mejoras"
+en = "Improvements"
+says = "si el inquilino puede hacer mejoras y si se las pagan al irse"
+cues = ["mejoras", "modificaci", "refacci", "instalaciones", "pintar"]
+[improvements.reads]
+no_pay_even_if_necessary = "yes/no: no se paga ninguna mejora, ni siquiera las necesarias"
+[[improvements.rule]]
+to = "70/2023"
+when = "no_pay_even_if_necessary"
+ruling = "disputed"
+gives_up = true
+units = ["1202.1", "1211.2"]
+why_es = "Las mejoras necesarias las paga el locador aunque no lo hayan acordado. Si se puede renunciar a eso lo decide un juez."
+why_en = "The landlord pays for necessary improvements even if nobody agreed on it. Whether that can be waived is for a judge."
+do_es = "Guardá las facturas de lo que era necesario."
+do_en = "Keep the invoices for what was necessary."
+[[improvements.rule]]
+from = "70/2023"
+when = "no_pay_even_if_necessary"
+ruling = "stands"
+gives_up = true
+units = ["1211.2", "958.2"]
+why_es = "La ley deja reclamar las mejoras necesarias, pero desde el decreto 70/2023 el contrato puede decir otra cosa."
+why_en = "The law lets you claim necessary improvements, but since Decree 70/2023 the contract may say otherwise."
+do_es = "Pedí autorización por escrito antes de gastar."
+do_en = "Ask for written permission before spending."
+[[improvements.rule]]
+ruling = "stands"
+units = ["1211.1", "1211.2", "1224.1"]
+why_es = "Se pueden prohibir, y las útiles o de lujo no se pagan."
+why_en = "They can be banned, and useful or luxury ones are not paid for."
+
+[excludes_people]
+es = "Quién puede vivir"
+en = "Who may live there"
+says = "que se prohíba vivir en el inmueble a niños, bebés, personas con discapacidad o familiares a cargo, o que se prohíban mascotas o visitas"
+cues = ["ni[ñn]os", "menores", "hijos", "beb[eé]", "discapac", "personas ajenas", "familiares", "mascotas", "animales", "ocupad[oa] (solo|exclusiv|[uú]nic)", "visitas"]
+[excludes_people.reads]
+children_or_dependants = "yes/no: prohíbe a niños, bebés, personas con discapacidad o personas a cargo del inquilino"
+[[excludes_people.rule]]
+when = "children_or_dependants"
+ruling = "void"
+units = ["1195.1"]
+why_es = "Es nula la cláusula que no deja entrar a un niño o a una persona con discapacidad a tu cuidado."
+why_en = "A clause that keeps out a child or a person with a disability in your care is void."
+do_es = "Pueden vivir con vos. No necesitás permiso."
+do_en = "They can live with you. You need no permission."
+[[excludes_people.rule]]
+ruling = "stands"
+units = ["1194.1"]
+why_es = "Ninguna regla de este libro impide limitar mascotas o visitas."
+why_en = "No rule in this book prevents limits on pets or guests."
+
+[sublet]
+es = "Subalquilar o ceder"
+en = "Subletting"
+says = "que se prohíba o permita subalquilar, ceder el contrato o usar el inmueble para otra cosa"
+cues = ["sublocar", "subalquil", "ceder", "cesi[oó]n", "transferir", "airbnb", "destino"]
+[[sublet.rule]]
+ruling = "stands"
+units = ["1213.3", "1214.1", "1205.1"]
+why_es = "Se puede prohibir subalquilar, ceder el contrato o cambiar el uso."
+why_en = "Subletting, transferring the contract or changing the use can be banned."
+
+[family_stays]
+es = "La familia después del inquilino"
+en = "The family after the tenant"
+says = "que la familia o quien convive no pueda seguir en el inmueble si el inquilino muere o se va"
+cues = ["fallec", "muerte", "herederos", "conviv", "continuador"]
+[[family_stays.rule]]
+to = "70/2023"
+ruling = "void"
+units = ["1190.1", "1190.2"]
+why_es = "Quien vivió con el inquilino con trato familiar durante el último año puede seguir hasta el final del contrato."
+why_en = "Whoever lived with the tenant as family for the last year can stay until the contract ends."
+do_es = "Juntá pruebas de la convivencia y avisá que seguís."
+do_en = "Gather proof of living together and say that you are staying."
+[[family_stays.rule]]
+from = "70/2023"
+ruling = "stands"
+gives_up = true
+units = ["1190.1", "958.2"]
+why_es = "La ley deja seguir a quien convivía, pero desde el decreto 70/2023 el contrato puede decir otra cosa."
+why_en = "The law lets whoever lived there stay, but since Decree 70/2023 the contract may say otherwise."
+do_es = "Pedí sacar esa parte antes de firmar."
+do_en = "Ask to remove that part before signing."
+
+# ----------------------------------------------------------------- when something goes wrong
+
+[payment_demand]
+es = "Reclamo antes del desalojo"
+en = "Demand before eviction"
+says = "si el locador tiene que reclamar el pago antes de iniciar el desalojo por falta de pago, y cuántos días da"
+cues = ["intimaci", "intimar", "interpelaci", "requerimiento", "mora autom", "sin necesidad de"]
+[payment_demand.reads]
+no_demand = "yes/no: se puede iniciar el desalojo sin reclamo o intimación previa"
+days = "number: cuántos días tiene el inquilino para pagar después del reclamo"
+[[payment_demand.rule]]
+to = "70/2023"
+when = "no_demand or days < 10"
+ruling = "void"
+units = ["1222.1"]
+why_es = "Antes de pedir el desalojo de una vivienda por falta de pago hay que intimar y dar al menos diez días corridos."
+why_en = "Before asking to evict someone from a home for not paying, the landlord must demand payment and give at least ten calendar days."
+do_es = "Si te demandan sin esa intimación, decilo al contestar."
+do_en = "If you are sued without that demand, say so in your answer."
+[[payment_demand.rule]]
+from = "70/2023"
+to = "27.831"
+when = "no_demand or days < 10"
+ruling = "disputed"
+units = ["1222.1"]
+why_es = "La ley 27.831 tuvo que volver a escribir este artículo en 2026, así que se discute si rigió entre medio. Sus dos textos piden diez días."
+why_en = "Law 27.831 had to write this article again in 2026, so it is argued whether it ruled in between. Both of its texts ask for ten days."
+do_es = "Si te demandan sin intimación, planteá que el artículo seguía vigente."
+do_en = "If you are sued without a demand, argue that the article was still in force."
+[[payment_demand.rule]]
+from = "27.831"
+when = "no_demand or days < 10"
+ruling = "void"
+units = ["1222.1"]
+why_es = "Desde la ley 27.831 hay que intimar y dar al menos diez días corridos antes del desalojo por falta de pago."
+why_en = "Since Law 27.831 the landlord must demand payment and give at least ten calendar days before an eviction for not paying."
+do_es = "Si te demandan sin esa intimación, decilo al contestar."
+do_en = "If you are sued without that demand, say so in your answer."
+[[payment_demand.rule]]
+ruling = "stands"
+units = ["1222.1"]
+why_es = "Da por lo menos los diez días que pide la ley."
+why_en = "It gives at least the ten days the law asks for."
+
+[arrears]
+es = "Terminar por falta de pago"
+en = "Ending it for unpaid rent"
+says = "después de cuántos meses o días sin pagar el locador puede terminar el contrato"
+cues = ["falta de pago", "incumplimiento (en|de)l? pago", "adeud", "atraso", "(un|una|dos|tres) (mes|meses|per[ií]odo|cuota)s? impag", "dejar de pagar"]
+[arrears.reads]
+unpaid_months = "number: cuántos meses sin pagar permiten terminar el contrato (0 si alcanza con atrasarse unos días)"
+[[arrears.rule]]
+to = "70/2023"
+when = "unpaid_months < 2"
+ruling = "void"
+units = ["1219.c"]
+why_es = "Para terminar el contrato por falta de pago tienen que faltar dos meses seguidos."
+why_en = "To end the contract for unpaid rent, two months in a row must be missing."
+do_es = "Pagá lo atrasado y guardá el comprobante."
+do_en = "Pay what is late and keep the receipt."
+[[arrears.rule]]
+from = "70/2023"
+when = "unpaid_months < 2"
+ruling = "stands"
+units = ["1219.d"]
+why_es = "Desde el decreto 70/2023 el contrato puede fijar otras causas para terminarlo, también un solo mes sin pagar."
+why_en = "Since Decree 70/2023 the contract can set other causes to end it, even one unpaid month."
+do_es = "Negociá que sean dos meses antes de firmar."
+do_en = "Negotiate two months before signing."
+[[arrears.rule]]
+ruling = "stands"
+units = ["1219.c"]
+why_es = "Es la regla de la ley: dos meses seguidos sin pagar."
+why_en = "It is the rule in the law: two unpaid months in a row."
+
+[penalty]
+es = "Multas e intereses"
+en = "Fines and interest"
+says = "multas, punitorios o intereses por pagar tarde, por no devolver el inmueble o por incumplir"
+cues = ["punitori", "multa", "inter[eé]s", "moratori", "recargo", "penalidad", "cl[aá]usula penal", "por cada d[ií]a", "capitaliz"]
+[penalty.reads]
+percent_per_day = "number: interés o multa por día, en porcentaje del alquiler (1 si es 1% diario)"
+percent_per_month = "number: interés o multa por mes, en porcentaje"
+months_of_rent = "number: multa fija, en meses de alquiler"
+interest_on_interest_months = "number: cada cuántos meses los intereses se suman al capital y generan nuevos intereses (0 si es todos los días, 1 si es por mes); vacío si no se suman"
+[[penalty.rule]]
+when = "interest_on_interest_months < 6"
+ruling = "void"
+units = ["770.a"]
+why_es = "Cobrar intereses sobre intereses solo se puede pactar cada seis meses o más."
+why_en = "Charging interest on interest can only be agreed every six months or more."
+do_es = "Pagá el interés simple y pedí la cuenta por escrito."
+do_en = "Pay simple interest and ask for the sums in writing."
+[[penalty.rule]]
+when = "percent_per_day >= 0.5 or percent_per_month >= 15 or months_of_rent >= 1"
+ruling = "disputed"
+units = ["794.2", "771.1", "769.1"]
+why_es = "Está permitido poner multas, pero un juez puede bajarlas si son desproporcionadas. Hay que pedirlo."
+why_en = "Fines are allowed, but a judge can lower them if they are out of proportion. You have to ask."
+do_es = "Pagá el alquiler, discutí la multa y pedí que la reduzcan."
+do_en = "Pay the rent, contest the fine and ask for a lower one."
+[[penalty.rule]]
+ruling = "stands"
+units = ["769.1", "794.1"]
+why_es = "Una multa moderada por incumplir se puede pactar."
+why_en = "A moderate fine for a breach can be agreed."
+
+[acceleration]
+es = "Todo lo que falta, de una vez"
+en = "Everything left, at once"
+says = "que por un incumplimiento el inquilino deba pagar de una vez todos los alquileres que faltan hasta el final"
+cues = ["caducidad de los plazos", "totalidad de los alquileres", "alquileres (restantes|pendientes|que (falt|rest))", "saldo total", "[ií]ntegr"]
+[[acceleration.rule]]
+ruling = "disputed"
+units = ["794.2"]
+why_es = "Funciona como una multa: un juez puede bajarla si es desproporcionada."
+why_en = "It works as a fine: a judge can lower it if it is out of proportion."
+do_es = "Discutila y pedí que la reduzcan."
+do_en = "Contest it and ask for a lower one."
+
+[key_return]
+es = "Devolver las llaves"
+en = "Handing back the keys"
+says = "que el locador pueda no recibir las llaves, o recibirlas solo con condiciones, o que se siga debiendo alquiler después de ofrecerlas"
+cues = ["llaves", "recibir el inmueble", "restituci[oó]n", "entrega del inmueble", "devoluci[oó]n del inmueble"]
+[key_return.reads]
+can_refuse = "yes/no: el locador puede negarse a recibir las llaves o pone condiciones para recibirlas"
+[[key_return.rule]]
+from = "27.551"
+to = "70/2023"
+when = "can_refuse"
+ruling = "void"
+units = ["1222.5"]
+why_es = "El locador no puede negarse a recibir las llaves ni poner condiciones. Puede reclamar aparte lo que se deba."
+why_en = "The landlord cannot refuse the keys or set conditions. Any debt can be claimed separately."
+do_es = "Ofrecelas por carta documento y, si no las recibe, depositalas ante un juez dentro de los diez días hábiles."
+do_en = "Offer them by formal letter and, if refused, deposit them with a judge within ten working days."
+[[key_return.rule]]
+from = "70/2023"
+to = "27.831"
+when = "can_refuse"
+ruling = "disputed"
+units = ["1222.5"]
+why_es = "Se discute si esta regla siguió vigente entre el decreto 70/2023 y la ley 27.831."
+why_en = "It is argued whether this rule stayed in force between Decree 70/2023 and Law 27.831."
+do_es = "Ofrecelas por carta documento y guardá la constancia."
+do_en = "Offer them by formal letter and keep the proof."
+[[key_return.rule]]
+from = "27.831"
+when = "can_refuse"
+ruling = "void"
+units = ["1222.5"]
+why_es = "El locador no puede negarse a recibir las llaves ni poner condiciones. Puede reclamar aparte lo que se deba."
+why_en = "The landlord cannot refuse the keys or set conditions. Any debt can be claimed separately."
+do_es = "Ofrecelas por carta documento y, si no las recibe, depositalas ante un juez dentro de los diez días hábiles."
+do_en = "Offer them by formal letter and, if refused, deposit them with a judge within ten working days."
+[[key_return.rule]]
+ruling = "stands"
+units = ["1210.1"]
+why_es = "En esta fecha la ley no dice nada más que devolver el inmueble como se recibió."
+why_en = "On this date the law only says that the home must be returned as it was received."
+do_es = "Dejá constancia escrita del día en que ofreciste las llaves."
+do_en = "Keep written proof of the day you offered the keys."
+
+[self_help]
+es = "Desalojo sin juez"
+en = "Eviction without a judge"
+says = "que el locador pueda entrar, tomar el inmueble, cambiar la cerradura, sacar las cosas o cortar los servicios por su cuenta, sin un juez"
+cues = ["cerradura", "tomar posesi[oó]n", "retirar (los|sus) (bienes|efectos|muebles|pertenencias)", "sin (necesidad de )?(orden|intervenci[oó]n|tr[aá]mite|juicio|autorizaci[oó]n)( judicial| previo)?", "por la fuerza", "cortar (el|los|la)", "ingresar"]
+[self_help.reads]
+takes_it_back = "yes/no: el locador recupera el inmueble, cambia la cerradura, saca las cosas o corta servicios sin un juez (no es solo una visita)"
+[[self_help.rule]]
+when = "takes_it_back"
+ruling = "void"
+units = ["2239.2"]
+why_es = "Quien tiene derecho a recuperar un inmueble no puede tomarlo por su cuenta: tiene que pedirlo ante un juez."
+why_en = "Someone with a right to get a property back cannot take it on their own: they must ask a judge."
+do_es = "Llamá al 911 y hacé la denuncia. No pueden sacarte sin una orden judicial."
+do_en = "Call the police and report it. They cannot put you out without a court order."
+[[self_help.rule]]
+ruling = "stands"
+units = []
+why_es = "Una visita con aviso se puede acordar."
+why_en = "A visit with notice can be agreed."
+
+[fast_eviction]
+es = "Desalojo rápido pactado"
+en = "Agreed fast eviction"
+says = "que se acuerde un desalojo judicial inmediato o abreviado, y con qué garantía (caución juratoria o real)"
+cues = ["desocupaci[oó]n inmediata", "684 bis", "cauci[oó]n juratoria", "desalojo (inmediato|anticipado|abreviado|express)", "lanzamiento"]
+[fast_eviction.reads]
+only_an_oath = "yes/no: alcanza con una caución juratoria (una promesa), o no se pide ninguna garantía real"
+execution_days = "number: en cuántos días se ejecuta la sentencia o el lanzamiento"
+[[fast_eviction.rule]]
+when = "execution_days < 10"
+ruling = "void"
+units = ["1223.3"]
+why_es = "La sentencia de desalojo no se puede ejecutar en menos de diez días."
+why_en = "An eviction ruling cannot be carried out in less than ten days."
+do_es = "Pedí al juez los diez días."
+do_en = "Ask the judge for the ten days."
+[[fast_eviction.rule]]
+to = "27.831"
+when = "only_an_oath"
+ruling = "void"
+units = ["CPCCN/684 bis.1"]
+why_es = "Para desocupar de inmediato, el locador tenía que dar una garantía real. Una promesa no alcanzaba."
+why_en = "For an immediate eviction, the landlord had to put up a real guarantee. A promise was not enough."
+do_es = "Pedí que se exija la garantía real."
+do_en = "Ask for the real guarantee."
+[[fast_eviction.rule]]
+from = "27.831"
+ruling = "stands"
+units = ["CPCCN/684 bis.1"]
+why_es = "Desde la ley 27.831 las partes pueden acordar cómo y en qué plazo se desocupa, y alcanza con una promesa jurada."
+why_en = "Since Law 27.831 the parties can agree how and when the home is vacated, and a sworn promise is enough."
+do_es = "Leé bien el plazo antes de firmar: es real."
+do_en = "Read the deadline carefully before signing: it is real."
+[[fast_eviction.rule]]
+ruling = "stands"
+units = ["CPCCN/684 bis.1"]
+why_es = "La ley ya permitía desocupar de inmediato por falta de pago o fin del contrato, con una garantía real."
+why_en = "The law already allowed an immediate eviction for unpaid rent or the end of the contract, with a real guarantee."
+
+[electronic_address]
+es = "Avisos por correo electrónico"
+en = "Notices by e-mail"
+says = "que los avisos y reclamos por correo electrónico, WhatsApp u otro medio digital sean válidos"
+cues = ["correo electr[oó]nico", "e-?mail", "whatsapp", "domicilio electr[oó]nico", "medios? (digital|electr)"]
+[[electronic_address.rule]]
+to = "27.551"
+ruling = "stands"
+units = ["75.1"]
+why_es = "En esta fecha la ley no hablaba de domicilio electrónico, pero nada impide acordarlo."
+why_en = "On this date the law did not mention electronic addresses, but nothing prevents agreeing on one."
+[[electronic_address.rule]]
+from = "27.551"
+to = "70/2023"
+ruling = "stands"
+units = ["75.2"]
+why_es = "La ley deja fijar un domicilio electrónico donde valen todos los avisos."
+why_en = "The law lets people set an electronic address where every notice counts."
+do_es = "Poné un correo que revises todos los días."
+do_en = "Give an address that you check every day."
+[[electronic_address.rule]]
+from = "70/2023"
+to = "338/2025"
+ruling = "disputed"
+units = ["75.2"]
+why_es = "El decreto 338/2025 tuvo que volver a escribir esta regla, así que se discute si rigió entre medio."
+why_en = "Decree 338/2025 had to write this rule again, so it is argued whether it ruled in between."
+do_es = "Mandá también carta documento."
+do_en = "Send a formal letter too."
+[[electronic_address.rule]]
+from = "338/2025"
+ruling = "stands"
+units = ["75.2"]
+why_es = "La ley deja fijar un domicilio electrónico donde valen todos los avisos."
+why_en = "The law lets people set an electronic address where every notice counts."
+do_es = "Poné un correo que revises todos los días."
+do_en = "Give an address that you check every day."
+
+# ----------------------------------------------------------------- the guarantor
+
+[guarantor_extension]
+es = "El garante después del contrato"
+en = "The guarantor after the contract"
+says = "hasta cuándo responde el garante o fiador: si sigue obligado en renovaciones o prórrogas, o hasta que se devuelva el inmueble"
+cues = ["(fiador|garante|fianza|codeudor).*(pr[oó]rroga|renovaci|hasta la (efectiva )?(restituci|entrega|devoluci)|subsist|aun vencido)", "(pr[oó]rroga|renovaci).*(fiador|garante|fianza)"]
+[guarantor_extension.reads]
+renewals_too = "yes/no: el garante sigue obligado en renovaciones, prórrogas o contratos nuevos sin volver a firmar"
+[[guarantor_extension.rule]]
+when = "renewals_too"
+ruling = "void"
+units = ["1225.3"]
+why_es = "Es nulo obligar al garante por adelantado a seguir en una renovación. Tiene que aceptar de nuevo cuando llega."
+why_en = "Binding the guarantor in advance to a renewal is void. They must agree again when it comes."
+do_es = "El garante puede negarse a pagar deudas de la renovación."
+do_en = "The guarantor can refuse to pay debts from the renewal."
+[[guarantor_extension.rule]]
+ruling = "stands"
+units = ["1225.1"]
+why_es = "El garante responde hasta el final, y también si el inmueble no se devuelve a tiempo."
+why_en = "The guarantor answers until the end, and also if the home is not returned on time."
+
+[guarantor_waiver]
+es = "El garante paga primero"
+en = "The guarantor pays first"
+says = "que el garante o fiador sea solidario, liso, llano y principal pagador, o renuncie a los beneficios de excusión y división"
+cues = ["excusi[oó]n", "divisi[oó]n", "solidari", "principal(es)? pagador", "liso"]
+[[guarantor_waiver.rule]]
+ruling = "stands"
+units = ["1584.d", "1589.3", "1590.1"]
+why_es = "El garante puede renunciar a que primero le cobren a quien alquila. Suena duro, y es legal."
+why_en = "The guarantor may waive the right to have the tenant pursued first. It sounds harsh, and it is legal."
+do_es = "Quien firma como garante tiene que saber que le pueden cobrar directo."
+do_en = "Whoever signs as guarantor must know they can be charged directly."
+
+# ----------------------------------------------------------------- the rest
+
+[gives_up_claims]
+es = "Renuncia a reclamar"
+en = "Giving up claims"
+says = "que el inquilino renuncie en general a reclamar, a pedir daños, a defenderse o a ir a la justicia, o que tenga que probar él todo"
+cues = ["renuncia", "sin derecho a (reclam|indemniz)", "nada (podr[aá]|tendr[aá]) (reclamar|que reclamar)", "carga de la prueba", "exime", "exoner", "deslinda"]
+[[gives_up_claims.rule]]
+ruling = "stands"
+gives_up = true
+units = ["962.1"]
+why_es = "Entre dos personas, una renuncia así no está prohibida en general. Cada derecho puede tener su propia regla."
+why_en = "Between two private people, a waiver like this is not banned in general. Each right may have its own rule."
+do_es = "Pedí que diga a qué derecho concreto se refiere."
+do_en = "Ask for it to name the exact right."
+
+[other]
+es = "Otra cosa"
+en = "Something else"
+says = "cualquier otra cosa que no está en esta lista (seguro, inventario, horarios, reglamento, domicilio)"
+cues = []
+[[other.rule]]
+ruling = "stands"
+units = []
+why_es = "No encontré en este libro de leyes una regla que lo prohíba."
+why_en = "I found no rule against it in this book of laws."
