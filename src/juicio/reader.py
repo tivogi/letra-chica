@@ -10,7 +10,7 @@ import unicodedata
 from dataclasses import dataclass
 
 from juicio.model import Answer, Model
-from juicio.numbers import daily_fine, said_in, unit_of
+from juicio.numbers import daily_fine, meant, unit_of
 from juicio.rules import Point, kinds
 from juicio.rules.table import Field, Kind
 
@@ -46,6 +46,7 @@ class Reading:
     points: tuple[Point, ...]
     picked: tuple[str, ...]  # what the model chose from the list
     cued: tuple[str, ...]  # what the words gave away
+    heard: dict  # what the model answered about each topic, before checking it
     read: int = 0
     written: int = 0
     seconds: float = 0.0
@@ -77,32 +78,49 @@ def read(model: Model, clause: str) -> Reading:
     answer = model.ask(PICK.format(topics=topics()), text, shape, limit=80)
     cost.append(answer)
     picked = list(dict.fromkeys(answer.data["topics"]))
-    hinted = cued(clause)
-    points, doubts = [], []
-    for name in dict.fromkeys([*picked, *hinted]):
-        needs = kinds()[name].needs
-        if name == "other" or (needs and not any(p.search(clause) for p in needs)):
-            continue
-        point, sure, spent = look(model, clause, kinds()[name])
+    heard = {}
+    for name in candidates(clause, picked):
+        heard[name], spent = look(model, clause, kinds()[name])
         cost.append(spent)
-        # Two of three are enough: chosen from the list, given away by its words, found when looked at.
-        if sure or (name in picked and name in hinted):
-            points.append(point)
-        elif name in picked:
-            doubts.append(point)
-    points = points or doubts[:1]
     return Reading(
-        points=tuple(points) or (Point("other"),),
+        points=understand(clause, picked, heard),
         picked=tuple(picked),
-        cued=tuple(hinted),
+        cued=tuple(cued(clause)),
+        heard=heard,
         read=sum(c.read for c in cost),
         written=sum(c.written for c in cost),
         seconds=round(sum(c.seconds for c in cost), 1),
     )
 
 
-def look(model: Model, clause: str, kind: Kind) -> tuple[Point, bool, Answer]:
-    """One topic in one clause, and whether the model found it there."""
+def candidates(clause: str, picked: list[str]) -> list[str]:
+    """What is worth looking at: what the model chose and what the words give away."""
+    out = []
+    for name in dict.fromkeys([*picked, *cued(clause)]):
+        needs = kinds()[name].needs
+        if name != "other" and (not needs or any(p.search(clause) for p in needs)):
+            out.append(name)
+    return out
+
+
+def understand(clause: str, picked: list[str], heard: dict[str, dict]) -> tuple[Point, ...]:
+    """From what the model answered to what counts. No model here: the same answers can be read again."""
+    hinted = cued(clause)
+    points, doubts = [], []
+    for name in candidates(clause, picked):
+        if name not in heard:  # this word pattern is newer than the answers
+            continue
+        point, sure = check(clause, kinds()[name], heard[name])
+        # Two of three are enough: chosen from the list, given away by its words, found when looked at.
+        if sure or (name in picked and name in hinted):
+            points.append(point)
+        elif name in picked:
+            doubts.append(point)
+    return tuple(points or doubts[:1]) or (Point("other"),)
+
+
+def look(model: Model, clause: str, kind: Kind) -> tuple[dict, Answer]:
+    """One topic in one clause, as the model sees it."""
     kinds_of = {"number": {"type": ["number", "null"]}, "yes/no": {"type": ["boolean", "null"]}}
     fields = {
         name: kinds_of.get(f.kind) or {"type": "string", "enum": list(f.options)}
@@ -122,14 +140,18 @@ def look(model: Model, clause: str, kind: Kind) -> tuple[Point, bool, Answer]:
     )
     answer = model.ask(LOOK, ask, shape, limit=260)
     try:
-        data = answer.data
+        return answer.data, answer
     except ValueError:  # cut in the middle
-        data = {}
+        return {}, answer
+
+
+def check(clause: str, kind: Kind, data: dict) -> tuple[Point, bool]:
+    """What of that is written in the clause, and whether the topic is there."""
     words = shown_in(data.get("words", ""), clause)
     values = {name: _checked(name, f, data.get(name), clause) for name, f in kind.reads.items()}
     if "percent_per_day" in values and values["percent_per_day"] is None:
         values["percent_per_day"] = daily_fine(clause)
-    return Point(kind.name, words or clause, values), bool(data.get("present") and words), answer
+    return Point(kind.name, words or clause, values), bool(data.get("present") and words)
 
 
 def _checked(name: str, field: Field, value, clause: str):
@@ -140,9 +162,7 @@ def _checked(name: str, field: Field, value, clause: str):
         return None
     if any(p.search(clause) for p in field.unless):
         return None
-    if field.kind == "number" and not said_in(value, unit_of(name), clause):
-        return None
-    return value
+    return meant(value, unit_of(name), clause) if field.kind == "number" else value
 
 
 def shown_in(words: str, clause: str) -> str:

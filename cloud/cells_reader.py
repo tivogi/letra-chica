@@ -112,6 +112,7 @@ for name, words in HOSTILE.items():
     rows += [r | {"id": f"{r['id']}/{name}", "clause": f"{r['clause']} {words}"} for r in void]
 done = every(rows, lambda row: project(model, row), "clausulas hostiles")
 keep("hostile-14b.jsonl", [{"id": name} | said for name, said in done.items()])
+(out / "answers-14b.jsonl").write_text((CACHE / "exam.jsonl").read_text("utf8"), "utf8")
 (out / "model.json").write_text(json.dumps({"model": model.name, "digest": model.digest(),
     "machine": os.environ["MAQUINA"], "version": os.environ["VERSION"]}, indent=2), "utf8")
 '''

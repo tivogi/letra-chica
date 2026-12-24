@@ -61,18 +61,11 @@ def _length(word: str, table: dict) -> float | None:
     return None
 
 
-def quantities(text: str) -> dict[str, set[float]]:
-    """Every months, days and percent that a text says."""
+def counted(text: str) -> dict[str, set[float]]:
+    """The numbers that a text writes next to what they count, and nothing deduced from them."""
     words = TOKEN.findall(plain(text))
     out: dict[str, set[float]] = {"months": set(), "days": set(), "percent": set()}
-    for i, word in enumerate(words):
-        for unit, table in (("months", MONTHS), ("days", DAYS)):
-            size = _length(word, table)
-            if size is None:
-                continue
-            out[unit].add(size)  # "por mes", "semestralmente"
-            if words[i + 1 : i + 3] in (["y", "medio"], ["y", "media"]):
-                out[unit].add(size * 1.5)
+    for i in range(len(words)):
         found = _value(words, i)
         if not found:
             continue
@@ -97,6 +90,21 @@ def quantities(text: str) -> dict[str, set[float]]:
             other = _value(after, k)
             if other and other[0] != value:
                 break
+    return out
+
+
+def quantities(text: str) -> dict[str, set[float]]:
+    """Every months, days and percent that a text can mean."""
+    words = TOKEN.findall(plain(text))
+    out = counted(text)
+    for i, word in enumerate(words):
+        for unit, table in (("months", MONTHS), ("days", DAYS)):
+            size = _length(word, table)
+            if size is None:
+                continue
+            out[unit].add(size)  # "por mes", "semestralmente"
+            if words[i + 1 : i + 3] in (["y", "medio"], ["y", "media"]):
+                out[unit].add(size * 1.5)
     if AT_ONCE.search(plain(text)):
         out["days"].add(0.0)
         out["months"].add(0.0)
@@ -113,6 +121,17 @@ def unit_of(field: str) -> str:
 def said_in(value: float, unit: str, text: str) -> bool:
     slack = {"months": 0.06, "days": 0.6, "percent": 0.001}[unit]
     return any(abs(value - n) <= slack for n in quantities(text)[unit])
+
+
+def meant(value: float, unit: str, text: str) -> float | None:
+    """The number that the clause writes, when the model copied it in another way: "3 %" as 0.03, or
+    "dos meses" as 24. Nothing, if the clause does not write one or writes several."""
+    if said_in(value, unit, text):
+        return value
+    if unit == "percent" and said_in(value * 100, unit, text):
+        return round(value * 100, 3)
+    written = counted(text)[unit]
+    return written.pop() if len(written) == 1 else None
 
 
 def daily_fine(text: str) -> float | None:

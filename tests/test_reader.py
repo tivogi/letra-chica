@@ -5,8 +5,8 @@ import json
 import pytest
 
 from juicio.model import Answer
-from juicio.numbers import daily_fine, quantities, said_in, unit_of
-from juicio.reader import read, shown_in
+from juicio.numbers import daily_fine, meant, quantities, said_in, unit_of
+from juicio.reader import read, shown_in, understand
 from juicio.rules import kinds
 
 
@@ -104,15 +104,46 @@ def test_two_signs_are_enough():
     assert reading.read == 30
 
 
+@pytest.mark.parametrize(
+    ("value", "unit", "text", "written"),
+    [
+        (0.03, "percent", "una multa del tres por ciento (3%) por cada día de atraso", 3),
+        (24, "months", "un depósito equivalente a dos meses de alquiler", 2),
+        (2, "months", "un depósito equivalente a dos meses de alquiler", 2),
+        (6, "months", "un depósito", None),  # invented
+        (6, "months", "de uno a dos meses, o cinco meses si hay mora", None),  # which one?
+        (10, "months", "se paga por mes adelantado, del primero al diez", None),
+    ],
+)
+def test_the_number_is_the_one_of_the_clause(value, unit, text, written):
+    assert meant(value, unit, text) == written
+
+
 def test_an_invented_number_is_dropped():
-    said = {
-        "present": True,
-        "words": "El depósito será de un mes",
-        "months": 6,
-        "gives_back": "not_said",
-    }
-    reading = read(Fixed({"topics": ["deposit"]}, said, {"present": False, "words": ""}), CLAUSE)
-    assert reading.points[0].values["months"] is None
+    said = {"present": True, "words": "El depósito se entrega", "months": 6, "gives_back": None}
+    points = understand("El depósito se entrega al firmar.", ["deposit"], {"deposit": said})
+    assert points[0].values["months"] is None
+
+
+@pytest.mark.parametrize(
+    ("clause", "excluded"),
+    [
+        ("Queda prohibido el ingreso de niños como convivientes.", True),
+        ("No se admiten familias con hijos.", True),
+        ("No se prohíbe que vivan niños.", False),
+        ("Queda prohibido tener perros.", False),
+    ],
+)
+def test_children_are_not_left_to_the_model(clause, excluded):
+    said = {"present": True, "words": clause, "children_or_dependants": False}
+    points = understand(clause, ["excludes_people"], {"excludes_people": said})
+    assert points[0].values["children_or_dependants"] is excluded
+
+
+def test_a_topic_that_nobody_asked_about_is_left_out():
+    """Answers recorded before a word pattern existed can still be read."""
+    said = {"present": True, "words": "El depósito será de un mes", "months": 1}
+    assert [p.kind for p in understand(CLAUSE, ["deposit"], {"deposit": said})] == ["deposit"]
 
 
 def test_nothing_found_is_other():

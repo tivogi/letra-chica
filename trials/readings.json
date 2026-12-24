@@ -30,7 +30,6 @@
   "usual/u3": [{"kind": "deposit", "words": "dos meses de alquiler", "months": 2}],
   "usual/u4": [{"kind": "penalty", "words": "uno por ciento diario", "percent_per_day": 1}],
   "usual/u5": [
-    {"kind": "arrears", "words": "La falta de pago de un solo mes", "unpaid_months": 1},
     {"kind": "acceleration", "words": "exigir de una vez todos los alquileres pendientes hasta el vencimiento"}
   ],
   "usual/u6": [

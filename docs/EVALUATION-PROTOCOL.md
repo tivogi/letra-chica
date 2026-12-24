@@ -125,3 +125,18 @@ One more question follows, and it is written here before looking at any mistake 
 - It reads the 60 clauses of the exam once, and the 50 of the test with orders inside.
 - The number is published whatever it is, next to the first one and labelled as a second look: the questions are the same.
 - The headline does not change: it stays with the small model.
+
+## The arithmetic of the reader, written before measuring it
+
+The three contracts of the page were also read by the model, and there I could compare it with a reading by hand without opening the exam. It read 21 of the 25 clauses in a way that leads to the same rulings on the five dates. The other four:
+
+| Clause of the page | The model wrote | What changes |
+|---|---|---|
+| A fine of 3% a day | 0.03 | If the clause writes a hundred times that percent, that is the number |
+| A deposit of two months | 24 | If the number is not in the clause and the clause writes only one number of that unit, that one counts |
+| No children may live there | "It does not leave children out" | Words that say it settle it, as with other fields |
+| One unpaid month lets the owner ask for all the rent left | Did not see a clause about ending the contract | Nothing: the model was right. The clause does not speak of ending it, and the reading by hand was wrong |
+
+These corrections are code around the model. They need no new answers: what it answered in the exam was recorded, and `reader.understand` reads those answers again. The practice clauses, where everything was already right (320 of 320 rulings), stay the same.
+
+So this will be **a second look**, with the same 60 clauses, the corrected table and the corrected arithmetic over the same recorded answers. It is measured once, and published next to the first number whatever it is. The headline stays with what sat the exam. Nobody has looked at a mistake of the exam when this is written.
