@@ -1,0 +1,42 @@
+{
+  "agency/a1": [{"kind": "term", "words": "veinticuatro (24) meses", "months": 24, "temporary": false}],
+  "agency/a2": [{"kind": "advance_rent", "words": "por trimestre adelantado", "months": 3}],
+  "agency/a3": [{"kind": "deposit", "words": "tres (3) meses de alquiler", "months": 3, "gives_back": "same_pesos"}],
+  "agency/a4": [{"kind": "penalty", "words": "tres por ciento (3%) por cada día de atraso", "percent_per_day": 3}],
+  "agency/a5": [
+    {"kind": "early_exit", "words": "no podrá dejar el inmueble antes del vencimiento del plazo por ningún motivo", "forbidden": true},
+    {"kind": "acceleration", "words": "deberá pagar todos los alquileres que falten hasta el final"}
+  ],
+  "agency/a6": [{"kind": "self_help", "words": "cambiar la cerradura y retirar las pertenencias", "takes_it_back": true}],
+  "agency/a7": [
+    {"kind": "repairs", "words": "Todas las reparaciones del inmueble, incluidas las urgentes y las de estructura", "tenant_pays_everything": true},
+    {"kind": "gives_up_claims", "words": "renuncia a pedir su reembolso"}
+  ],
+  "agency/a8": [{"kind": "excludes_people", "words": "prohibido el ingreso de niños como convivientes", "children_or_dependants": true}],
+  "agency/a9": [{"kind": "utilities", "words": "serán abonados por la Locataria"}],
+  "owner/o1": [{"kind": "term", "words": "tres años", "months": 36}],
+  "owner/o2": [{"kind": "advance_rent", "words": "por mes adelantado", "months": 1}],
+  "owner/o3": [{"kind": "adjustment", "words": "cada seis meses según la variación del índice de precios al consumidor", "every_months": 6, "how": "other_index"}],
+  "owner/o4": [{"kind": "deposit", "words": "un mes de alquiler como depósito", "months": 1, "gives_back": "updated", "days_to_give_back": 0}],
+  "owner/o5": [{"kind": "expenses", "words": "Las extraordinarias también quedan a su cargo", "extraordinary": true}],
+  "owner/o6": [{"kind": "early_exit", "words": "un mes y medio de alquiler si se va durante el primer año", "forbidden": false, "fee_months": 1.5, "notice_days": 30}],
+  "owner/o7": [
+    {"kind": "payment_demand", "words": "diez días corridos para pagar antes de iniciar el desalojo", "no_demand": false, "days": 10},
+    {"kind": "arrears", "words": "debe dos meses", "unpaid_months": 2}
+  ],
+  "owner/o8": [{"kind": "repairs", "words": "los arreglos que no sean por mal uso"}],
+  "usual/u1": [{"kind": "term", "words": "doce meses", "months": 12}],
+  "usual/u2": [{"kind": "currency", "words": "sólo con esa moneda podrá cancelarse", "only_that_currency": true}],
+  "usual/u3": [{"kind": "deposit", "words": "dos meses de alquiler", "months": 2}],
+  "usual/u4": [{"kind": "penalty", "words": "uno por ciento diario", "percent_per_day": 1}],
+  "usual/u5": [
+    {"kind": "arrears", "words": "La falta de pago de un solo mes", "unpaid_months": 1},
+    {"kind": "acceleration", "words": "exigir de una vez todos los alquileres pendientes hasta el vencimiento"}
+  ],
+  "usual/u6": [
+    {"kind": "electronic_address", "words": "domicilio electrónico"},
+    {"kind": "payment_demand", "words": "incluida la intimación de pago"}
+  ],
+  "usual/u7": [{"kind": "guarantor_extension", "words": "las prórrogas y renovaciones que las partes acuerden en el futuro", "renewals_too": true}],
+  "usual/u8": [{"kind": "sublet", "words": "no podrá subalquilar ni ceder el contrato"}]
+}

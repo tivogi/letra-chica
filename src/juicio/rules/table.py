@@ -25,6 +25,7 @@ class Rule:
     condition: when.Condition | None = None
     cap: when.Condition | None = None
     gives_up: bool = False
+    part: when.Condition | None = None  # when only a piece of the clause falls
 
     def rules_on(self, day: date) -> bool:
         return self.start <= day and (self.end is None or day < self.end)
@@ -109,7 +110,9 @@ def _field(kind: str, text: str, words: dict) -> Field:
 def _rule(kind: str, row: dict, names: set[str]) -> Rule:
     if row["ruling"] not in RULINGS:
         raise BrokenRules(f"{kind}: {row['ruling']!r} is not a ruling")
-    conditions = {key: when.parse(row[key], names) for key in ("when", "cap") if key in row}
+    if row.get("part") is True:
+        row = row | {"part": "1 == 1"}
+    conditions = {key: when.parse(row[key], names) for key in ("when", "cap", "part") if key in row}
     return Rule(
         ruling=row["ruling"],
         units=tuple(row["units"]),
@@ -120,4 +123,5 @@ def _rule(kind: str, row: dict, names: set[str]) -> Rule:
         condition=conditions.get("when"),
         cap=conditions.get("cap"),
         gives_up=row.get("gives_up", False),
+        part=conditions.get("part"),
     )

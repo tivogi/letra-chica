@@ -85,3 +85,7 @@ The answers of the practice come from the rules of this project, so these choice
 ## Where it runs
 
 On a rented graphics card in Google Colab, with the notebook in `cloud/`. The same model file is used, and its digest is published with the results.
+
+## Changes after the notebook was closed, before its results were seen
+
+The notebook carries commit `cfa1ad5`. Later the table of rules learned to say that only a part of a clause falls, and one explanation was split in two. **No ruling changed:** the 2,874 cases of `web/tests/rulings.json` give the same answer and the same article with both tables.

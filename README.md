@@ -1,33 +1,84 @@
 # El Juicio
 
-Does your rental contract hold up? Two AI agents argue about each clause and a third one decides. A quote that is not in the law, word for word, does not count.
+Would your rental contract hold up? Pick a contract and the day it was signed. Each clause gets a stamp, sewn with red thread to the exact words of the Argentine law of that day.
 
-![A deposit clause stamped as void, with a red thread that joins it to article 1196](docs/img/key-screen.png)
+![A deposit clause stamped "void in part". A red thread goes from "three months of rent" to "more than the first month of rent" in article 1196](docs/img/page.png)
 
-> **Status:** architecture, decisions and the design of the main screen are finished. The system is not built yet; the screen shows a fictional contract with real legal texts.
+Argentina has changed its rental rules four times since 2015. The same twelve-month contract was void in 2021 and is lawful today, so an answer without a date is wrong for somebody.
 
-## Why it is different
+## Try it
 
-- **Invented citations cannot get through.** A plain function checks each quote, letter by letter, against the article. The model has no say in it.
-- **The law has dates.** In Argentina a deposit of several months was void until December 2023, and today it is freely agreed. Change the date and watch the verdict change.
-- **No quote, no ruling.** When nothing verified supports an answer, the system says it has none.
+```
+cd web
+npm ci
+npm run dev
+```
+
+There are three invented contracts and one more tab, **Yours**: a printed form with blanks. It is judged while you fill it in, inside the browser. Nothing is sent, and the page has no server to send it to.
+
+## Who decides
+
+Not a language model.
+
+| | Does | Does not |
+|---|---|---|
+| **A local model** (`qwen2.5:7b`) | Reads a clause and says what it does: "asks for a deposit of 3 months", and in which words | Say whether that is legal |
+| **A table of 109 dated rules** | Decides, and names the article behind each answer | Guess: what no rule forbids gets "no objection" |
+| **A plain function** | Checks that every quote is in the law of that day, letter by letter | Accept something similar |
+
+What the model reads is checked too: a number that is not written in the clause does not count, and words that are not there are not underlined.
+
+Two sides and a judge, played by the same model, still argue about each clause. Their debate can be read in the page once it is recorded, and it decides nothing.
+
+## Is it right?
+
+**Not measured yet, and the page says nothing about it.** The exam is ready: 60 clauses on five dates, answered by [two examiners](docs/EVALUATION-PROTOCOL.md) who never saw the rules, committed before anything sat it. They are AI agents, not lawyers, and they agreed in 298 of 300 answers. The systems that will sit it are this one, the model alone, the model with a search, a model twice as big, and the debate. The numbers will be here whatever they say.
+
+What is checked today, by tests:
+
+- The official texts of 2015 and of today are joined by every act in between, and each chain has to end, word for word, in the text in force.
+- The table answers the same in Python, where the exam runs, and in the browser: 2,874 cases.
+- Every ruling of the page is sewn to words that exist in the official text of that date.
 
 ## How it works
 
-See the diagram in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the visual decisions in [docs/DESIGN.md](docs/DESIGN.md) and the reasons in [docs/adr](docs/adr/README.md).
+```mermaid
+flowchart LR
+  I[InfoLEG<br/>official pages] --> L[Law by article<br/>and date]
+  L --> R[Rules with dates]
+  C[Clause] --> M[Local model reads:<br/>topic, numbers, words]
+  M --> K{Is it written<br/>in the clause?}
+  K --> R
+  R --> S[Ruling and article]
+  L --> D[Two sides argue] --> Q{Is the quote<br/>in the law?}
+  S --> B{{book.schema.json}}
+  Q --> B
+  B --> W[Page]
+```
 
-Planned stack: Python, LangGraph, Postgres with pgvector, Claude, and a static site in React. The public site replays recorded trials, so it costs nothing to run and never receives a real contract.
+Details in [the architecture](docs/ARCHITECTURE.md), [the design](docs/DESIGN.md) and [the decisions](docs/adr/README.md).
 
-## See it now
+## Repeat it
 
-Open `design/key-screen.html` in a browser.
+```
+uv sync
+uv run pytest
+uv run python -m juicio.corpus.fetch      # the official pages, 4 MB
+uv run python -m juicio.page.build        # what the page shows
+```
+
+The laws that a rental touches come with the repository, so the tests run without downloading anything. The model runs in [Ollama](https://ollama.com), or on a rented graphics card with the notebook that `cloud/build.py` writes.
 
 ## Limits
 
-It reads statutes, not case law. A real quote can still be a poor argument. **This does not replace a lawyer.**
+- **It does not replace a lawyer, and none has reviewed it yet.**
+- It reads statutes, not rulings of courts. "Debatable" means that the text leaves it to a judge or is itself argued about.
+- Homes only, contracts from August 2015 on, national law. Cities have rules of their own.
+- It looks at the law of the day of signing. What a later law does to a running contract is another question.
+- The English texts are our translation. The Spanish one decides.
 
 ## Credits
 
-Legal texts: [InfoLEG](https://www.infoleg.gob.ar). Motion: [anime.js](https://github.com/juliangarnier/anime) (MIT). Type: Bricolage Grotesque and Courier Prime (OFL).
+Laws: [InfoLEG](https://www.infoleg.gob.ar), Ministry of Justice of Argentina. Model: [Qwen2.5](https://github.com/QwenLM/Qwen2.5) 7B (Apache 2.0). Debate: [LangGraph](https://github.com/langchain-ai/langgraph) (MIT). Type: Jost and Courier Prime (OFL).
 
 Built with [Claude Code](https://claude.com/claude-code). The prompts for each stage are in [prompts](prompts/README.md).

@@ -12,7 +12,7 @@ CONSUMER = ("24.240/37.b", "24.240/2.1")
 CONSUMER_WHY = {
     "es": "El locador es una empresa: la ley 24.240 borra las cláusulas donde quien alquila "
     "renuncia a un derecho.",
-    "en": "The landlord is a business: Law 24.240 strikes out clauses where the tenant gives up "
+    "en": "The landlord is a business: Law 24,240 strikes out clauses where the tenant gives up "
     "a right.",
 }
 CONSUMER_ACT = {
@@ -38,6 +38,7 @@ class Ruling:
     act: dict[str, str]
     point: Point
     rule: Rule | None = None
+    part: bool = False  # only a piece of the clause falls
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,12 @@ class Verdict:
     verdict: str
     units: tuple[str, ...]
     rulings: tuple[Ruling, ...]
+
+    @property
+    def part(self) -> bool:
+        """Everything that falls in the clause falls only in part."""
+        void = [r for r in self.rulings if r.verdict == "void"]
+        return bool(void) and all(r.part for r in void)
 
 
 def judge(
@@ -71,7 +78,8 @@ def _rule_on(point: Point, day: date, case: dict, business: bool) -> Ruling:
             return Ruling("void", units, CONSUMER_WHY, CONSUMER_ACT, point, rule)
         cap = rule.cap(values) if rule.cap else None
         why = {k: v.replace("{cap}", _months(cap, k)) for k, v in rule.why.items()}
-        return Ruling(rule.ruling, rule.units, why, rule.act, point, rule)
+        part = bool(rule.part and rule.part(values))
+        return Ruling(rule.ruling, rule.units, why, rule.act, point, rule, part)
     raise LookupError(f"no rule about {point.kind} on {day}")
 
 

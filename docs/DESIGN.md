@@ -1,65 +1,75 @@
 # Design
 
-**Idea: the case file comes alive.** The world is an Argentine court file: greenish stamped paper, a manila cover, rubber stamps and the thread that sews the pages. No gavels, scales or marble.
+**Idea: the case file comes alive.** The world is an Argentine court file: greenish stamped paper, a manila cover with tabs, rubber stamps and the thread that sews the pages. No gavels, scales or marble.
 
 ## What people should feel
 
-That something serious is being decided, and that every decision can be followed with a finger back to the law.
+First, "that is my contract". Then the surprise of changing the date and watching the stamps change with it.
 
 ## Signature
 
-A red thread leaves the clause and is sewn, stitch by stitch, to the exact words of the article. Then the stamp falls. If there is no quote, there is no thread, and without a thread there is no stamp.
+A red thread is sewn under the words of the clause, goes behind the paper, crosses to the law and is sewn again under the words that decide. Only then does the stamp fall. If there is no text behind a ruling, there is no thread.
 
 ## Tokens
 
-`design/tokens.css` holds them. Contrast was measured on the page.
+`design/tokens.css` holds them. Contrast is checked on the page by the browser tests.
 
 | Name | Value | Meaning |
 |---|---|---|
 | Stamped paper | `#D5E6DF` | The contract |
-| Ink | `#17362E` | Text |
-| Cover | `#D9B45B` | The room, and the highlighter |
+| Ink | `#17362E` | Text, and "debatable" |
+| Cover | `#D9B45B` | The table where the file is open |
+| Folder | `#C99F3F` | The tabs that are behind |
 | Slip | `#F3F7F4` | The law |
-| Red | `#A81F38` | Thread and "void" |
-| Violet | `#4B2E83` | "Valid" and keyboard focus |
+| Red | `#A81F38` | The thread and "void" |
+| Violet | `#4B2E83` | "No objection", as the ink of an office stamp, and keyboard focus |
 
-**Type.** Courier Prime for the contract only, because it is a typed document. Bricolage Grotesque for everything else.
+**Type.** Courier Prime for the contract only, because it is a typed document. Jost for everything else: it comes from the geometric letters of the twenties and thirties, the ones on old printed forms.
 
 ## Layout
 
-The contract on the left, the hearing on the right: prosecution, defence, the law, the ruling. On narrow screens they stack, and the thread runs along the right margin so that it never crosses text.
+The contract on the left and the law on the right, like an open file. Tabs do the choosing: the ones on the left change the contract, the ones on the right change the law. Each date also carries the fate of the clause that is open, so the story can be read before pressing anything.
 
-Two tabs, "Until December 2023" and "Today", change the law under the same clause. That comparison is the hook: watch a void clause become valid.
+The law comes before the explanation, because the explanation follows from it. It stays in view while a long contract scrolls.
+
+On a phone the dates go first, and the law opens right under its clause, as if the file were unfolded there. The thread goes down the right margin and never crosses a text. What was pressed does not move.
+
+**Yours** is the same paper as a printed form with blanks, the kind that is bought in a stationer's.
 
 ## Motion
 
+Web Animations API, no library.
+
 | What moves | Why | How |
 |---|---|---|
-| The thread | Shows where the ruling comes from | `anime.js`, drawn along its length, 720 ms, ease in and out |
-| The stamp | The decision is final | `anime.js`, 190 ms fall and a small bounce, after the thread arrives |
-| The law slip | The date changed | Only the text that changed |
+| Stitches | They mark the words | One every 13 ms |
+| The loose thread | Shows where the ruling comes from | 460 ms, slow at both ends |
+| The stamp | The decision is final | A fall of 170 ms, a push of 3 px on the paper |
+| The other stamps | The date changed for all of them | 150 ms each, one after the other |
 
-`anime.js` 5.1.0, MIT, 18.7 KB compressed. **Reduced motion:** thread and stamp appear in place.
+**Reduced motion:** everything is in its place at once. "Sew it again" repeats the movement for whoever wants to see it twice.
 
 ## Stamps
 
-Void, arguable and valid have different **shapes**, not only colours, so they can be told apart in grey or at a glance.
+Four shapes, so that they can be told apart in grey: a double rectangle for void, a filled half for void in part, an angular frame for debatable, an oval for no objection. The same shapes are the small signs of the dates and the count. The ink is weaker on one side, a different one each time, because nobody presses evenly.
+
+"No objection" and not "valid": the page knows that no rule forbids the clause, which is less than saying that it is right.
 
 ## States
 
-Waiting for a contract, reading, arguing, quote rejected (the argument is crossed out and says why), ruling, no ruling, limit reached, provider unavailable, recorded trial.
+Reading the book of laws, no connection with a way to try again, a clause that needs no stamp, a date before the Code, an empty blank, a quote struck out, a text whose force is argued, a passage that goes on, a trial that was not recorded, an exam that was not sat.
 
 ## References
 
 | Reference | What we took | What we left |
 |---|---|---|
-| Argentine court files | Folio numbers, margin line, sewn pages | Seals of real institutions |
-| Security printing on official paper | Fine curves that say "document" | Anything that looks like a real stamp duty |
-| Library due-date slips | A date stamped on paper is instantly read | Nostalgia |
-| Evidence boards | A thread is the clearest way to say "this comes from there" | Pins, photos, drama |
+| Argentine court files | Manila covers, the margin line, sewn pages | Seals of real institutions |
+| Security printing on official paper | A rosette of fine curves that says "document" | Anything that looks like a real stamp duty |
+| Printed rental forms | Blanks inside sentences | Their tiny letters |
+| Library due-date slips | A stamp on paper is read at once | Nostalgia |
 
 ## Do not
 
 Chat bubbles, robot avatars, typing dots, columns of cards, or percentages of confidence.
 
-Open `design/key-screen.html` to see it move. `?w=now` shows today's law, `?c=0` to `?c=2` choose a clause, `?l=en` switches language, `?still` skips the movement.
+`design/key-screen.html` is the first sketch, kept to compare. It moved with `anime.js` and used Bricolage Grotesque; the page uses neither. In the page, `?l=en`, `?c=agency`, `?k=a3` and `?d=B` choose the language, the contract, the clause and the date, and `?still` skips the movement.

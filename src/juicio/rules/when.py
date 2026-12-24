@@ -17,6 +17,9 @@ ARITHMETIC = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
 }  # fmt: skip
 CALLS = {"max": max, "min": min}
+SIGNS = {
+    ast.Gt: ">", ast.GtE: ">=", ast.Lt: "<", ast.LtE: "<=", ast.Eq: "==", ast.NotEq: "!=", ast.In: "in",
+}  # fmt: skip
 
 type Values = dict[str, object]
 
@@ -81,3 +84,27 @@ def _build(node: ast.AST, names: set[str]) -> Callable[[Values], object]:
 
             return picked
     raise BadCondition(f"not allowed in a condition: {ast.dump(node)[:80]}")
+
+
+def tree(text: str) -> object:
+    """The same condition as nested lists, so that the page can work it out without this code."""
+    return _tree(ast.parse(text, mode="eval").body)
+
+
+def _tree(node: ast.AST) -> object:
+    match node:
+        case ast.Constant(value=value):
+            return value
+        case ast.Name(id=name):
+            return ["the", name]
+        case ast.Tuple(elts=items):
+            return ["list", *map(_tree, items)]
+        case ast.BoolOp(op=op, values=items):
+            return ["and" if isinstance(op, ast.And) else "or", *map(_tree, items)]
+        case ast.UnaryOp(op=ast.Not(), operand=item):
+            return ["not", _tree(item)]
+        case ast.Compare(left=left, ops=[op], comparators=[right]):
+            return [SIGNS[type(op)], _tree(left), _tree(right)]
+        case ast.Call(func=ast.Name(id=name), args=items) if name in CALLS:
+            return [name, *map(_tree, items)]
+    raise BadCondition(f"the page cannot work this out: {ast.dump(node)[:80]}")

@@ -1,0 +1,94 @@
+"""The page shows what the rules say and what was recorded. Nothing else."""
+
+import json
+from datetime import date
+
+import pytest
+from jsonschema import Draft202012Validator
+
+from juicio.corpus.units import units
+from juicio.exam import DAYS
+from juicio.law import RAW, ROOT, SHORT, law, on, shorten
+from juicio.page import build
+from juicio.rules import Point, judge
+
+
+@pytest.fixture(scope="module")
+def book():
+    return build.book()
+
+
+def test_the_files_of_the_page_are_the_ones_the_project_makes(book):
+    assert build.BOOK.read_text("utf8") == build.text(book), "python -m juicio.page.build"
+    assert build.CASES.read_text("utf8") == build.rows(build.cases())
+
+
+def test_the_book_follows_its_schema(book):
+    schema = json.loads((ROOT / "contracts" / "book.schema.json").read_text("utf8"))
+    Draft202012Validator.check_schema(schema)
+    errors = Draft202012Validator(schema).iter_errors(book)
+    assert [f"{'/'.join(map(str, e.path))}: {e.message[:120]}" for e in errors] == []
+
+
+def test_every_text_is_the_official_one_and_the_thread_ends_inside_it(book):
+    for p in book["passages"]:
+        version = on(p["unit"].rpartition(".")[0], date.fromisoformat(p["from"]))
+        whole = {u.id: u.whole for u in units(version.article, version.text)}
+        assert whole[p["unit"]] == p["text"]["es"]
+        assert all(p["sewn"][k] in p["text"][k] for k in ("es", "en"))
+    for kind in book["kinds"].values():
+        for rule in kind["rules"]:
+            for s in rule.get("sewn", []):
+                there = [
+                    p
+                    for p in book["passages"]
+                    if p["unit"] == s["unit"]
+                    and p["from"] >= s["from"]
+                    and p["from"] < (rule["to"] or "9999")
+                    and (p["to"] or "9999") > rule["from"]
+                ]
+                assert there
+                assert all(s[k] in p["text"][k] for p in there for k in ("es", "en"))
+
+
+def test_every_ruling_of_every_day_finds_its_law(book):
+    def text(unit, day):
+        return [
+            p for p in book["passages"] if p["unit"] == unit and p["from"] <= day < (p["to"] or "9")
+        ]
+
+    for contract in book["contracts"]:
+        for clause in contract["clauses"]:
+            points = [Point(p["kind"], p["words"], p["values"]) for p in clause["points"]]
+            for day in [*DAYS.values(), *(entry["from"] for entry in book["laws"])]:
+                ruling = judge(
+                    points,
+                    date.fromisoformat(day),
+                    term_years=contract["months"] / 12,
+                    business=contract["business"],
+                )
+                assert all(len(text(u, day)) == 1 for r in ruling.rulings for u in r.units)
+
+
+def test_a_piece_that_falls_is_not_a_clause_that_falls():
+    day = date(2021, 6, 1)
+    two = judge([Point("deposit", values={"months": 2})], day)
+    assert (two.verdict, two.part) == ("void", True)
+    trapped = judge([Point("early_exit", values={"forbidden": True})], day)
+    assert (trapped.verdict, trapped.part) == ("void", False)
+    assert not judge([Point("deposit", values={"months": 1})], day).part
+
+
+def test_a_recording_that_contradicts_the_rules_is_not_published(book):
+    contract = book["contracts"][0]
+    points = [{"kind": "deposit", "words": "x", "months": 3}]
+    wrong = {"D": {"ruling": {"verdict": "void", "units": ["1196.b"]}}}
+    with pytest.raises(build.Missing):
+        build.check("agency/a3", {"points": points, "days": wrong}, contract)
+
+
+def test_the_short_copy_of_the_law_is_the_official_one():
+    if not (RAW / "ccc_vigente.html").exists():
+        pytest.skip("needs the official pages: python -m juicio.corpus.fetch")
+    assert len(law()) > 2000
+    assert SHORT.read_text("utf8") == shorten()

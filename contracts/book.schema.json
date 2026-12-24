@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "book.json",
+  "description": "Everything the page shows. Written by `python -m juicio.page.build`, read by `web/src`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["checked", "days", "laws", "passages", "kinds", "consumer", "contracts", "recorded", "exam"],
+  "properties": {
+    "checked": { "$ref": "#/$defs/day", "description": "The last day the official pages were read" },
+    "days": { "type": "object", "additionalProperties": { "$ref": "#/$defs/day" }, "minProperties": 5, "maxProperties": 5 },
+    "laws": {
+      "description": "The laws that changed something, in order. Between two of them nothing changes.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "from", "es", "en", "url"],
+        "properties": { "name": { "type": "string" }, "from": { "$ref": "#/$defs/day" }, "es": { "type": "string" }, "en": { "type": "string" }, "url": { "$ref": "#/$defs/url" } }
+      }
+    },
+    "passages": {
+      "description": "A numbered piece of an article with the dates of its text. It is always printed whole.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["unit", "from", "to", "argued", "act", "title", "text", "sewn", "url"],
+        "properties": {
+          "unit": { "$ref": "#/$defs/unit" },
+          "from": { "$ref": "#/$defs/day" },
+          "to": { "oneOf": [{ "$ref": "#/$defs/day" }, { "type": "null" }] },
+          "argued": { "type": "boolean", "description": "It is argued whether this text was in force" },
+          "act": { "type": "string" },
+          "title": { "$ref": "#/$defs/both" },
+          "text": { "$ref": "#/$defs/both" },
+          "sewn": { "$ref": "#/$defs/both", "description": "Words of the text where the thread ends" },
+          "url": { "$ref": "#/$defs/url" }
+        }
+      }
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["title", "rules"],
+        "properties": { "title": { "$ref": "#/$defs/both" }, "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } } }
+      }
+    },
+    "consumer": {
+      "description": "What happens to a right given up when the landlord is a business",
+      "type": "object", "additionalProperties": false, "required": ["unit", "why", "act"],
+      "properties": { "unit": { "$ref": "#/$defs/unit" }, "why": { "$ref": "#/$defs/both" }, "act": { "$ref": "#/$defs/both" } }
+    },
+    "contracts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/contract" } },
+    "recorded": { "type": "boolean", "description": "Whether a model read these clauses. If not, they were read by hand and nobody argued" },
+    "exam": { "type": ["object", "null"], "description": "docs/evaluation.json, or null until the exam was run" }
+  },
+  "$defs": {
+    "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "url": { "type": "string", "pattern": "^https://servicios\\.infoleg\\.gob\\.ar/" },
+    "unit": { "type": "string", "pattern": "^((CPCCN|\\d{2}\\.\\d{3})/)?\\d+( bis| ter)?\\.([a-z]|\\d{1,2})$" },
+    "ruling": { "enum": ["void", "disputed", "stands"] },
+    "both": {
+      "type": "object", "additionalProperties": false, "required": ["es", "en"],
+      "properties": { "es": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+    },
+    "condition": {
+      "description": "Nested lists: [\">\", [\"the\", \"months\"], 1]",
+      "oneOf": [
+        { "type": ["number", "string"] },
+        { "type": "array", "minItems": 2, "prefixItems": [{ "enum": ["the", "list", "and", "or", "not", ">", ">=", "<", "<=", "==", "!=", "in", "max", "min"] }], "items": { "$ref": "#/$defs/condition" } }
+      ]
+    },
+    "rule": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to", "ruling", "units", "why", "act"],
+      "properties": {
+        "from": { "$ref": "#/$defs/day" },
+        "to": { "oneOf": [{ "$ref": "#/$defs/day" }, { "type": "null" }] },
+        "ruling": { "$ref": "#/$defs/ruling" },
+        "units": { "type": "array", "items": { "$ref": "#/$defs/unit" } },
+        "why": { "$ref": "#/$defs/both" },
+        "act": { "oneOf": [{ "$ref": "#/$defs/both" }, { "type": "object", "maxProperties": 0 }] },
+        "when": { "$ref": "#/$defs/condition" },
+        "cap": { "$ref": "#/$defs/condition" },
+        "part": { "$ref": "#/$defs/condition", "description": "When only a piece of the clause falls" },
+        "gives_up": { "const": true },
+        "sewn": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["unit", "from", "es", "en"],
+            "properties": { "unit": { "$ref": "#/$defs/unit" }, "from": { "$ref": "#/$defs/day" }, "es": { "type": "string" }, "en": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "about", "landlord", "tenant", "business", "months", "clauses"],
+      "properties": {
+        "id": { "type": "string" }, "title": { "$ref": "#/$defs/both" }, "about": { "$ref": "#/$defs/both" },
+        "landlord": { "type": "string" }, "tenant": { "type": "string" }, "business": { "type": "boolean" }, "months": { "type": "integer" },
+        "clauses": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "head", "text", "en", "points"],
+            "properties": {
+              "id": { "type": "string" }, "head": { "type": "string" }, "text": { "type": "string" }, "en": { "type": "string" },
+              "points": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["kind", "words", "values"],
+                  "properties": { "kind": { "type": "string" }, "words": { "type": "string" }, "values": { "type": "object", "additionalProperties": { "type": ["number", "boolean", "string"] } } }
+                }
+              },
+              "said": {
+                "description": "By date: what each side said when the trial was recorded, tries that failed included",
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object", "additionalProperties": false, "required": ["arguments", "model"],
+                  "properties": {
+                    "model": { "$ref": "#/$defs/ruling", "description": "What the model would have ruled without the rules" },
+                    "arguments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object", "additionalProperties": false, "required": ["side", "unit", "quote", "argument", "english", "reason"],
+                        "properties": {
+                          "side": { "enum": ["tenant", "landlord"] }, "unit": { "type": "string" }, "quote": { "type": "string" },
+                          "argument": { "type": "string" }, "english": { "type": "string" }, "reason": { "enum": ["ok", "not_literal", "too_short"] }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

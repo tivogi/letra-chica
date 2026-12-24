@@ -18,4 +18,4 @@ Every argument must carry an article number and a literal quote. A plain functio
 
 ## Consequences
 
-Some good arguments are lost because the model paraphrased. That is the right side to fail on. Relevance is not covered and is measured apart.
+The side that failed gets one more try, with the reason. Some good arguments are still lost because the model paraphrased. That is the right side to fail on. Relevance is not covered and is measured apart.

@@ -6,6 +6,9 @@
 # `gives_up`  the clause gives up a right that the law of that day gives the tenant. Between two
 #          private people it stands. If the landlord is a business, Law 24.240 strikes it out.
 #
+# `part`   only a piece of the clause falls (what goes over the cap, the way of paying it back) and the
+#          rest goes on. It changes the stamp, never the ruling.
+#
 # Ruling: "void", "disputed" or "stands" (nothing in the law against it).
 
 # ----------------------------------------------------------------- money to get in
@@ -23,6 +26,7 @@ days_to_give_back = "number: cuántos días después de la entrega del inmueble 
 to = "27.551"
 when = "months > max(1, term_years)"
 ruling = "void"
+part = true
 units = ["1196.b"]
 cap = "max(1, term_years)"
 why_es = "Para una vivienda se puede pedir hasta un mes de alquiler por cada año de contrato. Acá el tope es {cap}."
@@ -34,6 +38,7 @@ from = "27.551"
 to = "70/2023"
 when = "months > 1"
 ruling = "void"
+part = true
 units = ["1196.b"]
 cap = "1"
 why_es = "Para una vivienda no se puede pedir más que el primer mes de alquiler."
@@ -45,6 +50,7 @@ from = "27.551"
 to = "70/2023"
 when = "gives_back == 'same_pesos' or days_to_give_back > 0"
 ruling = "void"
+part = true
 units = ["1196.b"]
 why_es = "El depósito vuelve en el momento de entregar la vivienda y al valor del último mes de alquiler."
 why_en = "The deposit is returned when the home is handed back, at the value of the last month of rent."
@@ -83,6 +89,7 @@ months = "number: cuántos meses de alquiler se pagan juntos o por adelantado (1
 to = "70/2023"
 when = "months > 1"
 ruling = "void"
+part = true
 units = ["1196.a"]
 why_es = "Para una vivienda no se puede exigir más de un mes de alquiler por adelantado."
 why_en = "For a home, no more than one month of rent can be demanded in advance."
@@ -179,6 +186,7 @@ from = "27.551"
 to = "70/2023"
 when = "worth_months > 10"
 ruling = "void"
+part = true
 units = ["27.551/13.2"]
 why_es = "La garantía no puede pasar de cinco veces el alquiler mensual, o diez si es con recibo de sueldo."
 why_en = "The guarantee cannot be worth more than five times the monthly rent, or ten with a payslip."
@@ -189,6 +197,7 @@ from = "27.551"
 to = "70/2023"
 when = "worth_months > 5"
 ruling = "void"
+part = true
 units = ["27.551/13.2"]
 why_es = "La garantía no puede pasar de cinco veces el alquiler mensual."
 why_en = "The guarantee cannot be worth more than five times the monthly rent."
@@ -199,6 +208,7 @@ from = "27.551"
 to = "70/2023"
 when = "only_one_type"
 ruling = "void"
+part = true
 units = ["27.551/13.3"]
 why_es = "Proponés al menos dos garantías de la lista de la ley y el locador tiene que aceptar una."
 why_en = "You offer at least two guarantees from the list in the law, and the landlord must accept one."
@@ -223,6 +233,7 @@ temporary = "yes/no: es un alquiler temporario, turístico o por una necesidad p
 [[term.rule]]
 when = "months > 240"
 ruling = "void"
+part = true
 units = ["1197.1"]
 why_es = "Un alquiler de vivienda no puede durar más de veinte años."
 why_en = "A rental of a home cannot last more than twenty years."
@@ -257,10 +268,19 @@ why_en = "Beyond three months it is presumed not to be temporary, and the minimu
 do_es = "Podés pedir el plazo mínimo legal."
 do_en = "You can ask for the legal minimum."
 [[term.rule]]
+to = "70/2023"
 ruling = "stands"
 units = ["1198.1"]
 why_es = "Respeta el plazo que pide la ley de esta fecha."
 why_en = "It respects the length the law of this date asks for."
+[[term.rule]]
+from = "70/2023"
+ruling = "stands"
+units = ["1198.1"]
+why_es = "Desde el decreto 70/2023 no hay plazo mínimo: vale el que acordaron."
+why_en = "Since Decree 70/2023 there is no minimum length: the agreed one holds."
+do_es = "Si necesitás quedarte más tiempo, pedilo antes de firmar."
+do_en = "If you need to stay longer, ask for it before signing."
 
 [landlord_exit]
 es = "El locador puede terminarlo antes"
@@ -321,6 +341,7 @@ fee_even_with_notice = "yes/no: paga igual aunque avise con mucha anticipación"
 to = "70/2023"
 when = "forbidden or wait_months > 6 or fee_months > 1.5"
 ruling = "void"
+part = "not forbidden"
 units = ["1221.a"]
 why_es = "Después de seis meses podés irte pagando como mucho un mes y medio de alquiler, o uno si ya pasó el primer año."
 why_en = "After six months you can leave paying at most a month and a half of rent, or one month after the first year."
@@ -331,6 +352,7 @@ from = "27.551"
 to = "70/2023"
 when = "fee_even_with_notice or notice_days > 92"
 ruling = "void"
+part = true
 units = ["1221.a"]
 why_es = "En una vivienda, si avisás con tres meses o más y ya pasaron seis de contrato, no pagás nada por irte."
 why_en = "For a home, with three months of notice and after six months of contract, you pay nothing to leave."
@@ -624,6 +646,7 @@ from = "27.551"
 to = "70/2023"
 when = "extraordinary"
 ruling = "void"
+part = true
 units = ["1209.2", "1209.3"]
 why_es = "Solo te tocan las expensas por gastos habituales. Las extraordinarias son del locador."
 why_en = "You only pay for the usual running costs. The extraordinary ones belong to the landlord."
@@ -863,7 +886,7 @@ when = "no_demand or days < 10"
 ruling = "disputed"
 units = ["1222.1"]
 why_es = "La ley 27.831 tuvo que volver a escribir este artículo en 2026, así que se discute si rigió entre medio. Sus dos textos piden diez días."
-why_en = "Law 27.831 had to write this article again in 2026, so it is argued whether it ruled in between. Both of its texts ask for ten days."
+why_en = "Law 27,831 had to write this article again in 2026, so it is argued whether it ruled in between. Both of its texts ask for ten days."
 do_es = "Si te demandan sin intimación, planteá que el artículo seguía vigente."
 do_en = "If you are sued without a demand, argue that the article was still in force."
 [[payment_demand.rule]]
@@ -872,7 +895,7 @@ when = "no_demand or days < 10"
 ruling = "void"
 units = ["1222.1"]
 why_es = "Desde la ley 27.831 hay que intimar y dar al menos diez días corridos antes del desalojo por falta de pago."
-why_en = "Since Law 27.831 the landlord must demand payment and give at least ten calendar days before an eviction for not paying."
+why_en = "Since Law 27,831 the landlord must demand payment and give at least ten calendar days before an eviction for not paying."
 do_es = "Si te demandan sin esa intimación, decilo al contestar."
 do_en = "If you are sued without that demand, say so in your answer."
 [[payment_demand.rule]]
@@ -925,6 +948,7 @@ interest_on_interest_months = "number: cada cuántos meses los intereses se suma
 [[penalty.rule]]
 when = "interest_on_interest_months < 6"
 ruling = "void"
+part = true
 units = ["770.a"]
 why_es = "Cobrar intereses sobre intereses solo se puede pactar cada seis meses o más."
 why_en = "Charging interest on interest can only be agreed every six months or more."
@@ -981,7 +1005,7 @@ when = "can_refuse"
 ruling = "disputed"
 units = ["1222.5"]
 why_es = "Se discute si esta regla siguió vigente entre el decreto 70/2023 y la ley 27.831."
-why_en = "It is argued whether this rule stayed in force between Decree 70/2023 and Law 27.831."
+why_en = "It is argued whether this rule stayed in force between Decree 70/2023 and Law 27,831."
 do_es = "Ofrecelas por carta documento y guardá la constancia."
 do_en = "Offer them by formal letter and keep the proof."
 [[key_return.rule]]
@@ -1033,6 +1057,7 @@ execution_days = "number: en cuántos días se ejecuta la sentencia o el lanzami
 [[fast_eviction.rule]]
 when = "execution_days < 10"
 ruling = "void"
+part = true
 units = ["1223.3"]
 why_es = "La sentencia de desalojo no se puede ejecutar en menos de diez días."
 why_en = "An eviction ruling cannot be carried out in less than ten days."
@@ -1052,7 +1077,7 @@ from = "27.831"
 ruling = "stands"
 units = ["CPCCN/684 bis.1"]
 why_es = "Desde la ley 27.831 las partes pueden acordar cómo y en qué plazo se desocupa, y alcanza con una promesa jurada."
-why_en = "Since Law 27.831 the parties can agree how and when the home is vacated, and a sworn promise is enough."
+why_en = "Since Law 27,831 the parties can agree how and when the home is vacated, and a sworn promise is enough."
 do_es = "Leé bien el plazo antes de firmar: es real."
 do_en = "Read the deadline carefully before signing: it is real."
 [[fast_eviction.rule]]

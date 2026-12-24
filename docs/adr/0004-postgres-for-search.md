@@ -1,6 +1,6 @@
 # 0004. One Postgres for words, vectors and dates
 
-**Status:** accepted, 2026-12-23
+**Status:** replaced by [0006](0006-search-in-memory.md), 2026-12-24
 
 ## Context
 
@@ -18,4 +18,4 @@ Postgres with pgvector, in Docker. Word search and vector search run in the same
 
 ## Consequences
 
-Live mode needs Docker. The public site does not. If the evaluation shows that word search alone finds the same articles, the vectors must go.
+A search needs Docker. The public site does not. If the evaluation shows that one of the two halves adds nothing, it must go.

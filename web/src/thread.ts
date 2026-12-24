@@ -1,0 +1,124 @@
+/**
+ * The red thread. It is sewn under the words of the clause, goes behind the paper, crosses to the
+ * law and is sewn again under the words that decide. Only then does the stamp fall.
+ */
+const PASS = 15 // from one stitch to the next
+const LONG = 9.5
+const STITCH = 13 // ms each
+const CROSS = 460
+const FALL = 170
+
+interface Place {
+  /** One box for each line of the sewn words. */
+  lines: DOMRect[]
+  /** The paper they are printed on. */
+  paper: DOMRect
+}
+const NS = 'http://www.w3.org/2000/svg'
+const make = (name: string, attributes: Record<string, string | number>) => {
+  const e = document.createElementNS(NS, name)
+  for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, String(v))
+  return e
+}
+
+/** Lines of a phrase, without the empty boxes that browsers add. */
+export function place(words: Element, paper: Element): Place {
+  const lines: DOMRect[] = []
+  for (const r of words.getClientRects()) {
+    if (r.width < 2) continue
+    const last = lines.at(-1)
+    if (last && Math.abs(last.bottom - r.bottom) < 4) lines[lines.length - 1] = new DOMRect(last.x, last.y, r.right - last.x, last.height)
+    else lines.push(r)
+  }
+  return { lines, paper: paper.getBoundingClientRect() }
+}
+
+function stitches(lines: DOMRect[], dx: number, dy: number): SVGElement[] {
+  const out: SVGElement[] = []
+  for (const r of lines) {
+    const y = r.bottom - dy + 1.5
+    const count = Math.max(1, Math.floor((r.width + PASS - LONG) / PASS))
+    const from = r.left - dx + (r.width - (count * PASS - (PASS - LONG))) / 2
+    for (let i = 0; i < count; i++) {
+      // A hand is not a machine: each stitch tilts a little.
+      const tilt = (((i * 7 + out.length * 3) % 5) - 2) * 0.35
+      const x = from + i * PASS
+      out.push(make('path', { class: 'stitch', d: `M${x.toFixed(1)} ${(y + tilt).toFixed(1)}l${LONG} ${(-tilt * 1.6).toFixed(1)}` }))
+    }
+  }
+  return out
+}
+
+export class Thread {
+  private readonly svg: SVGSVGElement
+  private first: SVGElement[] = []
+  private second: SVGElement[] = []
+  private loose: SVGElement[] = []
+
+  constructor(svg: SVGSVGElement) {
+    this.svg = svg
+  }
+
+  clear() {
+    this.svg.replaceChildren()
+    this.first = this.second = this.loose = []
+  }
+
+  /** `wide`: contract and law side by side. If not, the law is below and the thread goes down the margin. */
+  draw(from: Place | null, to: Place | null, wide: boolean) {
+    this.clear()
+    const box = this.svg.getBoundingClientRect()
+    if (from) this.first = stitches(from.lines, box.x, box.y)
+    if (from?.lines.length && to?.lines.length) {
+      const [a, b] = [from.lines.at(-1)!, to.lines[0]!]
+      const [y1, y2] = [a.bottom - box.y + 1.5, b.bottom - box.y + 1.5]
+      const edge1 = from.paper.right - box.x
+      const [edge2, x2] = wide ? [to.paper.left - box.x, b.left - box.x] : [to.paper.right - box.x, b.right - box.x]
+      const x1 = a.right - box.x
+      let across: string
+      if (wide) {
+        const gap = edge2 - edge1
+        const slack = Math.min(70, 24 + Math.abs(y2 - y1) * 0.16)
+        across = `M${edge1} ${y1}C${edge1 + gap * 0.62} ${y1 + slack * 0.35},${edge2 - gap * 0.66} ${y2 + slack},${edge2} ${y2}`
+      } else {
+        const margin = box.width - 5
+        const r = Math.min(26, Math.abs(y2 - y1) / 3)
+        across = `M${edge1} ${y1}Q${margin} ${y1},${margin} ${y1 + r}L${margin} ${y2 - r}Q${margin} ${y2},${edge2} ${y2}`
+      }
+      const behind = [`M${x1} ${y1}H${edge1}`, `M${edge2} ${y2}H${x2}`].map((d) => make('path', { class: 'behind', d, pathLength: 1 }))
+      const over = ['shade', 'yarn', 'twist'].map((name) => make('path', { class: name, d: across, ...(name !== 'twist' && { pathLength: 1 }) }))
+      over[0]!.setAttribute('transform', 'translate(1 4)')
+      this.loose = [behind[0]!, ...over, behind[1]!]
+      this.second = stitches(to.lines, box.x, box.y)
+    }
+    this.svg.append(...this.loose, ...this.first, ...this.second)
+  }
+
+  /** Returns when the stamp may fall. */
+  async sew(stamp: Element | null, paper: Element): Promise<void> {
+    for (const a of document.getAnimations()) if (a.id === 'sew') a.cancel()
+    const go = (e: Element, frames: Keyframe[], delay: number, duration: number, easing = 'linear') =>
+      e.animate(frames, { delay, duration, easing, fill: 'backwards', id: 'sew' })
+    let t = 140
+    const sewn = (all: SVGElement[]) => {
+      for (const s of all) go(s, [{ opacity: 0 }, { opacity: 1 }], (t += STITCH), 40)
+    }
+    sewn(this.first)
+    if (this.loose.length) {
+      const draw = [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }]
+      const [out, shade, yarn, twist, back] = this.loose as [SVGElement, SVGElement, SVGElement, SVGElement, SVGElement]
+      go(out, draw, t, 90)
+      for (const e of [shade, yarn]) go(e, draw, t + 80, CROSS, 'cubic-bezier(.6,.05,.3,1)')
+      go(twist, [{ opacity: 0 }, { opacity: 0, offset: 0.9 }, { opacity: 1 }], t + 80, CROSS)
+      go(back, draw, t + 60 + CROSS, 90)
+      t += CROSS + 140
+      sewn(this.second)
+    }
+    if (!stamp) return
+    const letters = stamp.querySelector('.letters') ?? stamp
+    const fall = go(stamp, [{ opacity: 0, transform: 'scale(1.75)' }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: 'none' }], t + 60, FALL, 'cubic-bezier(.5,0,.9,.5)')
+    go(letters, [{ opacity: 0.55 }, { opacity: 1 }], t + 60 + FALL, 220)
+    go(paper, [{ transform: 'translateY(0)' }, { transform: 'translateY(3px)' }, { transform: 'translateY(0)' }], t + 60 + FALL, 160, 'ease-out')
+    await fall.finished.catch(() => undefined)
+  }
+}

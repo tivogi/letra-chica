@@ -10,6 +10,6 @@ RAW = Path(__file__).parents[1] / "data" / "raw"
 @pytest.fixture(scope="session")
 def law():
     if not (RAW / "ccc_vigente.html").exists():
-        pytest.skip("run `juicio fetch` first: the law is downloaded, not committed")
+        pytest.skip("needs the official pages: python -m juicio.corpus.fetch")
     history, _ = build(RAW)
     return history

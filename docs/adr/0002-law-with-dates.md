@@ -4,7 +4,7 @@
 
 ## Context
 
-Rental law in Argentina changed in 2020, in December 2023 and again in December 2026. A contract is judged by the text in force on its own date. An index with a single "current" copy answers old cases with new law, and nobody notices.
+Rental law in Argentina changed in 2020, twice in 2023 and again in December 2026. A contract is judged by the text in force on its own date. An index with a single "current" copy answers old cases with new law, and nobody notices.
 
 ## Decision
 
@@ -17,4 +17,4 @@ The unit of the corpus is a version of an article: text, start date, end date, a
 
 ## Consequences
 
-Loading a change takes manual care, and periods that were not confirmed are marked as unknown. In exchange, comparing two dates becomes a feature of the product.
+Loading a change takes manual care, and each chain has to end in the text in force today. Where it is argued whether a text ruled, the period is marked as disputed. In exchange, comparing two dates becomes a feature of the product.

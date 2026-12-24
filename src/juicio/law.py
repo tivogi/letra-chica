@@ -1,8 +1,11 @@
 """The law on a given day: every article that a rental clause can meet, cut in numbered units."""
 
+import json
 from collections.abc import Iterator
+from dataclasses import asdict
 from datetime import date
 from functools import cache
+from importlib.resources import files
 from pathlib import Path
 
 from juicio.corpus import history, special
@@ -21,9 +24,35 @@ SHELF = [
 ]  # fmt: skip
 
 
+SHORT = files("juicio.corpus") / "shelf.jsonl"
+
+
 @cache
 def law(raw: Path = RAW) -> dict[str, list[Version]]:
-    return history.build(raw)[0] | special.build(raw)
+    """The whole Code when the official pages were downloaded. If not, the shelf, which comes with
+    the project so that the rules, the page and the exam can be repeated without them."""
+    if (raw / "ccc_vigente.html").exists():
+        return history.build(raw)[0] | special.build(raw)
+    return short()
+
+
+def short() -> dict[str, list[Version]]:
+    book: dict[str, list[Version]] = {}
+    for line in SHORT.read_text("utf8").splitlines():
+        row = json.loads(line)
+        ends = row["valid_to"] and date.fromisoformat(row["valid_to"])
+        version = Version(
+            **row | {"valid_from": date.fromisoformat(row["valid_from"]), "valid_to": ends}
+        )
+        book.setdefault(version.article, []).append(version)
+    return book
+
+
+def shorten() -> str:
+    """What `shelf.jsonl` has to say."""
+    book = law()
+    rows = (asdict(v) for number in shelf(book) for v in book[number])
+    return "".join(json.dumps(row, ensure_ascii=False, default=str) + "\n" for row in rows)
 
 
 def shelf(book: dict[str, list[Version]] | None = None) -> Iterator[str]:

@@ -1,7 +1,7 @@
 [
   {
     "id": "agency",
-    "title": {"es": "El de la inmobiliaria", "en": "The agency's contract"},
+    "title": {"es": "El de la inmobiliaria", "en": "The agency's"},
     "about": {
       "es": "Una empresa con veinte departamentos en alquiler usa el mismo modelo para todos.",
       "en": "A company with twenty flats to let uses the same form for all of them."
@@ -33,7 +33,7 @@
   },
   {
     "id": "owner",
-    "title": {"es": "El de la dueña directa", "en": "The owner's contract"},
+    "title": {"es": "El de la dueña", "en": "The owner's"},
     "about": {
       "es": "Una jubilada alquila su único departamento y copió un modelo de internet.",
       "en": "A retired woman lets her only flat and copied a form from the internet."
