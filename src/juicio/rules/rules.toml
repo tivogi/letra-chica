@@ -216,7 +216,7 @@ why_en = "No rule limits a guarantee asked for like this on this date."
 es = "Duración del contrato"
 en = "Length of the contract"
 says = "cuánto dura el contrato"
-cues = ["plazo de (la|esta|duraci)", "duraci[oó]n", "vigencia", "por el (plazo|t[eé]rmino) de", "vencer?[aá]? el d[ií]a"]
+cues = ["plazo de (la|esta|duraci)", "duraci[oó]n", "vigencia (de|por|ser|hasta)", "por el (plazo|t[eé]rmino) de", "vencer?[aá]? el d[ií]a"]
 [term.reads]
 months = "number: cuántos meses dura el contrato (2 años son 24)"
 temporary = "yes/no: es un alquiler temporario, turístico o por una necesidad pasajera"
@@ -309,7 +309,7 @@ do_en = "Negotiate several months of notice before signing."
 es = "Irse antes de tiempo"
 en = "Leaving early"
 says = "si el inquilino puede irse antes del final, cuánto paga por irse, o con cuánto aviso"
-cues = ["rescisi[oó]n anticipada", "resoluci[oó]n anticipada", "rescindir", "antes del vencimiento", "desocupar", "irse antes", "retirarse antes", "abandonar el contrato"]
+cues = ["rescisi[oó]n anticipada", "resoluci[oó]n anticipada", "rescindir", "antes del vencimiento", "\\bretirarse\\b", "\\birse\\b", "alquileres que (rest|falt)", "irse antes", "retirarse antes", "abandonar el contrato"]
 [early_exit.reads]
 forbidden = "yes/no: el inquilino no puede irse antes del final, o debe pagar todos los meses que faltan"
 fee_months = "number: cuántos meses de alquiler paga por irse antes (el número más alto si hay varios)"
@@ -388,7 +388,7 @@ why_en = "On this date nobody has to renew. If you stay, the same terms go on un
 es = "Aumentos del alquiler"
 en = "Rent increases"
 says = "cómo o cada cuánto aumenta el alquiler: por un índice, por el dólar, en escalones fijos o como decida el locador"
-cues = ["ajust", "actualiz", "[ií]ndice", "\\bIPC\\b", "\\bICL\\b", "\\bUVA\\b", "\\bCER\\b", "aumentar", "increment", "escalonad", "casa propia"]
+cues = ["ajust", "actualiz", "[ií]ndice", "\\bIPC\\b", "\\bICL\\b", "\\bUVA\\b", "\\bCER\\b", "aumentar", "increment", "escalonad", "casa propia", "(segundo|tercer) (a[ñn]o|bimestre|trimestre|cuatrimestre|semestre)"]
 [adjustment.reads]
 every_months = "number: cada cuántos meses aumenta"
 how = "one of: icl | casa_propia | other_index | dollar | fixed_steps | landlord_decides | not_said: por índice ICL del Banco Central (icl), por índice Casa Propia o CVS/CER de la ley 27.737 (casa_propia), por otro índice como IPC, UVA o inflación (other_index), según el dólar (dollar), con montos o porcentajes fijados de antemano (fixed_steps), como decida el locador (landlord_decides)"
@@ -915,7 +915,7 @@ why_en = "It is the rule in the law: two unpaid months in a row."
 [penalty]
 es = "Multas e intereses"
 en = "Fines and interest"
-says = "multas, punitorios o intereses por pagar tarde, por no devolver el inmueble o por incumplir"
+says = "multas, punitorios o intereses por pagar tarde, por no devolver el inmueble o por incumplir (lo que se paga por irse antes no va acá)"
 cues = ["punitori", "multa", "inter[eé]s", "moratori", "recargo", "penalidad", "cl[aá]usula penal", "por cada d[ií]a", "capitaliz"]
 [penalty.reads]
 percent_per_day = "number: interés o multa por día, en porcentaje del alquiler (1 si es 1% diario)"

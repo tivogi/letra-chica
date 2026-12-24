@@ -1,0 +1,22 @@
+# Words that settle what a model of 7,000 million parameters can miss. Only about what the clause says,
+# never about the law: the rulings are in rules.toml.
+# `near`  the field only counts if the clause has some of these words.
+# `yes`   the clause says so, whatever the model answered.
+# `unless` the field does not count if the clause has some of these words: they give it another meaning.
+
+[early_exit.forbidden]
+near = ["no (podr[aá]|puede|tiene derecho|est[aá] facultad)", "prohib", "irrevocable", "imposibilidad", "totalidad", "todos los (alquileres|meses)", "[ií]ntegr", "hasta (completar|el (final|vencimiento))", "renuncia", "irrescindible"]
+[early_exit.fee_even_with_notice]
+yes = ["cualquiera (sea|fuera|fuese) la (antelaci|anticipaci)", "aun(que)? .{0,20}(avis|preavis)", "(con|sin) o (con|sin) (pre)?aviso", "sin importar .{0,25}(aviso|antelaci|anticipaci)"]
+[penalty.interest_on_interest_months]
+near = ["capitaliz", "sobre (los )?intereses", "nuevos intereses", "anatocis", "(suma|agrega|incorpora)\\w* al (capital|saldo)", "acumul"]
+[penalty.months_of_rent]
+# What is paid for leaving early has its own rules.
+unless = ["(rescisi|resoluci)[oó]n anticipada", "antes del (vencimiento|final)", "\\bretir(a|o|e)", "\\birse\\b", "rescind"]
+[deposit.gives_back]
+near = ["mism[oa]s? (suma|pesos|importe|monto|cantidad)", "sin (ning[uú]n tipo de )?(actualiz|ajust|inter[eé]s)", "nominal", "actualiz", "[uú]ltimo", "vigente", "valor", "original"]
+[payment_demand.no_demand]
+yes = ["sin (necesidad de |previa |requerir |que (medie|sea necesari[ao]) )?.{0,20}(intimaci|interpelaci|requerimiento|reclamo)", "renuncia .{0,30}(intimaci|interpelaci|requerimiento)"]
+[improvements.no_pay_even_if_necessary]
+near = ["compensa", "indemniz", "re[ei]ntegr", "reembols", "\\bpag", "beneficio", "a favor", "retribu", "reclam", "reconoc"]
+yes = ["necesari.{0,160}sin (derecho|que|obligaci|cargo|compensa|indemniz|reembols|reintegr)"]

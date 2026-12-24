@@ -35,6 +35,9 @@ class Field:
     kind: str  # number, yes/no or choice
     ask: str
     options: tuple[str, ...] = ()
+    near: tuple[re.Pattern, ...] = ()  # it only counts if the clause has one of these
+    yes: tuple[re.Pattern, ...] = ()  # the clause says so in these words
+    unless: tuple[re.Pattern, ...] = ()  # these words give it another meaning
 
 
 @dataclass(frozen=True)
@@ -67,27 +70,37 @@ def _toml(name: str) -> dict:
 
 
 def _kind(name: str, table: dict) -> Kind:
-    reads = {key: _field(name, text) for key, text in table.get("reads", {}).items()}
+    words = _toml("words").get(name, {})
+    reads = {
+        key: _field(name, text, words.pop(key, {})) for key, text in table.get("reads", {}).items()
+    }
+    if words:
+        raise BrokenRules(f"{name}: words for fields that do not exist: {sorted(words)}")
     names = set(reads) | FROM_THE_CASE
     rules = tuple(_rule(name, row, names) for row in table["rule"])
     return Kind(
         name=name,
         title={"es": table["es"], "en": table["en"]},
         says=table["says"],
-        cues=tuple(re.compile(c, re.IGNORECASE | re.DOTALL) for c in table["cues"]),
+        cues=_patterns(table["cues"]),
         reads=reads,
         rules=rules,
     )
 
 
-def _field(kind: str, text: str) -> Field:
+def _patterns(texts: list[str]) -> tuple[re.Pattern, ...]:
+    return tuple(re.compile(t, re.IGNORECASE | re.DOTALL) for t in texts)
+
+
+def _field(kind: str, text: str, words: dict) -> Field:
     found = FIELD.match(text)
     if not found:
         raise BrokenRules(f"{kind}: cannot understand the field {text!r}")
     what, options, ask = found.groups()
+    hints = {name: _patterns(words.get(name, [])) for name in ("near", "yes", "unless")}
     if options:
-        return Field("choice", ask, tuple(o.strip() for o in options.split("|")))
-    return Field(what, ask)
+        return Field("choice", ask, tuple(o.strip() for o in options.split("|")), **hints)
+    return Field(what, ask, **hints)
 
 
 def _rule(kind: str, row: dict, names: set[str]) -> Rule:
