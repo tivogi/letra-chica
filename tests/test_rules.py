@@ -1,0 +1,135 @@
+"""The rules as a table: every day has an answer, and every answer has law behind it."""
+
+from datetime import date, timedelta
+
+import pytest
+
+from juicio.law import law, on, unit
+from juicio.rules import Point, judge, kinds
+from juicio.rules.table import days
+from juicio.rules.when import BadCondition, parse
+
+EDGES = sorted(days().values())
+A, B, C, D, E = map(
+    date.fromisoformat, ("2018-03-01", "2021-06-01", "2023-11-15", "2024-08-01", "2026-12-20")
+)
+
+
+def speaking(kind, day):
+    """The rules that can give an answer that day: nothing after one that always applies."""
+    out = []
+    for rule in kind.rules:
+        if rule.rules_on(day):
+            out.append(rule)
+            if rule.condition is None:
+                break
+    return out
+
+
+def verdicts(kind, days_=(A, B, C, D, E), **values):
+    case = {k: values.pop(k) for k in ("term_years", "business") if k in values}
+    return [judge([Point(kind, values=values)], day, **case).verdict for day in days_]
+
+
+@pytest.mark.parametrize("day", [d + timedelta(n) for d in EDGES for n in (0, 400)])
+def test_every_rule_cites_law_that_was_there_that_day(day):
+    for name, kind in kinds().items():
+        for rule in speaking(kind, day):
+            for cited in rule.units:
+                assert unit(cited, day).whole, name
+                state = on(cited.rpartition(".")[0], day).state
+                assert state != "repealed"
+                # What is argued about can only support a ruling that says so, or one that lets
+                # the clause stand.
+                assert state == "in_force" or rule.ruling != "void", (name, cited, day)
+
+
+@pytest.mark.parametrize("day", EDGES)
+def test_every_kind_always_has_an_answer(day):
+    for name in kinds():
+        assert judge([Point(name)], day).verdict in ("void", "disputed", "stands")
+
+
+def test_rules_that_say_something_new_say_it_in_both_languages():
+    for name, kind in kinds().items():
+        assert kind.title["es"] and kind.title["en"]
+        for rule in kind.rules:
+            assert set(rule.act) in (set(), {"es", "en"}), name
+            assert rule.act or rule.ruling != "void", name
+            for text in (*rule.why.values(), *rule.act.values()):
+                assert text.endswith(".") and len(text) < 230, text
+
+
+def test_deposits_follow_the_law_of_each_day():
+    assert verdicts("deposit", months=3) == ["void", "void", "void", "stands", "stands"]
+    assert verdicts("deposit", months=3, term_years=3)[0] == "stands"
+    assert verdicts("deposit", months=1) == ["stands"] * 5
+    assert verdicts("deposit", months=1, gives_back="same_pesos")[1] == "void"
+    ruling = judge([Point("deposit", values={"months": 4})], A, term_years=2).rulings[0]
+    assert "2 meses" in ruling.why["es"] and "2 months" in ruling.why["en"]
+
+
+def test_what_is_argued_about_is_not_decided():
+    assert verdicts("taxes") == ["stands", "void", "void", "disputed", "disputed"]
+    assert verdicts("payment_demand", days=5) == ["void", "void", "void", "disputed", "void"]
+    assert verdicts("electronic_address", (C, D, E)) == ["stands", "disputed", "stands"]
+
+
+def test_the_exact_day_the_law_changes():
+    last, first = date(2023, 12, 28), date(2023, 12, 29)
+    assert verdicts("deposit", (last, first), months=2) == ["void", "stands"]
+
+
+def test_some_things_never_change():
+    assert set(verdicts("excludes_people", children_or_dependants=True)) == {"void"}
+    assert set(verdicts("self_help", takes_it_back=True)) == {"void"}
+    assert set(verdicts("guarantor_extension", renewals_too=True)) == {"void"}
+    assert set(verdicts("guarantor_waiver")) == {"stands"}
+
+
+def test_a_business_cannot_make_tenants_give_up_rights():
+    exits = {"forbidden": True}
+    assert verdicts("early_exit", (D, E), **exits) == ["stands", "stands"]
+    assert verdicts("early_exit", (D, E), business=True, **exits) == ["void", "void"]
+    # A price is not a right: the consumer law does not touch it.
+    assert verdicts("deposit", (D,), months=6, business=True) == ["stands"]
+
+
+def test_a_clause_is_as_good_as_its_worst_part():
+    both = [Point("utilities"), Point("deposit", values={"months": 2})]
+    ruled = judge(both, B)
+    assert ruled.verdict == "void" and ruled.units == ("1196.b",)
+    assert [r.verdict for r in ruled.rulings] == ["stands", "void"]
+
+
+def test_what_the_clause_does_not_say_never_condemns_it():
+    for name, kind in kinds().items():
+        if not kind.reads:
+            continue
+        silent = {field: None for field in kind.reads}
+        ruled = judge([Point(name, values=silent)], B).rulings[0]
+        assert ruled.rule.condition is None, name
+
+
+def test_conditions_are_not_programs():
+    for text in ("__import__('os')", "months.real", "[m for m in months]", "unknown > 1"):
+        with pytest.raises((BadCondition, KeyError)):
+            parse(text, {"months"})
+
+
+def test_every_rule_can_be_reached():
+    """A rule behind another one that always applies would never speak."""
+    for name, kind in kinds().items():
+        spoken = {id(r) for day in EDGES for r in speaking(kind, day)}
+        assert spoken == {id(r) for r in kind.rules}, name
+        assert all(speaking(kind, day)[-1].condition is None for day in EDGES), name
+
+
+def test_the_law_book_is_the_only_source():
+    assert {
+        n
+        for k in kinds().values()
+        for r in k.rules
+        for u in r.units
+        for n in [u.rpartition(".")[0]]
+    } <= set(law())
