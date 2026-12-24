@@ -27,4 +27,4 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = [".claude", "*.md"]
+extend-exclude = [".claude", "*.md", "cloud/cells.py"]

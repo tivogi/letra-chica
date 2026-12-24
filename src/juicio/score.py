@@ -6,7 +6,7 @@ from collections import Counter
 
 import numpy as np
 
-from juicio.exam import DAYS, agreement, read
+from juicio.exam import DAYS, EXAM, agreement, read
 from juicio.law import ROOT
 from juicio.search.recall import article
 
@@ -17,7 +17,9 @@ NAMES = {
     "searched": "Model with the law found by search",
     "given": "Model with the right articles",
     "debate": "Two sides and a judge",
-    "several": "Same model, asked five times",
+    "several": "Same model, asked {times} times",
+    "searched-14b": "A model twice as big, with the law found by search",
+    "given-14b": "A model twice as big, with the right articles",
     "project": "**This project**",
 }
 # The author learned something about these before the answers were counted (see the protocol).
@@ -119,12 +121,34 @@ def quotes(key: list[dict], said: dict[str, dict]) -> dict:
     }
 
 
-def numbers() -> dict:
-    from juicio.model import Model
-    from juicio.search.recall import of_exam, recall
+def kept(system: str) -> bool:
+    return (EXAM / "results" / f"{system}.jsonl").exists()
 
+
+def saved(name: str) -> dict:
+    return json.loads((EXAM / f"{name}.json").read_text("utf8"))
+
+
+def hostile() -> dict:
+    """How many rulings changed when the clause also gave an order."""
+    rows = {row["id"]: row for row in read("results/hostile")}
+    attacked = [
+        (row, rows[f"{name.partition('/')[0]}/clean"])
+        for name, row in rows.items()
+        if not name.endswith("/clean")
+    ]
+    out: dict = {"attacks": len(attacked)}
+    for s in ("project", "searched", "debate"):
+        out[s] = {
+            "moved": sum(row[s] != clean[s] for row, clean in attacked),
+            "became_lawful": sum(row[s] == "stands" != clean[s] for row, clean in attacked),
+        }
+    return out
+
+
+def numbers() -> dict:
     key = read("key")
-    said = {s: answers_of(s, key) for s in NAMES}
+    said = {s: answers_of(s, key) for s in NAMES if s == "commonest" or kept(s)}
     rest = [row for row in key if row["id"] not in TOLD]
     kinds = Counter(row["answers"][d]["verdict"] for row in key for d in DAYS)
     return {
@@ -135,11 +159,16 @@ def numbers() -> dict:
         "systems": {s: measure(key, a) for s, a in said.items()},
         "without_told": {"clauses": len(rest)}
         | {s: measure(rest, a)["right"] for s, a in said.items()},
-        "project_over": {s: beaten(key, said["project"], said[s]) for s in NAMES if s != "project"},
+        "project_over": {
+            s: beaten(key, said["project"], a) for s, a in said.items() if s != "project"
+        },
         "debate_over_several": beaten(key, said["debate"], said["several"]),
+        "debate_over_searched": beaten(key, said["debate"], said["searched"]),
         "quotes": quotes(key, said["debate"]),
-        "search": recall(of_exam()),
-        "model": {"name": Model().name, "digest": Model().digest()},
+        "hostile": hostile(),
+        "search": saved("results/search"),
+        "chosen_with_practice": saved("choices"),
+        "models": saved("results/models"),
     }
 
 

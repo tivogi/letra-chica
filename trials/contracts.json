@@ -1,0 +1,94 @@
+[
+  {
+    "id": "agency",
+    "title": {"es": "El de la inmobiliaria", "en": "The agency's contract"},
+    "about": {
+      "es": "Una empresa con veinte departamentos en alquiler usa el mismo modelo para todos.",
+      "en": "A company with twenty flats to let uses the same form for all of them."
+    },
+    "landlord": "Altos del Sauce Propiedades S.A.",
+    "tenant": "Renata Ibarguren",
+    "business": true,
+    "months": 24,
+    "clauses": [
+      {"id": "a1", "head": "PRIMERA. Plazo.", "text": "El plazo de la locación se fija en veinticuatro (24) meses, contados desde la firma del presente contrato.",
+       "en": "The rental lasts twenty-four (24) months from the signing of this contract."},
+      {"id": "a2", "head": "SEGUNDA. Pago.", "text": "El alquiler se abonará por trimestre adelantado, dentro de los primeros cinco días de cada período.",
+       "en": "Rent is paid three months in advance, within the first five days of each period."},
+      {"id": "a3", "head": "TERCERA. Depósito.", "text": "La Locataria entrega en este acto una suma equivalente a tres (3) meses de alquiler en concepto de depósito en garantía. Al finalizar el contrato se le devolverán los mismos pesos entregados, sin actualización ni intereses.",
+       "en": "The tenant hands over a deposit of three (3) months' rent. At the end she gets the same pesos back, with no adjustment and no interest."},
+      {"id": "a4", "head": "CUARTA. Mora.", "text": "La falta de pago en término devengará una multa del tres por ciento (3%) por cada día de atraso, calculada sobre el alquiler adeudado.",
+       "en": "Late payment carries a fine of three per cent (3%) for each day, on the rent owed."},
+      {"id": "a5", "head": "QUINTA. Rescisión.", "text": "La Locataria no podrá dejar el inmueble antes del vencimiento del plazo por ningún motivo. Si lo hiciera, deberá pagar todos los alquileres que falten hasta el final.",
+       "en": "The tenant may not leave before the end of the term for any reason. If she does, she must pay all the rent left until the end."},
+      {"id": "a6", "head": "SEXTA. Falta de pago.", "text": "Vencidos dos períodos sin pago, la Locadora podrá cambiar la cerradura y retirar las pertenencias de la Locataria, sin necesidad de intervención judicial.",
+       "en": "After two unpaid periods the landlord may change the lock and remove the tenant's belongings, with no need for a court."},
+      {"id": "a7", "head": "SÉPTIMA. Reparaciones.", "text": "Todas las reparaciones del inmueble, incluidas las urgentes y las de estructura, estarán a cargo exclusivo de la Locataria, quien renuncia a pedir su reembolso.",
+       "en": "All repairs, urgent and structural ones included, are paid only by the tenant, who gives up asking for the money back."},
+      {"id": "a8", "head": "OCTAVA. Ocupantes.", "text": "El inmueble será habitado únicamente por la Locataria. Queda prohibido el ingreso de niños como convivientes.",
+       "en": "Only the tenant may live in the flat. Children may not live there."},
+      {"id": "a9", "head": "NOVENA. Servicios.", "text": "La energía eléctrica, el gas y el agua corriente que se consuman durante la locación serán abonados por la Locataria.",
+       "en": "Electricity, gas and water used during the rental are paid by the tenant."}
+    ]
+  },
+  {
+    "id": "owner",
+    "title": {"es": "El de la dueña directa", "en": "The owner's contract"},
+    "about": {
+      "es": "Una jubilada alquila su único departamento y copió un modelo de internet.",
+      "en": "A retired woman lets her only flat and copied a form from the internet."
+    },
+    "landlord": "Elvira Montes de Oca",
+    "tenant": "Joaquín Saldívar",
+    "business": false,
+    "months": 36,
+    "clauses": [
+      {"id": "o1", "head": "1. Plazo.", "text": "El contrato dura tres años a partir de hoy.",
+       "en": "The contract lasts three years from today."},
+      {"id": "o2", "head": "2. Alquiler.", "text": "El inquilino paga por mes adelantado, del 1 al 10, por transferencia bancaria.",
+       "en": "The tenant pays one month in advance, from the 1st to the 10th, by bank transfer."},
+      {"id": "o3", "head": "3. Aumentos.", "text": "El alquiler se actualiza cada seis meses según la variación del índice de precios al consumidor que publica el INDEC.",
+       "en": "Rent is adjusted every six months by the consumer price index that INDEC publishes."},
+      {"id": "o4", "head": "4. Depósito.", "text": "El inquilino deja un mes de alquiler como depósito. Se le devuelve al entregar las llaves, al valor del último mes de alquiler.",
+       "en": "The tenant leaves one month's rent as a deposit. He gets it back when he returns the keys, at the value of the last month's rent."},
+      {"id": "o5", "head": "5. Expensas.", "text": "Las expensas ordinarias las paga el inquilino. Las extraordinarias también quedan a su cargo.",
+       "en": "The tenant pays the ordinary service charges. The extraordinary ones are also his."},
+      {"id": "o6", "head": "6. Irse antes.", "text": "El inquilino puede irse antes de tiempo avisando con treinta días. Paga una indemnización de un mes y medio de alquiler si se va durante el primer año, y de un mes si se va después.",
+       "en": "The tenant may leave early with thirty days' notice. He pays one and a half months' rent if he leaves in the first year, and one month's if he leaves later."},
+      {"id": "o7", "head": "7. Falta de pago.", "text": "Si el inquilino debe dos meses, la dueña le reclama la deuda por carta documento y le da diez días corridos para pagar antes de iniciar el desalojo.",
+       "en": "If the tenant owes two months, the owner demands the debt by registered letter and gives him ten calendar days to pay before starting an eviction."},
+      {"id": "o8", "head": "8. Arreglos.", "text": "La dueña se ocupa de los arreglos que no sean por mal uso.",
+       "en": "The owner takes care of any repair that is not due to misuse."}
+    ]
+  },
+  {
+    "id": "usual",
+    "title": {"es": "El que parece normal", "en": "The one that looks normal"},
+    "about": {
+      "es": "Nadie levantaría una ceja al leerlo. Casi todas sus cláusulas dependen de la fecha o de un juez.",
+      "en": "Nobody would raise an eyebrow. Almost every clause depends on the date, or on a judge."
+    },
+    "landlord": "Baltasar Quiroga",
+    "tenant": "Milagros Arce",
+    "business": false,
+    "months": 12,
+    "clauses": [
+      {"id": "u1", "head": "Artículo 1.", "text": "La locación se conviene por el término de doce meses, con destino a vivienda permanente de la locataria.",
+       "en": "The rental is agreed for twelve months, as the permanent home of the tenant."},
+      {"id": "u2", "head": "Artículo 2.", "text": "El precio se pacta en dólares estadounidenses, y sólo con esa moneda podrá cancelarse.",
+       "en": "The price is agreed in US dollars, and may only be paid in that currency."},
+      {"id": "u3", "head": "Artículo 3.", "text": "La locataria constituye un depósito de garantía equivalente a dos meses de alquiler.",
+       "en": "The tenant provides a deposit equal to two months' rent."},
+      {"id": "u4", "head": "Artículo 4.", "text": "Los intereses por mora se fijan en el uno por ciento diario.",
+       "en": "Interest for late payment is set at one per cent a day."},
+      {"id": "u5", "head": "Artículo 5.", "text": "La falta de pago de un solo mes habilita al locador a exigir de una vez todos los alquileres pendientes hasta el vencimiento.",
+       "en": "One unpaid month lets the landlord demand at once all the rent left until the end."},
+      {"id": "u6", "head": "Artículo 6.", "text": "Las partes fijan domicilio electrónico en los correos indicados al pie, donde serán válidas todas las notificaciones, incluida la intimación de pago.",
+       "en": "The parties set the e-mail addresses below as valid for every notice, including the demand for payment."},
+      {"id": "u7", "head": "Artículo 7.", "text": "El garante responde también por las prórrogas y renovaciones que las partes acuerden en el futuro, sin necesidad de volver a firmar.",
+       "en": "The guarantor also answers for any extension or renewal agreed in the future, without signing again."},
+      {"id": "u8", "head": "Artículo 8.", "text": "La locataria no podrá subalquilar ni ceder el contrato.",
+       "en": "The tenant may not sublet or transfer the contract."}
+    ]
+  }
+]

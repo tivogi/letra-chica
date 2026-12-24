@@ -1,16 +1,20 @@
 """What each text means, as numbers. A local model: building the index costs nothing."""
 
+import hashlib
 import json
 import urllib.request
 from pathlib import Path
 
-from juicio.law import ROOT
-from juicio.model import HOST
+from juicio.model import CACHE, HOST
 
 NAME = "bge-m3"
-MEMORY = ROOT / "data" / "cache" / "vectors.jsonl"
+MEMORY = CACHE / "vectors.jsonl"
 BATCH = 16
 LONGEST = 6000  # letters: the longest articles are cut, their title is not
+
+
+def key_of(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 def embed(texts: list[str]) -> list[list[float]]:
@@ -25,7 +29,14 @@ def embed(texts: list[str]) -> list[list[float]]:
 def remembered(memory: Path = MEMORY) -> dict[str, list[float]]:
     if not memory.exists():
         return {}
-    return dict(json.loads(line) for line in memory.read_text("utf8").splitlines())
+    known = {}
+    for line in memory.read_text("utf8").splitlines():
+        try:
+            key, vector = json.loads(line)
+        except ValueError:  # cut by a power failure: it will be asked again
+            continue
+        known[key] = vector
+    return known
 
 
 def of_texts(texts: dict[str, str], memory: Path = MEMORY, tell=lambda done, of: None) -> dict:

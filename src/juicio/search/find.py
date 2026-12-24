@@ -1,6 +1,5 @@
 """From a clause to the articles of its day."""
 
-import hashlib
 import re
 import sys
 import unicodedata
@@ -8,6 +7,7 @@ from datetime import date
 
 from juicio.law import law
 from juicio.search import store, vectors
+from juicio.search.vectors import key_of
 
 WORD = re.compile(r"[a-záéíóúñü]{4,}")
 # Words of every rental contract: they are in the question, not in the answer.
@@ -78,10 +78,6 @@ def terms(clause: str) -> str:
 def _plain(word: str) -> str:
     split = unicodedata.normalize("NFD", word)
     return "".join(c for c in split if not unicodedata.combining(c))
-
-
-def key_of(text: str) -> str:
-    return hashlib.sha256(text.encode()).hexdigest()
 
 
 def build() -> int:

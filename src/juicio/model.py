@@ -2,12 +2,18 @@
 
 import hashlib
 import json
+import os
+import threading
+import time
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-HOST = "http://127.0.0.1:11434"
+HOST = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+CACHE = Path(os.environ.get("JUICIO_CACHE", Path(__file__).parents[2] / "data" / "cache"))
 NAME = "qwen2.5:7b-instruct"
+WRITING = threading.Lock()  # two models can share a memory
 
 
 @dataclass(frozen=True)
@@ -30,7 +36,10 @@ class Model:
         self.answers: dict[str, list] = {}
         if memory and memory.exists():
             for line in memory.read_text("utf8").splitlines():
-                key, answer = json.loads(line)
+                try:
+                    key, answer = json.loads(line)
+                except ValueError:  # cut by a power failure: it will be asked again
+                    continue
                 self.answers[key] = answer
 
     def ask(
@@ -51,13 +60,25 @@ class Model:
         }  # fmt: skip
         key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:24]
         if key not in self.answers:
-            answer = self._call(body)
-            self.answers[key] = answer
-            if self.memory:
-                self.memory.parent.mkdir(parents=True, exist_ok=True)
-                with self.memory.open("a", encoding="utf8", newline="\n") as file:
-                    file.write(json.dumps([key, answer], ensure_ascii=False) + "\n")
+            answer = self._patient(body)
+            with WRITING:
+                self.answers[key] = answer
+                if self.memory:
+                    self.memory.parent.mkdir(parents=True, exist_ok=True)
+                    with self.memory.open("a", encoding="utf8", newline="\n") as file:
+                        file.write(json.dumps([key, answer], ensure_ascii=False) + "\n")
         return Answer(*self.answers[key])
+
+    def _patient(self, body: dict) -> list:
+        """A server that is loading a model can fail once or twice."""
+        for wait in (5, 20, None):
+            try:
+                return self._call(body)
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                if wait is None:
+                    raise
+                time.sleep(wait)
+        raise AssertionError
 
     def _call(self, body: dict) -> list:
         request = urllib.request.Request(

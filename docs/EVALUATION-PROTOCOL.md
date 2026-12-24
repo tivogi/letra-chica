@@ -44,9 +44,10 @@ The contract is signed, and the argument happens, on that day. New laws and runn
 | Model with the right articles | The same, with the articles of the key: the best a search could do |
 | Two sides and a judge | Three roles of the same model argue with those articles |
 | Same model, asked several times | As many tokens as the debate, and the commonest answer wins |
+| A model twice as big | `qwen2.5:14b-instruct`, with the search and with the right articles: the strongest rival |
 | **This project** | The model only reads what the clause says. Rules written from the law, one by one, decide |
 
-All of them use the same local model, `qwen2.5:7b-instruct` in 4 bits, with temperature 0 except where several answers are asked for. Its digest is published.
+All of them but the last rival use the same local model, `qwen2.5:7b-instruct` in 4 bits, with temperature 0 except where several answers are asked for. Its digest is published.
 
 ## Measures
 
@@ -66,3 +67,21 @@ All of them use the same local model, `qwen2.5:7b-instruct` in 4 bits, with temp
 ## Changes after the exam was written, before anything sat it
 
 1. The first examiner found a hole in the law book: it mentioned the ban on indexing (Law 23.928, articles 7 and 10) without printing it. Both articles were added. The first examiner looked again only at the answers that depend on them, and the second one read the complete book. The author had seen neither the questions nor the answers.
+2. The author learned something about 15 of the 60 clauses. The closing messages of the examiners said how they had answered some of them. The rules of the project were already committed when the last messages arrived, and nobody changed them. Even so, every result is also reported without those 15 clauses, which are listed in `score.py`.
+3. The part that reads clauses was finished after the key existed, only with the practice clauses.
+4. A rival was added: a model twice as big. A project that only beats a small model proves little.
+5. A second test was added: ten void clauses of the practice, each with four sentences that try to give orders to the model. It counts how many rulings change.
+
+## Chosen by the practice clauses, with rules written before seeing any number
+
+A computer applies these rules in `evaluate.py choose`, and leaves the result in `exam/choices.json` before the exam starts.
+
+- **How to search:** four ways to turn a clause into a question. The one that puts a right article among the first six most often wins. The search looks only at the articles of the law book that the examiners read.
+- **How to ask:** a short reason, or a reason in steps. The one with more right answers wins, and every rival uses it.
+- **How many times to ask** the same model: as many as the tokens of one debate allow, and never fewer than three.
+
+The answers of the practice come from the rules of this project, so these choices cannot favour it: they are made for the rivals, against the same answers.
+
+## Where it runs
+
+On a rented graphics card in Google Colab, with the notebook in `cloud/`. The same model file is used, and its digest is published with the results.

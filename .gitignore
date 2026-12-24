@@ -17,3 +17,6 @@ node_modules/
 dist/
 coverage/
 .DS_Store
+
+# Built by cloud/build.py, with the law inside
+cloud/*.ipynb

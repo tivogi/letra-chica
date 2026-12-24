@@ -13,7 +13,7 @@ from langgraph.graph import END, START, StateGraph
 
 from juicio.corpus.units import units
 from juicio.debate import words
-from juicio.debate.single import Opinion, data_of, ids_of, opinion
+from juicio.debate.single import Opinion, data_of, ids_of, opinion, with_law
 from juicio.debate.words import Case
 from juicio.model import Answer, Model
 from juicio.quotes import SHORTEST, tidy, whole_words
@@ -36,6 +36,7 @@ class Argument(TypedDict):
 class State(TypedDict):
     model: Model
     case: Case
+    style: str
     said: Annotated[list[Argument], operator.add]  # every try, also the ones thrown out
     spent: Annotated[list[Answer], operator.add]
     ruling: dict
@@ -95,14 +96,9 @@ def decide(state: State) -> dict:
             if a
             else f"{name}: no encontró ninguna norma que lo apoye."
         )
-    case = state["case"]
-    ask = words.WITH_LAW.format(
-        law=words.law_text(case.versions()),
-        case=case.told(),
-        task=words.JUDGE.format(arguments="\n".join(parts)),
-    )
-    answer = state["model"].ask(words.SYSTEM, ask, words.answer_shape(ids_of(case)))
-    return {"ruling": data_of(answer), "spent": [answer]}
+    task = words.JUDGE.replace("{arguments}", "\n".join(parts))
+    ruling, answer = with_law(state["model"], state["case"], task, state["style"])
+    return {"ruling": ruling, "spent": [answer]}
 
 
 @cache
@@ -118,6 +114,7 @@ def flow():
     return graph.compile()
 
 
-def debate(model: Model, case: Case) -> tuple[Opinion, list[Argument]]:
-    done = flow().invoke({"model": model, "case": case, "said": [], "spent": [], "ruling": {}})
+def debate(model: Model, case: Case, style: str = "short") -> tuple[Opinion, list[Argument]]:
+    begin = {"model": model, "case": case, "style": style, "said": [], "spent": [], "ruling": {}}
+    done = flow().invoke(begin)
     return opinion(done["ruling"], done["spent"]), done["said"]
