@@ -1,6 +1,8 @@
-"""Writes the notebook for Google Colab, with the last commit of the project inside.
+"""Writes the notebooks for Google Colab, with one commit of the project inside.
 
-    uv run python cloud/build.py
+    uv run python cloud/build.py            the exam, with the last commit
+    uv run python cloud/build.py reader     only the reading, by a bigger model, with the code of
+                                            the commit that sat the exam
 
 The pages of the law are not in the repository, so they are added from data/raw.
 """
@@ -11,11 +13,12 @@ import io
 import json
 import re
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "cloud" / "el-juicio-colab.ipynb"
+SAT = "exam-sat-here"  # the tag of the version whose numbers are published
 NEEDED = ("src", "exam", "trials", "pyproject.toml", "uv.lock")
 # The ID that `ollama list` shows for the model that the project was written with
 DIGEST = "845dbda0ea48"
@@ -25,11 +28,11 @@ def git(*words: str) -> bytes:
     return subprocess.run(["git", *words], cwd=ROOT, check=True, capture_output=True).stdout
 
 
-def package() -> bytes:
-    if git("status", "--porcelain", "--", *NEEDED):
+def package(version: str) -> bytes:
+    if version == "HEAD" and git("status", "--porcelain", "--", *NEEDED):
         raise SystemExit("Commit first: the notebook carries the last commit, not loose changes.")
     out = io.BytesIO()
-    committed = io.BytesIO(git("archive", "HEAD", *NEEDED))
+    committed = io.BytesIO(git("archive", version, *NEEDED))
     with (
         tarfile.open(fileobj=committed) as source,
         tarfile.open(fileobj=out, mode="w:xz", preset=9) as tar,
@@ -69,16 +72,19 @@ def cell(kind: str, text: str, n: int, metadata: dict) -> dict:
 
 
 def main() -> None:
-    packed = package()
+    only_reads = sys.argv[1:] == ["reader"]
+    version, cells_from = (SAT, "cells_reader.py") if only_reads else ("HEAD", "cells.py")
+    out = ROOT / "cloud" / ("el-juicio-lector.ipynb" if only_reads else "el-juicio-colab.ipynb")
+    packed = package(version)
     text = base64.b64encode(packed).decode()
     lines = "\n".join(text[i : i + 2000] for i in range(0, len(text), 2000))
-    source = (ROOT / "cloud" / "cells.py").read_text("utf8")
-    for mark, value in {
+    source = (ROOT / "cloud" / cells_from).read_text("utf8")
+    marks = {
         "@@PROJECT@@": lines,
         "@@SHA256@@": hashlib.sha256(packed).hexdigest(),
-        "@@COMMIT@@": git("rev-parse", "--short", "HEAD").decode().strip(),
-        "@@DIGEST@@": DIGEST,
-    }.items():
+        "@@COMMIT@@": git("rev-parse", "--short", f"{version}^{{commit}}").decode().strip(),
+    } | ({} if only_reads else {"@@DIGEST@@": DIGEST})
+    for mark, value in marks.items():
         assert mark in source, mark
         source = source.replace(mark, value)
     notebook = {
@@ -86,14 +92,14 @@ def main() -> None:
         "nbformat_minor": 5,
         "metadata": {
             "accelerator": "GPU",
-            "colab": {"gpuType": "T4", "provenance": [], "name": OUT.name},
+            "colab": {"gpuType": "T4", "provenance": [], "name": out.name},
             "kernelspec": {"name": "python3", "display_name": "Python 3"},
             "language_info": {"name": "python"},
         },
         "cells": cells(source),
     }
-    OUT.write_text(json.dumps(notebook, ensure_ascii=False, indent=1), "utf8", newline="\n")
-    print(f"{OUT.relative_to(ROOT)}: {OUT.stat().st_size / 1e6:.2f} MB")
+    out.write_text(json.dumps(notebook, ensure_ascii=False, indent=1), "utf8", newline="\n")
+    print(f"{out.relative_to(ROOT)}: {out.stat().st_size / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":

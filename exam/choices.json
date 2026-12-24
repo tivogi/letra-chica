@@ -1,0 +1,33 @@
+{
+  "way": "clause",
+  "search": {
+    "clause": {
+      "first_3": 0.615,
+      "first_6": 0.74,
+      "first_10": 0.781
+    },
+    "context": {
+      "first_3": 0.656,
+      "first_6": 0.726,
+      "first_10": 0.774
+    },
+    "names": {
+      "first_3": 0.51,
+      "first_6": 0.667,
+      "first_10": 0.747
+    },
+    "clause and names": {
+      "first_3": 0.653,
+      "first_6": 0.733,
+      "first_10": 0.785
+    }
+  },
+  "style": "steps",
+  "styles": {
+    "short": 0.438,
+    "steps": 0.45
+  },
+  "questions_for_the_style": 80,
+  "times": 3,
+  "debate_costs": 3.4
+}

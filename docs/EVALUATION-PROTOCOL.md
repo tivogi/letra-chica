@@ -114,3 +114,14 @@ So there will be two numbers. The first one is of the frozen table. The second o
 What the author knows about the exam, for judging that second number: besides the 15 clauses of the list above, the reviewer read the exam and mentioned two questions (q10, on the first date, and q23) and an estimate, that with a perfect reading the frozen table would get about 281 of 300. The corrections come from the statutes, not from those questions, but nobody can prove it.
 
 One more thing that the reviewer found: two of the word patterns that help to read a clause (`irse` and `aunque … avise`) were added after the key existed. They were written with the practice clauses.
+
+## Another reader, written before trying it
+
+The exam ran on 24 December 2026 and its numbers are in [the report](EVALUATION.md). The frozen table got 244 of 300, and the corrected one, over the same readings, also 244. So what limits this system is what `qwen2.5:7b-instruct` understands of a clause, not what the table knows.
+
+One more question follows, and it is written here before looking at any mistake and before running anything: **does a reader twice as big help?**
+
+- The reader is `qwen2.5:14b-instruct`, with the same instructions, the same code (commit `cfa1ad5`) and temperature 0. It only reads. The table decides, as always.
+- It reads the 60 clauses of the exam once, and the 50 of the test with orders inside.
+- The number is published whatever it is, next to the first one and labelled as a second look: the questions are the same.
+- The headline does not change: it stays with the small model.

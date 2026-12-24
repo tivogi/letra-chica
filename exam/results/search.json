@@ -1,0 +1,23 @@
+{
+  "questions": 300,
+  "clause": {
+    "first_3": 0.737,
+    "first_6": 0.79,
+    "first_10": 0.817
+  },
+  "context": {
+    "first_3": 0.657,
+    "first_6": 0.753,
+    "first_10": 0.843
+  },
+  "names": {
+    "first_3": 0.493,
+    "first_6": 0.65,
+    "first_10": 0.717
+  },
+  "clause and names": {
+    "first_3": 0.673,
+    "first_6": 0.77,
+    "first_10": 0.817
+  }
+}

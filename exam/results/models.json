@@ -1,0 +1,10 @@
+{
+  "qwen2.5:7b-instruct": {
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "machine": "Google Colab, Tesla T4, 15360 MiB"
+  },
+  "qwen2.5:14b-instruct": {
+    "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "machine": "Google Colab, Tesla T4, 15360 MiB"
+  }
+}

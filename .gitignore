@@ -20,3 +20,6 @@ coverage/
 
 # Built by cloud/build.py, with the law inside
 cloud/*.ipynb
+
+# What the notebook gives back: the useful files are copied to exam/ and trials/
+cloud/resultados-*

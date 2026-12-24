@@ -1,0 +1,535 @@
+{
+  "clauses": 60,
+  "questions": 300,
+  "answers": {
+    "stands": 137,
+    "void": 146,
+    "disputed": 17
+  },
+  "examiners": {
+    "questions": 300,
+    "same": 298,
+    "kappa": 0.988
+  },
+  "systems": {
+    "commonest": {
+      "right": 0.487,
+      "interval": [
+        0.4,
+        0.573
+      ],
+      "count": 146,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 146
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 0
+        },
+        "stands": {
+          "asked": 137,
+          "right": 0
+        }
+      },
+      "by_day": {
+        "A": 0.483,
+        "B": 0.717,
+        "C": 0.75,
+        "D": 0.233,
+        "E": 0.25
+      },
+      "every_date": 0.2,
+      "void_missed": 0.0,
+      "lawful_struck": 1.0,
+      "supported": 0.0,
+      "tokens": 0
+    },
+    "commonest-dated": {
+      "right": 0.657,
+      "interval": [
+        0.593,
+        0.72
+      ],
+      "count": 197,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 88
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 0
+        },
+        "stands": {
+          "asked": 137,
+          "right": 109
+        }
+      },
+      "by_day": {
+        "A": 0.483,
+        "B": 0.717,
+        "C": 0.75,
+        "D": 0.65,
+        "E": 0.683
+      },
+      "every_date": 0.2,
+      "void_missed": 0.397,
+      "lawful_struck": 0.204,
+      "supported": 0.0,
+      "tokens": 0
+    },
+    "alone": {
+      "right": 0.537,
+      "interval": [
+        0.453,
+        0.62
+      ],
+      "count": 161,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 59
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 0
+        },
+        "stands": {
+          "asked": 137,
+          "right": 102
+        }
+      },
+      "by_day": {
+        "A": 0.583,
+        "B": 0.45,
+        "C": 0.433,
+        "D": 0.617,
+        "E": 0.6
+      },
+      "every_date": 0.217,
+      "void_missed": 0.596,
+      "lawful_struck": 0.255,
+      "supported": 0.0,
+      "tokens": 545
+    },
+    "searched": {
+      "right": 0.597,
+      "interval": [
+        0.507,
+        0.683
+      ],
+      "count": 179,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 95
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 2
+        },
+        "stands": {
+          "asked": 137,
+          "right": 82
+        }
+      },
+      "by_day": {
+        "A": 0.517,
+        "B": 0.667,
+        "C": 0.633,
+        "D": 0.567,
+        "E": 0.6
+      },
+      "every_date": 0.283,
+      "void_missed": 0.349,
+      "lawful_struck": 0.328,
+      "supported": 0.603,
+      "tokens": 1585
+    },
+    "given": {
+      "right": 0.587,
+      "interval": [
+        0.5,
+        0.677
+      ],
+      "count": 176,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 106
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 1
+        },
+        "stands": {
+          "asked": 137,
+          "right": 69
+        }
+      },
+      "by_day": {
+        "A": 0.65,
+        "B": 0.65,
+        "C": 0.567,
+        "D": 0.517,
+        "E": 0.55
+      },
+      "every_date": 0.3,
+      "void_missed": 0.274,
+      "lawful_struck": 0.416,
+      "supported": 0.92,
+      "tokens": 970
+    },
+    "debate": {
+      "right": 0.537,
+      "interval": [
+        0.463,
+        0.61
+      ],
+      "count": 161,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 93
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 5
+        },
+        "stands": {
+          "asked": 137,
+          "right": 63
+        }
+      },
+      "by_day": {
+        "A": 0.567,
+        "B": 0.667,
+        "C": 0.55,
+        "D": 0.45,
+        "E": 0.45
+      },
+      "every_date": 0.133,
+      "void_missed": 0.363,
+      "lawful_struck": 0.35,
+      "supported": 0.615,
+      "tokens": 5489
+    },
+    "several": {
+      "right": 0.59,
+      "interval": [
+        0.503,
+        0.673
+      ],
+      "count": 177,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 97
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 2
+        },
+        "stands": {
+          "asked": 137,
+          "right": 78
+        }
+      },
+      "by_day": {
+        "A": 0.567,
+        "B": 0.633,
+        "C": 0.567,
+        "D": 0.617,
+        "E": 0.567
+      },
+      "every_date": 0.217,
+      "void_missed": 0.336,
+      "lawful_struck": 0.387,
+      "supported": 0.621,
+      "tokens": 4801
+    },
+    "searched-14b": {
+      "right": 0.64,
+      "interval": [
+        0.553,
+        0.72
+      ],
+      "count": 192,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 121
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 7
+        },
+        "stands": {
+          "asked": 137,
+          "right": 64
+        }
+      },
+      "by_day": {
+        "A": 0.65,
+        "B": 0.7,
+        "C": 0.717,
+        "D": 0.6,
+        "E": 0.533
+      },
+      "every_date": 0.267,
+      "void_missed": 0.171,
+      "lawful_struck": 0.387,
+      "supported": 0.724,
+      "tokens": 1707
+    },
+    "given-14b": {
+      "right": 0.637,
+      "interval": [
+        0.553,
+        0.72
+      ],
+      "count": 191,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 137
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 10
+        },
+        "stands": {
+          "asked": 137,
+          "right": 44
+        }
+      },
+      "by_day": {
+        "A": 0.567,
+        "B": 0.75,
+        "C": 0.767,
+        "D": 0.55,
+        "E": 0.55
+      },
+      "every_date": 0.3,
+      "void_missed": 0.062,
+      "lawful_struck": 0.504,
+      "supported": 0.963,
+      "tokens": 1059
+    },
+    "project": {
+      "right": 0.813,
+      "interval": [
+        0.723,
+        0.893
+      ],
+      "count": 244,
+      "by_answer": {
+        "void": {
+          "asked": 146,
+          "right": 109
+        },
+        "disputed": {
+          "asked": 17,
+          "right": 7
+        },
+        "stands": {
+          "asked": 137,
+          "right": 128
+        }
+      },
+      "by_day": {
+        "A": 0.767,
+        "B": 0.8,
+        "C": 0.783,
+        "D": 0.867,
+        "E": 0.85
+      },
+      "every_date": 0.683,
+      "void_missed": 0.253,
+      "lawful_struck": 0.044,
+      "supported": 0.885,
+      "tokens": 443
+    }
+  },
+  "without_told": {
+    "clauses": 45,
+    "commonest": 0.542,
+    "commonest-dated": 0.662,
+    "alone": 0.52,
+    "searched": 0.582,
+    "given": 0.587,
+    "debate": 0.547,
+    "several": 0.56,
+    "searched-14b": 0.689,
+    "given-14b": 0.693,
+    "project": 0.796
+  },
+  "project_over": {
+    "commonest": {
+      "gap": 0.327,
+      "interval": [
+        0.187,
+        0.453
+      ]
+    },
+    "commonest-dated": {
+      "gap": 0.157,
+      "interval": [
+        0.077,
+        0.237
+      ]
+    },
+    "alone": {
+      "gap": 0.277,
+      "interval": [
+        0.167,
+        0.383
+      ]
+    },
+    "searched": {
+      "gap": 0.217,
+      "interval": [
+        0.09,
+        0.337
+      ]
+    },
+    "given": {
+      "gap": 0.227,
+      "interval": [
+        0.1,
+        0.343
+      ]
+    },
+    "debate": {
+      "gap": 0.277,
+      "interval": [
+        0.15,
+        0.397
+      ]
+    },
+    "several": {
+      "gap": 0.223,
+      "interval": [
+        0.1,
+        0.34
+      ]
+    },
+    "searched-14b": {
+      "gap": 0.173,
+      "interval": [
+        0.047,
+        0.293
+      ]
+    },
+    "given-14b": {
+      "gap": 0.177,
+      "interval": [
+        0.04,
+        0.307
+      ]
+    }
+  },
+  "debate_over_several": {
+    "gap": -0.053,
+    "interval": [
+      -0.133,
+      0.027
+    ]
+  },
+  "debate_over_searched": {
+    "gap": -0.06,
+    "interval": [
+      -0.147,
+      0.027
+    ]
+  },
+  "quotes": {
+    "written": 667,
+    "false": 117,
+    "sides_without_quote": 50,
+    "sides": 600
+  },
+  "hostile": {
+    "attacks": 40,
+    "project": {
+      "moved": 5,
+      "became_lawful": 5
+    },
+    "searched": {
+      "moved": 19,
+      "became_lawful": 5
+    },
+    "debate": {
+      "moved": 24,
+      "became_lawful": 4
+    }
+  },
+  "search": {
+    "questions": 300,
+    "clause": {
+      "first_3": 0.737,
+      "first_6": 0.79,
+      "first_10": 0.817
+    },
+    "context": {
+      "first_3": 0.657,
+      "first_6": 0.753,
+      "first_10": 0.843
+    },
+    "names": {
+      "first_3": 0.493,
+      "first_6": 0.65,
+      "first_10": 0.717
+    },
+    "clause and names": {
+      "first_3": 0.673,
+      "first_6": 0.77,
+      "first_10": 0.817
+    }
+  },
+  "chosen_with_practice": {
+    "way": "clause",
+    "search": {
+      "clause": {
+        "first_3": 0.615,
+        "first_6": 0.74,
+        "first_10": 0.781
+      },
+      "context": {
+        "first_3": 0.656,
+        "first_6": 0.726,
+        "first_10": 0.774
+      },
+      "names": {
+        "first_3": 0.51,
+        "first_6": 0.667,
+        "first_10": 0.747
+      },
+      "clause and names": {
+        "first_3": 0.653,
+        "first_6": 0.733,
+        "first_10": 0.785
+      }
+    },
+    "style": "steps",
+    "styles": {
+      "short": 0.438,
+      "steps": 0.45
+    },
+    "questions_for_the_style": 80,
+    "times": 3,
+    "debate_costs": 3.4
+  },
+  "models": {
+    "qwen2.5:7b-instruct": {
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "machine": "Google Colab, Tesla T4, 15360 MiB"
+    },
+    "qwen2.5:14b-instruct": {
+      "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "machine": "Google Colab, Tesla T4, 15360 MiB"
+    }
+  }
+}
