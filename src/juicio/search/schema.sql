@@ -18,7 +18,7 @@ create table if not exists version (
   title       text not null,
   body        text not null,
   act         text not null,
-  state       text not null check (state in ('in_force', 'repealed', 'unknown')),
+  state       text not null check (state in ('in_force', 'disputed', 'repealed', 'unknown')),
   note        text not null default '',
   sha256      text not null,
   words       tsvector generated always as (

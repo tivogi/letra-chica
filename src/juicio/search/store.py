@@ -7,14 +7,15 @@ from importlib.resources import files
 import psycopg
 
 from juicio.corpus.history import Version
+from juicio.law import shelf
 
 URL = os.environ.get("JUICIO_DB", "postgresql://juicio:juicio@127.0.0.1:5437/juicio")
 
 FIND = """
 with rules as (
-  select article, title, body, act, valid_from, valid_to, words, meaning
+  select article, title, body, act, state, note, valid_from, valid_to, words, meaning
   from version
-  where state = 'in_force' and valid_from <= %(day)s and (valid_to is null or valid_to > %(day)s)
+  where article = any(%(shelf)s) and state in ('in_force', 'disputed') and valid_from <= %(day)s and (valid_to is null or valid_to > %(day)s)
 ),
 asked as (
   select to_tsquery('ley', nullif(%(terms)s, '')) as q
@@ -29,7 +30,7 @@ by_meaning as (
   from rules where meaning is not null
   order by place limit %(pool)s
 )
-select r.article, r.title, r.body, r.act, r.valid_from, r.valid_to,
+select r.article, r.title, r.body, r.act, r.state, r.note, r.valid_from, r.valid_to,
        w.place as words_place, m.place as meaning_place,
        coalesce(%(words_weight)s / (%(k)s + w.place), 0)
          + coalesce(%(meaning_weight)s / (%(k)s + m.place), 0) as score
@@ -83,6 +84,7 @@ def find(
             FIND,
             {
                 "day": day,
+                "shelf": list(shelf()),
                 "terms": terms,
                 "vector": vector_text(vector),
                 "limit": limit,

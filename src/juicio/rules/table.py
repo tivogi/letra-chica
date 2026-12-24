@@ -46,6 +46,7 @@ class Kind:
     title: dict[str, str]
     says: str
     cues: tuple[re.Pattern, ...]
+    needs: tuple[re.Pattern, ...]  # without any of these words it cannot be about this
     reads: dict[str, Field]
     rules: tuple[Rule, ...] = field(repr=False)
 
@@ -70,7 +71,8 @@ def _toml(name: str) -> dict:
 
 
 def _kind(name: str, table: dict) -> Kind:
-    words = _toml("words").get(name, {})
+    words = dict(_toml("words").get(name, {}))
+    needs = words.pop("needs", [])
     reads = {
         key: _field(name, text, words.pop(key, {})) for key, text in table.get("reads", {}).items()
     }
@@ -83,6 +85,7 @@ def _kind(name: str, table: dict) -> Kind:
         title={"es": table["es"], "en": table["en"]},
         says=table["says"],
         cues=_patterns(table["cues"]),
+        needs=_patterns(needs),
         reads=reads,
         rules=rules,
     )

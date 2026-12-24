@@ -80,7 +80,8 @@ def read(model: Model, clause: str) -> Reading:
     hinted = cued(clause)
     points, doubts = [], []
     for name in dict.fromkeys([*picked, *hinted]):
-        if name == "other":
+        needs = kinds()[name].needs
+        if name == "other" or (needs and not any(p.search(clause) for p in needs)):
             continue
         point, sure, spent = look(model, clause, kinds()[name])
         cost.append(spent)

@@ -4,6 +4,10 @@
 # `yes`   the clause says so, whatever the model answered.
 # `unless` the field does not count if the clause has some of these words: they give it another meaning.
 
+# `needs` (for a whole topic) a clause without any of these words cannot be about it.
+
+[landlord_exit]
+needs = ["locador", "propietari", "due[ñn]", "arrendador", "partes", "vend", "venta", "enajena", "transfer"]
 [early_exit.forbidden]
 near = ["no (podr[aá]|puede|tiene derecho|est[aá] facultad)", "prohib", "irrevocable", "imposibilidad", "totalidad", "todos los (alquileres|meses)", "[ií]ntegr", "hasta (completar|el (final|vencimiento))", "renuncia", "irrescindible"]
 [early_exit.fee_even_with_notice]

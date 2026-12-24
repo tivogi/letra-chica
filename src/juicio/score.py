@@ -1,0 +1,150 @@
+"""From answers to numbers. No model here."""
+
+import json
+import re
+from collections import Counter
+
+import numpy as np
+
+from juicio.exam import DAYS, agreement, read
+from juicio.law import ROOT
+from juicio.search.recall import article
+
+DRAWS = 10_000
+NAMES = {
+    "commonest": "Always the commonest answer",
+    "alone": "Model alone",
+    "searched": "Model with the law found by search",
+    "given": "Model with the right articles",
+    "debate": "Two sides and a judge",
+    "several": "Same model, asked five times",
+    "project": "**This project**",
+}
+# The author learned something about these before the answers were counted (see the protocol).
+TOLD = ["q03", "q05", "q12", "q13", "q26", "q31", "q33", "q35", "q40", "q41", "q46", "q51", "q52", "q53", "q58"]  # fmt: skip
+
+
+def cites(answer: dict, want: list[str]) -> bool:
+    """Whether the answer names an article of the key. "Art. 1196 CCyC" counts for "1196.b"."""
+    said = set(re.findall(r"\d[\d.]*", " ".join(answer["units"])))
+    said |= {article(u) for u in answer["units"]} | {s.rstrip(".") for s in said}
+    for unit in want:
+        name = article(unit)
+        if name in said or all(part in said for part in name.split("/")):
+            return True
+    return False
+
+
+def table(key: list[dict], said: dict[str, dict]) -> dict:
+    """One row for each clause and date: right, void missed, lawful struck, supported."""
+    right, missed, struck, supported = [], [], [], []
+    for row in key:
+        for d in DAYS:
+            want, got = row["answers"][d], said[row["id"]][d]
+            good = want["verdict"] == got["verdict"]
+            right.append(good)
+            missed.append(want["verdict"] == "void" and got["verdict"] != "void")
+            struck.append(want["verdict"] == "stands" and got["verdict"] == "void")
+            supported.append(bool(want["units"]) and good and cites(got, want["units"]))
+    shape = len(key), len(DAYS)
+    return {
+        name: np.array(values, dtype=float).reshape(shape)
+        for name, values in {
+            "right": right, "missed": missed, "struck": struck, "supported": supported,
+        }.items()
+    }  # fmt: skip
+
+
+def interval(values: np.ndarray) -> list[float]:
+    """Draws whole clauses: the five dates of one clause are not five independent questions."""
+    rng = np.random.default_rng(0)
+    each = values.mean(axis=1)
+    drawn = each[rng.integers(0, len(each), (DRAWS, len(each)))].mean(axis=1)
+    return [round(float(x), 3) for x in np.quantile(drawn, [0.025, 0.975])]
+
+
+def measure(key: list[dict], said: dict[str, dict]) -> dict:
+    t = table(key, said)
+    kinds = Counter(row["answers"][d]["verdict"] for row in key for d in DAYS)
+    with_article = sum(
+        bool(row["answers"][d]["units"]) * t["right"][i, j]
+        for i, row in enumerate(key)
+        for j, d in enumerate(DAYS)
+    )
+    answers = [said[row["id"]][d] for row in key for d in DAYS]
+    return {
+        "right": round(float(t["right"].mean()), 3),
+        "interval": interval(t["right"]),
+        "count": int(t["right"].sum()),
+        "by_day": {d: round(float(t["right"][:, j].mean()), 3) for j, d in enumerate(DAYS)},
+        "every_date": round(float((t["right"].mean(axis=1) == 1).mean()), 3),
+        "void_missed": round(float(t["missed"].sum() / kinds["void"]), 3),
+        "lawful_struck": round(float(t["struck"].sum() / kinds["stands"]), 3),
+        "supported": round(float(t["supported"].sum() / max(with_article, 1)), 3),
+        "tokens": round(sum(a["read"] + a["written"] for a in answers) / len(answers)),
+    }
+
+
+def commonest(key: list[dict]) -> dict[str, dict]:
+    best = Counter(r["answers"][d]["verdict"] for r in key for d in DAYS).most_common(1)[0][0]
+    answer = {"verdict": best, "units": [], "read": 0, "written": 0}
+    return {row["id"]: dict.fromkeys(DAYS, answer) for row in key}
+
+
+def answers_of(system: str, key: list[dict]) -> dict[str, dict]:
+    if system == "commonest":
+        return commonest(key)
+    return {row["id"]: row["answers"] for row in read(f"results/{system}")}
+
+
+def beaten(key: list[dict], one: dict, other: dict) -> dict:
+    """How much better one is than the other on the same questions."""
+    gap = table(key, one)["right"] - table(key, other)["right"]
+    return {"gap": round(float(gap.mean()), 3), "interval": interval(gap)}
+
+
+def quotes(key: list[dict], said: dict[str, dict]) -> dict:
+    tries = [a for row in key for d in DAYS for a in said[row["id"]][d]["arguments"]]
+    left = Counter()
+    for row in key:
+        for d in DAYS:
+            for side in ("tenant", "landlord"):
+                mine = [a for a in said[row["id"]][d]["arguments"] if a["side"] == side]
+                left["ok" if mine[-1]["reason"] == "ok" else "none"] += 1
+    return {
+        "written": len(tries),
+        "false": sum(a["reason"] != "ok" for a in tries),
+        "sides_without_quote": left["none"],
+        "sides": sum(left.values()),
+    }
+
+
+def numbers() -> dict:
+    from juicio.model import Model
+    from juicio.search.recall import of_exam, recall
+
+    key = read("key")
+    said = {s: answers_of(s, key) for s in NAMES}
+    rest = [row for row in key if row["id"] not in TOLD]
+    kinds = Counter(row["answers"][d]["verdict"] for row in key for d in DAYS)
+    return {
+        "clauses": len(key),
+        "questions": len(key) * len(DAYS),
+        "answers": dict(kinds),
+        "examiners": agreement(),
+        "systems": {s: measure(key, a) for s, a in said.items()},
+        "without_told": {"clauses": len(rest)}
+        | {s: measure(rest, a)["right"] for s, a in said.items()},
+        "project_over": {s: beaten(key, said["project"], said[s]) for s in NAMES if s != "project"},
+        "debate_over_several": beaten(key, said["debate"], said["several"]),
+        "quotes": quotes(key, said["debate"]),
+        "search": recall(of_exam()),
+        "model": {"name": Model().name, "digest": Model().digest()},
+    }
+
+
+def report() -> None:
+    result = numbers()
+    path = ROOT / "docs" / "evaluation.json"
+    path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", "utf8", newline="\n")
+    print(json.dumps(result, indent=1, ensure_ascii=False))
