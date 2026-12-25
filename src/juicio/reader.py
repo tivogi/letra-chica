@@ -164,7 +164,8 @@ def check(clause: str, kind: Kind, data: dict) -> tuple[Point, bool]:
     values = {name: _checked(name, f, data.get(name), clause) for name, f in kind.reads.items()}
     if "percent_per_day" in values and values["percent_per_day"] is None:
         values["percent_per_day"] = daily_fine(clause)
-    return Point(kind.name, words or clause, values), bool(data.get("present") and words)
+    settled = any(p.search(clause) for f in kind.reads.values() for p in f.yes)
+    return Point(kind.name, words or clause, values), settled or bool(data.get("present") and words)
 
 
 def _checked(name: str, field: Field, value, clause: str):

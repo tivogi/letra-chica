@@ -160,7 +160,7 @@ do_en = "Before signing, ask for it to say that it is returned at the value of t
 es = "Alquiler por adelantado"
 en = "Rent paid in advance"
 says = "cuántos meses de alquiler se pagan juntos o por adelantado, o cada cuánto tiempo se paga"
-cues = ["adelantad", "anticipad", "por semana", "semanal", "quincenal", "trimestr", "semestre", "bimestr"]
+cues = ["adelantad", "anticipad", "por semana", "semanal", "quincenal", "trimestr", "semestre", "bimestr", "meses juntos", "([uú]ltimo|primer) mes"]
 [advance_rent.reads]
 months = "number: cuántos meses de alquiler se pagan juntos o por adelantado (1 si se paga mes a mes; 0.5 si es por quincena; 0.25 si es por semana)"
 [[advance_rent.rule]]
@@ -233,7 +233,7 @@ why_en = "The clause does not say how often rent is paid. It is freely agreed, b
 es = "Valor llave o pago de ingreso"
 en = "Key money"
 says = "un pago único por entrar o por firmar (valor llave, derecho de ingreso, gastos de reserva) que no es alquiler, depósito ni comisión"
-cues = ["llave", "derecho de ingreso", "pago de ingreso", "gastos? de (ingreso|reserva|admisi)", "por [uú]nica vez"]
+cues = ["llave", "derecho de ingreso", "pago de ingreso", "gastos? de (ingreso|reserva|admisi)", "por [uú]nica vez", "reserva", "no reintegrable", "fondo perdido", "derecho de (admisi|firma)"]
 [key_money.reads]
 credited = "yes/no: lo que se paga se descuenta después del primer alquiler o del depósito (seña o reserva)"
 [[key_money.rule]]
@@ -296,7 +296,7 @@ do_en = "If you sign, it should say \"no a la orden\" (not to order), the amount
 es = "Garantía exigida"
 en = "Required guarantee"
 says = "qué tipo de garantía o garante exige el locador para firmar, o por cuánto valor"
-cues = ["garant[ií]a propietaria", "garante", "cauci[oó]n", "aval", "[uú]nica garant", "recibo de sueldo"]
+cues = ["garant[ií]a propietaria", "garante", "cauci[oó]n", "aval", "[uú]nica garant", "recibo de sueldo", "como garant[ií]a", "seguro de cauci", "ingresos"]
 [guarantee.reads]
 only_one_type = "yes/no: el locador acepta solamente un tipo de garantía y rechaza cualquier otra"
 worth_months = "number: por cuántos meses de alquiler tiene que responder o valer la garantía"
@@ -360,7 +360,7 @@ why_en = "Since Decree 70/2023 the guarantee is agreed: the law sets no cap and 
 es = "Duración del contrato"
 en = "Length of the contract"
 says = "cuánto dura el contrato"
-cues = ["plazo de (la|esta|duraci)", "duraci[oó]n", "vigencia (de|por|ser|hasta)", "por el (plazo|t[eé]rmino) de", "vencer?[aá]? el d[ií]a"]
+cues = ["plazo de (la|esta|duraci)", "duraci[oó]n", "vigencia (de|por|ser|hasta)", "por el (plazo|t[eé]rmino) de", "vencer?[aá]? el d[ií]a", "plazo (m[ií]nimo|total|fijo|convenido)", "(meses|a[ñn]os),? (contados|a (contar|partir))", "temporari", "finalizar[aá] el", "hasta el d[ií]a"]
 [term.reads]
 months = "number: cuántos meses dura el contrato (2 años son 24)"
 temporary = "yes/no: es un alquiler temporario, turístico o por una necesidad pasajera"
@@ -511,7 +511,7 @@ why_en = "The clause does not say how long it lasts. For a permanent home, the l
 es = "El locador puede terminarlo antes"
 en = "The landlord can end it early"
 says = "que el locador pueda terminar el contrato antes de tiempo sin que el inquilino haya incumplido (por venta, para uso propio, o porque quiere)"
-cues = ["el (locador|propietario) podr[aá] (rescindir|resolver|dar por|poner fin)", "sin expresi[oó]n de causa", "necesidad de(l)? (inmueble|vivienda)", "uso propio", "venta del inmueble", "vende"]
+cues = ["el (locador|propietario) podr[aá] (rescindir|resolver|dar por|poner fin)", "sin expresi[oó]n de causa", "necesidad de(l)? (inmueble|vivienda)", "uso propio", "venta del inmueble", "vende", "(locador[a]?|propietari[oa]|due[ñn][oa]|arrendador[a]?|administrador[a]?|empresa|sociedad).{0,60}(rescindir|resolver|dar por (terminad|concluid|finalizad)|poner fin|recuperar)"]
 [landlord_exit.reads]
 because_of_sale = "yes/no: termina solamente si el inmueble se vende"
 [[landlord_exit.rule]]
@@ -566,7 +566,7 @@ do_en = "Before signing, ask for at least 60 days of notice and some compensatio
 es = "Irse antes de tiempo"
 en = "Leaving early"
 says = "si el inquilino puede irse antes del final, cuánto paga por irse, o con cuánto aviso"
-cues = ["rescisi[oó]n anticipada", "resoluci[oó]n anticipada", "rescindir", "antes del vencimiento", "\\bretirarse\\b", "\\birse\\b", "alquileres que (rest|falt)", "irse antes", "retirarse antes", "abandonar el contrato"]
+cues = ["rescisi[oó]n anticipada", "resoluci[oó]n anticipada", "rescindir", "antes del vencimiento", "\\bretirarse\\b", "\\birse\\b", "alquileres que (rest|falt)", "irse antes", "retirarse antes", "abandonar el contrato", "permanecer", "resolver anticipadamente", "dejar (el|la) (inmueble|vivienda|departamento|casa)"]
 [early_exit.reads]
 forbidden = "yes/no: el inquilino no puede irse antes del final, o debe pagar todos los meses que faltan"
 fee_months = "number: cuántos meses de alquiler paga por irse antes (el número más alto si hay varios)"
@@ -766,7 +766,7 @@ do_en = "Give formal notice in writing: its date decides the sum."
 es = "Renovación"
 en = "Renewal"
 says = "qué pasa con la renovación: que el inquilino renuncie a pedirla o a conversarla, o que se renueve sola"
-cues = ["renovaci[oó]n", "renovar", "pr[oó]rroga", "reconducci[oó]n"]
+cues = ["renovaci[oó]n", "renovar", "pr[oó]rroga", "reconducci[oó]n", "renovar[aá]", "nuevo contrato"]
 [renewal.reads]
 gives_up_talks = "yes/no: el inquilino renuncia a pedir o conversar la renovación, o a irse sin pagar si no hay acuerdo"
 automatic = "yes/no: el contrato se renueva o se prorroga solo si nadie avisa"
@@ -809,7 +809,7 @@ why_en = "On this date nobody has to renew. If you stay, the same terms go on un
 es = "Aumentos del alquiler"
 en = "Rent increases"
 says = "cómo o cada cuánto aumenta el alquiler: por un índice, por el dólar, en escalones fijos o como decida el locador"
-cues = ["ajust", "actualiz", "[ií]ndice", "\\bIPC\\b", "\\bICL\\b", "\\bUVA\\b", "\\bCER\\b", "aumentar", "increment", "escalonad", "casa propia", "(segundo|tercer) (a[ñn]o|bimestre|trimestre|cuatrimestre|semestre)"]
+cues = ["ajust", "actualiz", "[ií]ndice", "\\bIPC\\b", "\\bICL\\b", "\\bUVA\\b", "\\bCER\\b", "aumentar", "increment", "escalonad", "casa propia", "(segundo|tercer) (a[ñn]o|bimestre|trimestre|cuatrimestre|semestre)", "inflaci[oó]n", "indexa"]
 [adjustment.reads]
 every_months = "number: cada cuántos meses aumenta"
 how = "one of: icl | casa_propia | other_index | dollar | fixed_steps | landlord_decides | not_said: por índice ICL del Banco Central (icl), por índice Casa Propia o CVS/CER de la ley 27.737 (casa_propia), por otro índice como IPC, UVA o inflación (other_index), un alquiler en pesos que sube según el dólar, y no un alquiler fijado en dólares aunque se pague en pesos al cambio del día (dollar), con montos o porcentajes fijados de antemano (fixed_steps), como decida el locador solo (landlord_decides)"
@@ -939,7 +939,7 @@ why_en = "The clause does not say how often the rent goes up or by what index. T
 es = "Cambios de un solo lado"
 en = "Changes by one side"
 says = "que el locador solo, sin acuerdo, pueda cambiar los servicios, el reglamento, los intereses u otras condiciones durante el contrato"
-cues = ["(modificar|cambiar|variar|alterar|suprimir|reemplazar).{0,60}(unilateral|a su (solo|exclusivo|entero)|sin (necesidad de )?(acuerdo|consentimiento|conformidad))", "unilateralmente", "a su (solo|exclusivo|entero|mero) (criterio|arbitrio|juicio)"]
+cues = ["(modificar|cambiar|variar|alterar|suprimir|reemplazar).{0,60}(unilateral|a su (solo|exclusivo|entero)|sin (necesidad de )?(acuerdo|consentimiento|conformidad))", "unilateralmente", "a su (solo|exclusivo|entero|mero) (criterio|arbitrio|juicio)", "(locador[a]?|propietari[oa]|due[ñn][oa]|arrendador[a]?|administrador[a]?|empresa|sociedad).{0,80}(modificar|cambiar|variar|alterar|suprimir|reemplazar)", "por (su )?(sola|[uú]nica|exclusiva) (decisi[oó]n|voluntad)"]
 [[one_side_changes.rule]]
 ruling = "void"
 part = true
@@ -953,7 +953,7 @@ do_en = "Answer in writing that you do not accept the change, and keep to what y
 es = "Bonificación por pagar a término"
 en = "Discount for paying on time"
 says = "un precio más alto con descuento o bonificación si se paga en fecha, o dos precios distintos"
-cues = ["bonific", "descuento", "quita"]
+cues = ["bonific", "descuento", "quita", "descuent"]
 [[discount.rule]]
 from = "27.551"
 to = "27.737"
@@ -1111,7 +1111,7 @@ do_en = "Pay the whole rent and claim those costs separately."
 es = "Recibos"
 en = "Receipts"
 says = "si el locador entrega recibo de los pagos, o qué prueba un recibo"
-cues = ["recibos?\\b", "comprobantes? de pago", "constancia de pago"]
+cues = ["recibos?\\b", "comprobantes? de pago", "constancia de pago", "comprobantes?\\b"]
 [receipts.reads]
 none_given = "yes/no: no se entrega recibo, o el inquilino renuncia a pedirlo"
 [[receipts.rule]]
@@ -1176,7 +1176,7 @@ do_en = "Count it as part of the price and keep the receipts of what you pay."
 es = "Expensas"
 en = "Building expenses"
 says = "quién paga las expensas del edificio, comunes o extraordinarias"
-cues = ["expensas", "gastos comunes"]
+cues = ["expensas", "gastos comunes", "expensa", "consorcio", "fondo de reserva", "extraordinari"]
 [expenses.reads]
 extraordinary = "yes/no: el inquilino paga también las expensas extraordinarias u otros gastos no habituales del edificio (obras, juicios), o todas sin distinguir"
 [[expenses.rule]]
@@ -1304,7 +1304,7 @@ why_en = "Simple upkeep and whatever you or your guests break is yours to fix. O
 es = "Pagar aunque no se pueda usar"
 en = "Paying when the home cannot be used"
 says = "que el inquilino pague el alquiler o no pueda irse aunque la vivienda no se pueda usar (incendio, inundación, fuerza mayor)"
-cues = ["fuerza mayor", "caso fortuito", "inhabitable", "inundaci", "aunque no pueda usar", "suspender el pago", "corte"]
+cues = ["fuerza mayor", "caso fortuito", "inhabitable", "inundaci", "aunque no pueda usar", "suspender el pago", "corte", "incendio", "inhabitab", "destru"]
 [[unusable_home.rule]]
 to = "70/2023"
 ruling = "disputed"
@@ -1342,7 +1342,7 @@ do_en = "Give written notice as soon as something like that happens and keep pro
 es = "Mejoras"
 en = "Improvements"
 says = "si el inquilino puede hacer mejoras y si se las pagan al irse"
-cues = ["mejoras", "modificaci", "refacci", "instalaciones"]
+cues = ["mejoras", "modificaci", "refacci", "instalaciones", "\\bobras?\\b"]
 [improvements.reads]
 no_pay_even_if_necessary = "yes/no: no se paga ninguna mejora, ni siquiera las necesarias"
 [[improvements.rule]]
@@ -1377,7 +1377,7 @@ do_en = "Ask for written permission before spending."
 es = "Quién puede vivir"
 en = "Who may live there"
 says = "que se prohíba vivir en el inmueble a niños, bebés, personas a cargo o a cierto tipo de personas, o que se prohíban mascotas o visitas"
-cues = ["ni[ñn]os", "menores", "hijos", "beb[eé]", "discapac", "personas ajenas", "familiares", "mascotas", "animales", "ocupad[oa] (solo|exclusiv|[uú]nic)", "visitas", "m[aá]s de \\w+( \\(\\d+\\))? personas"]
+cues = ["ni[ñn]os", "menores", "hijos", "beb[eé]", "discapac", "personas ajenas", "familiares", "mascotas", "animales", "ocupad[oa] (solo|exclusiv|[uú]nic)", "visitas", "m[aá]s de \\w+( \\(\\d+\\))? personas", "(otra|ninguna|m[aá]s) personas?", "c[oó]nyuge", "pareja", "grupo familiar", "embaraz", "mascota"]
 [excludes_people.reads]
 children_or_dependants = "yes/no: prohíbe que vivan o entren niños, bebés o personas con capacidad restringida que el inquilino tenga a su cuidado"
 discriminates = "yes/no: excluye a alguien por su origen, religión, sexo, ideas, situación económica, discapacidad o aspecto"
@@ -1407,7 +1407,7 @@ why_en = "No national law on this page prevents limits on pets, guests or how ma
 es = "Subalquilar o ceder"
 en = "Subletting"
 says = "que se prohíba o permita subalquilar, ceder el contrato o usar el inmueble para otra cosa"
-cues = ["sublocar", "subalquil", "ceder", "cesi[oó]n", "transferir", "airbnb", "destino"]
+cues = ["sublocar", "subalquil", "ceder", "cesi[oó]n", "transferir", "airbnb", "destino", "subloca", "hu[eé]sped", "alojar"]
 [[sublet.rule]]
 ruling = "stands"
 units = ["1214.1", "1213.1", "1205.2"]
@@ -1420,7 +1420,7 @@ do_en = "If you do it anyway, the landlord can end the contract. If nothing forb
 es = "Lo recibe como está"
 en = "Taken as it is"
 says = "que el inquilino declare recibir el inmueble en perfecto estado, o que no pueda reclamar por defectos que ya tenía"
-cues = ["perfecto estado", "vicios ocultos", "(en el|tal como|en las condiciones).{0,30}(estado|encuentra)", "buen estado de (uso|conservaci)", "de conformidad"]
+cues = ["perfecto estado", "vicios ocultos", "(en el|tal como|en las condiciones).{0,30}(estado|encuentra)", "buen estado de (uso|conservaci)", "de conformidad", "vicio", "defecto", "recib(e|ido|i[oó]).{0,60}(estado|conform)"]
 [as_is.reads]
 no_claims = "yes/no: el inquilino no puede reclamar por defectos que el inmueble ya tenía, aunque aparezcan después"
 [[as_is.rule]]
@@ -1445,7 +1445,7 @@ do_en = "Before signing, attach photos and a list of anything that is not right.
 es = "Devolverlo pintado"
 en = "Repainting at the end"
 says = "que el inquilino tenga que devolver el inmueble pintado, pulido o como nuevo"
-cues = ["pintad[oa]", "pintura", "a nuevo", "pulid"]
+cues = ["pintad[oa]", "pintura", "a nuevo", "pulid", "pintar", "plastific", "como nuev", "mismas condiciones"]
 [[repaint.rule]]
 ruling = "stands"
 gives_up = "judge"
@@ -1459,7 +1459,7 @@ do_en = "Take photos when you move in and out, and ask for the contract to say w
 es = "La familia después del inquilino"
 en = "The family after the tenant"
 says = "que la familia o quien convive no pueda seguir en el inmueble si el inquilino muere o se va"
-cues = ["fallec", "muerte", "herederos", "conviv", "continuador"]
+cues = ["fallec", "muerte", "herederos", "conviv", "continuador", "abandono del hogar", "concubin"]
 [[family_stays.rule]]
 to = "70/2023"
 ruling = "void"
@@ -1484,7 +1484,7 @@ do_en = "Get advice before leaving: say by formal letter that you are staying an
 es = "Reclamo antes del desalojo"
 en = "Demand before eviction"
 says = "si el locador tiene que reclamar el pago antes de iniciar el desalojo por falta de pago, y cuántos días da"
-cues = ["intimaci", "intimar", "interpelaci", "requerimiento", "mora autom", "sin necesidad de"]
+cues = ["intimaci", "intimar", "interpelaci", "requerimiento", "mora autom", "sin necesidad de", "mora.{0,60}(autom|pleno derecho)", "sin (previo )?(aviso|notificaci|reclamo)", "carta documento"]
 [payment_demand.reads]
 only_default = "yes/no: solo dice que la mora es automática o sin interpelación, y no habla de iniciar el desalojo sin reclamo previo"
 no_demand = "yes/no: dice que se puede iniciar el juicio de desalojo sin reclamo o intimación previa"
@@ -1545,7 +1545,7 @@ do_en = "Count them from the day after you receive the demand. Pay before they r
 es = "Terminar por falta de pago"
 en = "Ending it for unpaid rent"
 says = "después de cuántos meses o días sin pagar el locador puede terminar el contrato"
-cues = ["falta de pago", "incumplimiento (en|de)l? pago", "adeud", "atraso", "(un|una|dos|tres) (mes|meses|per[ií]odo|cuota)s? impag", "dejar de pagar"]
+cues = ["falta de pago", "incumplimiento (en|de)l? pago", "adeud", "atraso", "(un|una|dos|tres) (mes|meses|per[ií]odo|cuota)s? impag", "dejar de pagar", "(mes|meses|per[ií]odos?|alquileres|cuotas?) (impag|adeud|vencid)", "no pag(ar|a|ue|o)\\b", "dej(a|e|are|ara) de pagar"]
 [arrears.reads]
 unpaid_months = "number: cuántos meses sin pagar permiten terminar el contrato (0 si alcanza con atrasarse unos días)"
 not_in_a_row = "yes/no: alcanza con meses alternados o acumulados, aunque no sean seguidos"
@@ -1656,7 +1656,7 @@ why_en = "A fine for a breach can be agreed. The clause does not say how much it
 es = "Todo lo que falta, de una vez"
 en = "Everything left, at once"
 says = "que por un incumplimiento el inquilino deba pagar de una vez todos los alquileres que faltan hasta el final"
-cues = ["caducidad de los plazos", "totalidad de los alquileres", "alquileres (restantes|pendientes|que (falt|rest))", "saldo total", "[ií]ntegr"]
+cues = ["caducidad de los plazos", "totalidad de los alquileres", "alquileres (restantes|pendientes|que (falt|rest))", "saldo total", "[ií]ntegr", "todos los (alquileres|meses)", "exigibles?", "resto del (contrato|plazo)"]
 [[acceleration.rule]]
 to = "70/2023"
 ruling = "disputed"
@@ -1680,7 +1680,7 @@ do_en = "Pay what is already due, contest the rest and ask for a lower sum."
 es = "Devolver las llaves"
 en = "Handing back the keys"
 says = "que el locador pueda no recibir las llaves, o recibirlas solo con condiciones, o que se siga debiendo alquiler después de ofrecerlas"
-cues = ["llaves", "recibir el inmueble", "restituci[oó]n", "entrega del inmueble", "devoluci[oó]n del inmueble"]
+cues = ["llaves", "recibir el inmueble", "restituci[oó]n", "entrega del inmueble", "devoluci[oó]n del inmueble", "llave", "restituir", "devolver (el|la) (inmueble|vivienda|departamento|unidad|casa)", "acta de (entrega|restituci)"]
 [key_return.reads]
 can_refuse = "yes/no: el locador puede negarse a recibir las llaves o pone condiciones para recibirlas"
 rent_after_offer = "yes/no: el alquiler, la multa u otra deuda sigue corriendo después de que el inquilino ofrece las llaves, hasta que el locador las acepte o firme algo"
@@ -1734,7 +1734,7 @@ do_en = "Moving out is not enough: get a signed and dated receipt for the keys. 
 es = "Desalojo sin juez"
 en = "Eviction without a judge"
 says = "que el locador pueda entrar, tomar el inmueble, cambiar la cerradura, sacar las cosas o cortar los servicios por su cuenta, sin un juez"
-cues = ["cerradura", "tomar posesi[oó]n", "retirar (los|sus) (bienes|efectos|muebles|pertenencias)", "sin (necesidad de )?(orden|intervenci[oó]n|tr[aá]mite|juicio|autorizaci[oó]n)( judicial| previo)?", "por la fuerza", "cortar (el|los|la)", "ingresar", "abandon"]
+cues = ["cerradura", "tomar posesi[oó]n", "retirar (los|sus) (bienes|efectos|muebles|pertenencias)", "sin (necesidad de )?(orden|intervenci[oó]n|tr[aá]mite|juicio|autorizaci[oó]n)( judicial| previo)?", "por la fuerza", "cortar (el|los|la)", "ingresar", "abandon", "\\b(entrar|ingresar|acceder|ingreso)\\b", "por (s[ií] mism|su cuenta|su propia)", "cort(e|ar) (de|del|los|el|la) (servicio|suministro|luz|gas|agua|energ)"]
 [self_help.reads]
 takes_it_back = "yes/no: el locador recupera el inmueble, cambia la cerradura, saca las cosas o corta servicios sin un juez (no es solo una visita)"
 only_if_abandoned = "yes/no: puede hacerlo solamente si el inquilino abandonó el inmueble"
@@ -1773,7 +1773,7 @@ why_en = "A visit with notice and at a reasonable time can be agreed."
 es = "Desalojo rápido pactado"
 en = "Agreed fast eviction"
 says = "que se acuerde un desalojo judicial inmediato o abreviado, y con qué garantía (caución juratoria o real)"
-cues = ["desocupaci[oó]n inmediata", "684 bis", "cauci[oó]n juratoria", "desalojo (inmediato|anticipado|abreviado|express)", "lanzamiento"]
+cues = ["desocupaci[oó]n inmediata", "684 bis", "cauci[oó]n juratoria", "desalojo (inmediato|anticipado|abreviado|express)", "lanzamiento", "sentencia de desalojo", "desocup\\w+.{0,60}d[ií]as", "desalojo.{0,80}d[ií]as", "cauci[oó]n"]
 [fast_eviction.reads]
 only_an_oath = "yes/no: alcanza con una caución juratoria (una promesa), o no se pide ninguna garantía real"
 execution_days = "number: en cuántos días se ejecuta la sentencia o el lanzamiento"
@@ -1836,7 +1836,7 @@ do_en = "If you are sued, find a lawyer that same day."
 es = "Convenio de desocupación"
 en = "Agreement to vacate"
 says = "que el inquilino firme por adelantado un acuerdo aparte para irse en una fecha, o para que lo desalojen sin juicio con solo presentarlo"
-cues = ["convenio de desocupaci", "homologa", "acuerdo de desocupaci"]
+cues = ["convenio de desocupaci", "homologa", "acuerdo de desocupaci", "(convenio|acuerdo) de (desalojo|entrega|restituci)", "sin (necesidad de )?juicio de desalojo"]
 [[vacating_deal.rule]]
 ruling = "disputed"
 gives_up = "judge"
@@ -1850,7 +1850,7 @@ do_en = "Do not sign it on the same day as the contract, or with the date left b
 es = "Juicio en otra ciudad"
 en = "Lawsuits in another city"
 says = "que los juicios se hagan en los tribunales de otra ciudad, o que se renuncie al juez que corresponde"
-cues = ["jurisdicci[oó]n", "competencia", "tribunales (ordinarios|de|nacionales)", "fuero"]
+cues = ["jurisdicci[oó]n", "competencia", "tribunales (ordinarios|de|nacionales)", "fuero", "tribunales", "juzgados?", "\\bjueces\\b"]
 [[far_court.rule]]
 ruling = "stands"
 gives_up = "judge"
@@ -1864,7 +1864,7 @@ do_en = "Before signing, ask for the courts of the place where the home is. If y
 es = "Avisos por correo electrónico"
 en = "Notices by e-mail"
 says = "que los avisos y reclamos por correo electrónico, WhatsApp u otro medio digital sean válidos"
-cues = ["correo electr[oó]nico", "e-?mail", "whatsapp", "domicilio electr[oó]nico", "medios? (digital|electr)"]
+cues = ["correo electr[oó]nico", "e-?mail", "whatsapp", "domicilio electr[oó]nico", "medios? (digital|electr)", "\\bcorreo", "casilla", "mensaje", "aplicaci[oó]n"]
 [[electronic_address.rule]]
 to = "27.551"
 ruling = "stands"
@@ -1906,7 +1906,7 @@ do_en = "Check that address every day: since 15 December 2026 the demand for pay
 es = "El garante después del contrato"
 en = "The guarantor after the contract"
 says = "hasta cuándo responde el garante o fiador: si sigue obligado en renovaciones o prórrogas, o hasta que se devuelva el inmueble"
-cues = ["(fiador|garante|fianza|codeudor).*(pr[oó]rroga|renovaci|hasta la (efectiva )?(restituci|entrega|devoluci)|subsist|aun vencido)", "(pr[oó]rroga|renovaci).*(fiador|garante|fianza)"]
+cues = ["(fiador|garante|fianza|codeudor).*(pr[oó]rroga|renovaci|hasta la (efectiva )?(restituci|entrega|devoluci)|subsist|aun vencido)", "(pr[oó]rroga|renovaci).*(fiador|garante|fianza)", "(fiador|garante|fianza|codeudor|avalista).{0,250}(contin[uú]a|contin[uú]e|m[aá]s all[aá]|posterior|vencid|sucesiv)"]
 [guarantor_extension.reads]
 renewals_too = "yes/no: el garante sigue obligado en renovaciones, prórrogas o contratos nuevos sin volver a firmar"
 [[guarantor_extension.rule]]
@@ -1943,7 +1943,7 @@ do_en = "Whoever signs as guarantor must know they can be charged for all of it,
 es = "Garante sin tope"
 en = "Guarantor with no cap"
 says = "que el garante o fiador responda por cualquier deuda, presente o futura, sin decir hasta qué monto"
-cues = ["(fiador|garante|fianza|codeudor).{0,200}(sin l[ií]mite|cualquier (deuda|obligaci|suma)|todas? (la|las|los) (deuda|obligaci|sumas)|ilimitad)"]
+cues = ["(fiador|garante|fianza|codeudor).{0,200}(sin l[ií]mite|cualquier (deuda|obligaci|suma)|todas? (la|las|los) (deuda|obligaci|sumas)|ilimitad)", "(fiador|garante|fianza|codeudor|avalista).{0,250}(sin (l[ií]mite|tope|limitaci)|cualquier (concepto|causa|suma)|toda (deuda|obligaci|suma)|todos los importes|futur)"]
 [[guarantor_no_limit.rule]]
 ruling = "disputed"
 units = ["1578.1", "1577.1"]
@@ -1958,7 +1958,7 @@ do_en = "Before signing, ask for the contract to say the most you answer for."
 es = "Renuncia a reclamar"
 en = "Giving up claims"
 says = "que el inquilino renuncie en general a reclamar, a pedir daños, a defenderse o a ir a la justicia, o que tenga que probar él todo"
-cues = ["renuncia", "sin derecho a (reclam|indemniz)", "nada (podr[aá]|tendr[aá]) (reclamar|que reclamar)", "carga de la prueba", "exime", "exoner", "deslinda"]
+cues = ["renuncia", "sin derecho a (reclam|indemniz)", "nada (podr[aá]|tendr[aá]) (reclamar|que reclamar)", "carga de la prueba", "exime", "exoner", "deslinda", "no (responder[aá]|ser[aá] responsable|se responsabiliza|asum)", "renunci", "liber(a|ando|ar) (de|al|a la)", "inapelable", "sin (derecho|acci[oó]n) "]
 [gives_up_claims.reads]
 defences = "yes/no: renuncia a contestar, a defenderse o a oponer defensas en un juicio"
 appeal = "yes/no: renuncia solamente a apelar o a recusar al juez"

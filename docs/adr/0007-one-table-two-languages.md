@@ -8,9 +8,9 @@ The exam measures the rules in Python. The page has to apply them in a browser, 
 
 ## Decision
 
-The table is written once. The build parses each condition into a small tree and puts it in `book.json`; the page only walks trees. The build also writes 4,710 cases with the answers of Python: every kind, date and landlord, and whether the text was already written, with values on both sides of each limit. The page has to give the same ruling, the same rule and the same cap in all of them.
+The table is written once. The build parses each condition into a small tree and puts it in `book.json`; the page only walks trees. The build also writes 8,412 cases with the answers of Python: every kind, date and landlord, and whether the text was already written, with values on both sides of each limit. The page has to give the same ruling, the same rule and the same cap in all of them.
 
-A short copy of the law, the 148 articles that a rental touches, is committed. A test compares it with the official pages when they are there.
+A short copy of the law, the 166 articles that a rental touches, is committed. A test compares it with the official pages when they are there.
 
 ## Alternatives
 

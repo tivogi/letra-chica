@@ -4,9 +4,11 @@
     python -m juicio.evaluate exam       every system answers every clause on every date. Once
     python -m juicio.evaluate hostile    clauses that give orders to the model
     python -m juicio.evaluate trials     the contracts of the page
+    python -m juicio.evaluate second     the second exam, with other clauses. Once
     python -m juicio.evaluate report     numbers and tables. No model needed
 
-Add --model to use another one: `exam --model qwen2.5:14b-instruct`. Every answer is kept, so a run
+Add --model to use another one: `exam --model qwen2.5:14b-instruct`. Add --processor to leave the
+graphics card alone. Every answer is kept, so a run
 that was cut goes on from where it was.
 """
 
@@ -24,7 +26,8 @@ from juicio.debate.single import Opinion, alone, once, several
 from juicio.debate.words import STYLES, Case
 from juicio.exam import DAYS, EXAM, read, term_years, write
 from juicio.law import ROOT
-from juicio.model import CACHE, NAME, Model
+from juicio.model import CACHE, NAME, PROCESSOR, Model
+from juicio.reader import ahead
 from juicio.reader import read as read_clause
 from juicio.rules import Point, judge
 from juicio.search import ways
@@ -212,8 +215,7 @@ def project(model: Model, row: dict) -> dict[str, dict]:
             "written": 0 if i else reading.written,
         }
     points = [{"kind": p.kind, "words": p.evidence, **p.values} for p in reading.points]
-    said = {"picked": list(reading.picked), "heard": reading.heard}
-    return {"answers": out, "points": points, "said": said}
+    return {"answers": out, "points": points, "said": said_by(reading)}
 
 
 # --- the stages ----------------------------------------------------------------------------------
@@ -334,10 +336,31 @@ def trials(model: Model) -> None:
     path.write_text(json.dumps(done, indent=1, ensure_ascii=False) + "\n", "utf8", newline="\n")
 
 
+def second(model: Model) -> None:
+    """The exam of the version that people use. It needs the questions only: the key comes later."""
+    rows = read("second/exam")
+    ahead(model, [row["clause"] for row in rows])
+    done = every(rows, lambda row: project(model, row), "segundo examen")
+    write("second/heard", [{"id": name} | said.pop("said") for name, said in done.items()])
+    write("second/project", [{"id": name} | said for name, said in done.items()])
+    print(model.name, model.digest())
+
+
+def said_by(reading) -> dict:
+    return {"picked": list(reading.picked), "heard": reading.heard}
+
+
+STAGES = {
+    "choose": choose, "exam": exam, "hostile": hostile, "trials": trials,
+    "second": second,
+}  # fmt: skip
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="juicio.evaluate")
-    parser.add_argument("stage", choices=("choose", "exam", "hostile", "trials", "report"))
+    parser.add_argument("stage", choices=(*STAGES, "report"))
     parser.add_argument("--model", default=NAME)
+    parser.add_argument("--processor", action="store_true")
     options = parser.parse_args()
     if options.stage == "report":
         from juicio import report, score
@@ -345,8 +368,8 @@ def main() -> None:
         score.report()
         report.write()
         return
-    stage = {"choose": choose, "exam": exam, "hostile": hostile, "trials": trials}[options.stage]
-    stage(Model(CACHE / "exam.jsonl", options.model))
+    place = PROCESSOR if options.processor else None
+    STAGES[options.stage](Model(CACHE / "exam.jsonl", options.model, place=place))
 
 
 if __name__ == "__main__":

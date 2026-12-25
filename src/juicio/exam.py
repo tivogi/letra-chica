@@ -1,4 +1,7 @@
-"""The exam: what the examiners said, how much they agree, and the key."""
+"""The two exams: what the examiners said, how much they agree, and the key.
+
+`where` is the folder of the second one, "second/". The first one is at the top.
+"""
 
 import json
 import re
@@ -39,18 +42,18 @@ def kappa(a: list[str], b: list[str]) -> float:
     return (same - luck) / (1 - luck)
 
 
-def agreement() -> dict:
-    first, second = pairs("answers-first"), pairs("answers-second")
+def agreement(where: str = "") -> dict:
+    first, second = pairs(f"{where}answers-first"), pairs(f"{where}answers-second")
     a = [first[k]["verdict"] for k in first]
     b = [second[k]["verdict"] for k in first]
     same = sum(x == y for x, y in zip(a, b, strict=True))
     return {"questions": len(a), "same": same, "kappa": round(kappa(a, b), 3)}
 
 
-def differences() -> None:
+def differences(where: str = "") -> None:
     """What the third examiner reads: the two answers without saying whose is whose."""
-    first, second = pairs("answers-first"), pairs("answers-second")
-    clauses = {row["id"]: row for row in read("exam")}
+    first, second = pairs(f"{where}answers-first"), pairs(f"{where}answers-second")
+    clauses = {row["id"]: row for row in read(f"{where}exam")}
     rows = []
     for (name, day), one in first.items():
         two = second[name, day]
@@ -59,18 +62,18 @@ def differences() -> None:
         # Which one goes first changes from one row to the next.
         answers = [one, two] if len(rows) % 2 else [two, one]
         rows.append(clauses[name] | {"day": day, "answers": answers})
-    write("differences", rows)
+    write(f"{where}differences", rows)
 
 
 VERDICTS = {"void": "void", "disputed": "disputed", "valid": "stands"}
 
 
-def key() -> list[dict]:
+def key(where: str = "") -> list[dict]:
     """What both say, and what the third one decided where they differ."""
-    first, second = pairs("answers-first"), pairs("answers-second")
-    decided = {(row["id"], row["day"]): row for row in read("decisions")}
+    first, second = pairs(f"{where}answers-first"), pairs(f"{where}answers-second")
+    decided = {(row["id"], row["day"]): row for row in read(f"{where}decisions")}
     rows = []
-    for clause in read("exam"):
+    for clause in read(f"{where}exam"):
         answers = {}
         for day in DAYS:
             at = clause["id"], day
@@ -84,7 +87,7 @@ def key() -> list[dict]:
                 "agreed": agree,
             }
         rows.append(clause | {"answers": answers})
-    write("key", rows)
+    write(f"{where}key", rows)
     return rows
 
 

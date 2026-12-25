@@ -4,7 +4,7 @@
 
 ## Context
 
-The project is called El Juicio because it began as a trial: an agent for the tenant, another for the landlord, and a judge. The protocol said, before the exam, that if the debate did not beat the same model asked as many times as its tokens allow, it would decide nothing.
+The project began as a trial, and was called that (El Juicio): an agent for the tenant, another for the landlord, and a judge. The protocol said, before the exam, that if the debate did not beat the same model asked as many times as its tokens allow, it would decide nothing.
 
 | Same model, same law | Right | Tokens per answer |
 |---|---|---|
@@ -19,16 +19,19 @@ Reading the debates shows why. A small model that is told to defend one side oft
 
 ## Decision
 
-The debate stays in the page, closed, with a line that says that it is often wrong. What does not exist is struck out. The page tells its score.
+The debate stays in the page as a hearing that can be watched, and decides nothing. What does not exist in the law is struck out in front of the reader, and the page says when the AI judge disagrees with the written rule. It also tells its score in the exam.
 
 The one that is shown was recorded with `qwen2.5:14b-instruct`. The 7B one that sat the exam attributes the national Code to the Province of Buenos Aires in a third of its arguments. Both are in `trials/`.
 
 ## Alternatives
 
+- **Leave only the ruling of the AI judge:** it is what people expect from an AI project, and it is right half of the time.
 - **Take it out:** cleaner, and it hides the most useful result of the project.
 - **Try longer debates or better instructions:** the exam was used. Another try needs new questions.
 - **A bigger model:** it may well argue better. It was not measured, and nobody here says that debates never work.
 
 ## Consequences
 
-The name of the project tells where it came from, not how it decides. Whoever opens a debate reads things that are not true, next to a warning.
+The name had to go: it promised a trial, and what the project does is read the small print. It is Letra Chica since 25 December 2026. Whoever opens a hearing can read things that are not true, next to a warning.
+
+The hearing can also run live with `python -m juicio.debate.live`, on the processor and with 5 GB of memory. It takes two or three minutes for each clause on a desktop computer from 2019, which is why the public page plays recordings.

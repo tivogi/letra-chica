@@ -119,23 +119,26 @@ def answers_of(system: str, key: list[dict]) -> dict[str, dict]:
     return {row["id"]: row["answers"] for row in read(f"results/{system}")}
 
 
-def again(key: list[dict]) -> dict[str, dict]:
-    """The second look: what the model answered in the exam, with everything corrected since then.
-    `table` keeps the reading of the exam and changes only the rules."""
-    first = {row["id"]: row["points"] for row in read("results/project")}
-    heard = {row["id"]: row for row in read("results/heard")}
-    out: dict[str, dict] = {"table": {}, "table and reading": {}}
-    for row in key:
-        old = [
-            Point(p["kind"], values={k: v for k, v in p.items() if k not in ("kind", "words")})
-            for p in first[row["id"]]
-        ]
-        new = understand(row["clause"], heard[row["id"]]["picked"], heard[row["id"]]["heard"])
-        for name, points in (("table", old), ("table and reading", new)):
-            out[name][row["id"]] = {
-                d: ruled(list(points), date.fromisoformat(day), row) for d, day in DAYS.items()
-            }
-    return out
+# Later looks at the same questions. The first two were made on 24 December 2026 and their answers are
+# kept, because the rules changed afterwards. The last one comes out of the rules of today.
+LOOKS = {
+    "rules": "results/second-look-rules",
+    "arithmetic": "results/second-look-reading",
+    "review": "results/heard",
+}
+
+
+def look(name: str, key: list[dict]) -> dict[str, dict]:
+    rows = {row["id"]: row for row in read(LOOKS[name])}
+    if name == "review":
+        return {row["id"]: said_today(row, rows[row["id"]]) for row in key}
+    return {name: row["answers"] for name, row in rows.items()}
+
+
+def said_today(row: dict, said: dict) -> dict:
+    """What the rules of today say about a clause, with what a model heard in it."""
+    points = list(understand(row["clause"], said["picked"], said["heard"]))
+    return {d: ruled(points, date.fromisoformat(day), row) for d, day in DAYS.items()}
 
 
 def ruled(points: list[Point], day: date, row: dict) -> dict:
@@ -207,10 +210,12 @@ def numbers() -> dict:
         "project_over": {
             s: beaten(key, said["project"], a) for s, a in said.items() if s != "project"
         },
-        "second_look": {
+        "looks": {
             name: measure(key, a) | {"without_told": measure(rest, a)["right"]}
-            for name, a in again(key).items()
+            for name in LOOKS
+            for a in [look(name, key)]
         },
+        "second": second(),
         "debate_over_several": beaten(key, said["debate"], said["several"]),
         "debate_over_searched": beaten(key, said["debate"], said["searched"]),
         "quotes": quotes(key, said["debate"]),
@@ -219,6 +224,38 @@ def numbers() -> dict:
         "chosen_with_practice": saved("choices"),
         "models": saved("results/models"),
     }
+
+
+def second() -> dict:
+    """The other exam, with new clauses, sat by the version of today."""
+    key = read("second/key")
+    said = {
+        s: commonest(key, dated=s == "commonest-dated") for s in ("commonest", "commonest-dated")
+    }
+    said["project"] = {row["id"]: row["answers"] for row in read("second/project")}
+    kinds = Counter(row["answers"][d]["verdict"] for row in key for d in DAYS)
+    return {
+        "clauses": len(key),
+        "questions": len(key) * len(DAYS),
+        "answers": dict(kinds),
+        "examiners": agreement("second/"),
+        "systems": {s: measure(key, a) for s, a in said.items()},
+        "over_the_floor": beaten(key, said["project"], said["commonest-dated"]),
+        "resemble": resemble([*read("exam"), *read("practice")], key),
+    }
+
+
+def resemble(old: list[dict], new: list[dict]) -> int:
+    """How many clauses share half of their words, or more, with one that was already used."""
+
+    def words(row: dict) -> set[str]:
+        return {w for w in re.findall(r"\w+", row["clause"].lower()) if len(w) > 3}
+
+    seen = [words(row) for row in old]
+    return sum(
+        any(len(mine & other) >= 0.5 * min(len(mine), len(other)) for other in seen)
+        for mine in map(words, new)
+    )
 
 
 def report() -> None:

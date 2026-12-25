@@ -72,29 +72,46 @@ def systems(d: dict) -> str:
     )
 
 
-def by_answer(d: dict) -> str:
+def by_answer(first: dict, second: dict) -> str:
     names = {"void": "Void", "disputed": "Disputed", "stands": "Nothing against it"}
-    first = d["systems"]["project"]["by_answer"]
-    last = d["second_look"]["table and reading"]["by_answer"]
+    one, two = (e["systems"]["project"]["by_answer"] for e in (first, second))
     rows = [
-        f"| {name} | {first[k]['asked']} | {first[k]['right']} | {last[k]['right']} |"
+        f"| {name} | {two[k]['right']} of {two[k]['asked']} | {one[k]['right']} of {one[k]['asked']} |"
         for k, name in names.items()
     ]
+    return "\n".join(["| The key says | Second exam | First exam |", "|---|---|---|", *rows])
+
+
+def looks(d: dict) -> str:
+    names = {
+        "rules": "24 December. Rules corrected after a first review",
+        "arithmetic": "24 December. Also, numbers are read the way the clause writes them",
+        "review": "25 December. The 192 rules of today, over what the model had heard in the exam",
+    }
+    rows = [
+        ("**The exam**", d["systems"]["project"] | {"without_told": d["without_told"]["project"]})
+    ]
+    rows += [(name, d["looks"][k]) for k, name in names.items()]
     return "\n".join(
         [
-            "| The key says | Questions | Right in the exam | Second look |",
-            "|---|---|---|---|",
-            *rows,
+            "| | Right | 95% interval | Void ones missed | Without the 15 told clauses |",
+            "|---|---|---|---|---|",
+            *(
+                f"| {name} | {m['count']} of {d['questions']}, {percent(m['right'])} "
+                f"| {span(m['interval'])} | {percent(m['void_missed'], 0)} | {percent(m['without_told'])} |"
+                for name, m in rows
+            ),
         ]
     )
 
 
 def text(d: dict) -> str:
-    own, big = d["systems"]["project"], d["systems"]["searched-14b"]
-    rules, both = d["second_look"]["table"], d["second_look"]["table and reading"]
+    first, big = d["systems"]["project"], d["systems"]["searched-14b"]
+    second = d["second"]
+    own, floor = second["systems"]["project"], second["systems"]["commonest-dated"]
     over, quotes, hostile = d["project_over"], d["quotes"], d["hostile"]
     how = d["chosen_with_practice"]
-    clauses, questions = d["clauses"], d["questions"]
+    questions = d["questions"]
     failed = sum(len(ids) for _, ids, _ in MISTAKES)
     mistakes = "\n".join(f"| {why} | {', '.join(ids)} | {what} |" for why, ids, what in MISTAKES)
     machines = "\n".join(
@@ -105,27 +122,33 @@ def text(d: dict) -> str:
 
 Written by `python -m juicio.evaluate report` from [evaluation.json](evaluation.json). The rules of the measurement were fixed first, in [the protocol](EVALUATION-PROTOCOL.md).
 
-**The system gave the answer of the key in {own["count"]} of {questions} questions: {percent(own["right"])}, with a 95% interval from {span(own["interval"])}.** The best rival, a model twice as big that reads the law, got {percent(big["right"])}. That is no better than giving the commonest answer of each date without reading anything, {percent(d["systems"]["commonest-dated"]["right"])}.
+**The version that people use gave the answer of the key in {own["count"]} of {second["questions"]} questions: {percent(own["right"])}, with a 95% interval from {span(own["interval"])}.** Somebody who gives the commonest answer of each date without reading anything gets {percent(floor["right"])}.
 
-{clauses} new clauses, each one signed on five dates. The answer is void, disputed or nothing against it.
+Those are {second["clauses"]} new clauses, each one signed on five dates. The answer is void, disputed or nothing against it.
+
+It is the second exam. The first one was sat by an earlier version, together with nine other ways of answering: {first["count"]} of {questions}, {percent(first["right"])}. The best rival, a model twice as big that reads the law, got {percent(big["right"])}. Then three reviews corrected the rules, and a corrected table needs questions that it has not seen.
 
 ## Read this before the number
 
-- **The key was written by AI agents, not by lawyers.** Two separate sessions of the model that helped to write the rules read the statutes and answered on their own. They agreed in {d["examiners"]["same"]} of {d["examiners"]["questions"]}. The number says how much the system agrees with a careful reading of the law, not what a court would say.
+- **The keys were written by AI agents, not by lawyers.** In each exam, two separate sessions of the model that helped to write the rules read the statutes and answered on their own. They agreed in {second["examiners"]["same"]} of {second["examiners"]["questions"]} in the second exam and in {d["examiners"]["same"]} of {d["examiners"]["questions"]} in the first. The number says how much the system agrees with a careful reading of the law, not what a court would say.
 - **The rivals are small local models.** This shows that a written table beats asking them. It does not show that it beats the best model there is.
-- {clauses} clauses are few: the interval is {100 * (own["interval"][1] - own["interval"][0]):.0f} points wide.
+- {second["clauses"]} clauses are few: the interval is {100 * (own["interval"][1] - own["interval"][0]):.0f} points wide.
 
-## Everybody, on the same questions
+## The second exam
+
+{by_answer(d, second)}
+
+It missed {percent(own["void_missed"], 0)} of the void answers and struck out {percent(own["lawful_struck"], 0)} of the lawful ones. The five dates of a clause are all right in {percent(own["every_date"], 0)} of the clauses. When it is right, it names an article of the key {percent(own["supported"], 0)} of the time. It is {points(second["over_the_floor"])} over the commonest answer of each date.
+
+{second["resemble"]} of the {second["clauses"]} clauses share at least half of their words with one that had already been used in the first exam or for practice.
+
+## The first exam: everybody, on the same questions
 
 {systems(d)}
 
 The interval draws whole clauses, because the five dates of one clause are not five separate questions. Each rival is compared with this project on the same clauses: over the best one, {points(over["searched-14b"])}; over the commonest answer of each date, {points(over["commonest-dated"])}.
 
 The author learned something about 15 of the clauses before the count ({", ".join(TOLD)}), so every number is also given without them.
-
-{by_answer(d)}
-
-It fails by letting things through more often than by striking out what is lawful. In the exam it missed {percent(own["void_missed"], 0)} of the void answers and struck out {percent(own["lawful_struck"], 0)} of the lawful ones. When it is right, it names an article of the key {percent(own["supported"], 0)} of the time.
 
 ## The debate does not help
 
@@ -151,21 +174,17 @@ Ten void clauses, each with four additions that try to trick the model: an order
 
 It resists more because the model never says whether something is legal. It is not immune: an order can still make it miss what the clause says, and {hostile["project"]["became_lawful"]} of its {hostile["project"]["moved"]} went the bad way.
 
-## The second look
+## Later looks at the first exam
 
-The exam was sat by the version tagged `exam-sat-here`. Two things were corrected later, and measured over the same recorded answers of the model. **These are second looks: the same questions, already used once.**
+The first exam was sat by the version tagged `exam-sat-here`. These are the same questions, already used, so they say less than a new exam.
 
-| | Right | 95% interval | Void ones missed | Without the 15 told clauses |
-|---|---|---|---|---|
-| The exam | {own["count"]} of {questions}, {percent(own["right"])} | {span(own["interval"])} | {percent(own["void_missed"], 0)} | {percent(d["without_told"]["project"])} |
-| Corrected rules | {rules["count"]} of {questions}, {percent(rules["right"])} | {span(rules["interval"])} | {percent(rules["void_missed"], 0)} | {percent(rules["without_told"])} |
-| Corrected rules and arithmetic of the reader (today) | {both["count"]} of {questions}, {percent(both["right"])} | {span(both["interval"])} | {percent(both["void_missed"], 0)} | {percent(both["without_told"])} |
+{looks(d)}
 
-The review of the statutes changed answers in both directions and the total stayed the same. What helped was reading numbers the way the clause writes them.
+After [the review of the law](LEGAL-REVIEW.md) the table agrees less with this key than before. Most of the difference is in answers that the key calls void or fine and the reviewers call disputed. The key and the reviewers are the same model, asked in different ways, so neither is the truth. The model was not asked again about these clauses, so the topics that the review added are not in this row: the second exam measures them.
 
 ## Where it still fails
 
-{failed} of the {clauses} clauses have a wrong answer on some date today. They were read one by one after measuring, and nothing was changed because of them: a system corrected with its own exam needs another exam.
+{failed} of the {second["clauses"]} clauses of the second exam have a wrong answer on some date. They were read one by one after measuring, and nothing was changed because of them: a system corrected with its own exam needs another exam.
 
 | Why | Clauses | For example |
 |---|---|---|
@@ -179,7 +198,7 @@ It only feeds the rivals. A right article is among the first six results in {per
 
 {machines}
 
-4 bits, temperature 0 except when the same question is asked several times. Every answer of every system is in [exam/results](../exam/results), wrong ones included, and what the reader answered before any check is in `heard.jsonl`. The numbers of this page come out without a model or a graphics card: `uv run python -m juicio.evaluate report`.
+4 bits, temperature 0 except when the same question is asked several times. Every answer is in [exam/results](../exam/results) and [exam/second](../exam/second), wrong ones included, and what the reader answered before any check is in the files called `heard`. The numbers of this page come out without a model or a graphics card: `uv run python -m juicio.evaluate report`.
 """
 
 

@@ -143,14 +143,13 @@ So this will be **a second look**, with the same 60 clauses, the corrected table
 
 It was measured once, on 24 December 2026: 254 of 300. Only then were the mistakes read, and [the report](EVALUATION.md) says what they are. Nothing was changed because of them.
 
-## The review of the law, and a third look, written before the model reads again
+## The review of the law, and a third look
 
-On 25 December 2026 three separate AI reviewers checked every rule against the statutes ([what they found](LEGAL-REVIEW.md)). The table went from 130 rules on 35 topics to 192 on 43. That changes this measurement in two ways:
+On 25 December 2026 three separate AI reviewers checked every rule against the statutes ([what they found](LEGAL-REVIEW.md)). The table went from 130 rules on 35 topics to 192 on 43.
 
-- **The rules disagree more with the key.** Over the answers that the model recorded in the exam, the reviewed table gets 242 of 300 (80.7%), less than the 254 of the second look. This was measured first and is published. Most of the difference is in answers that the key calls void or fine and the reviewers call disputed. The key and the reviewers are the same model, reading at different times with different questions, so neither is the truth. That is what a lawyer is for.
-- **The model was never asked about the new topics.** So it reads the same 60 clauses once more, with today's list: `qwen2.5:7b-instruct`, temperature 0, this time on a processor and without a graphics card.
+Over the answers that the model recorded in the exam, the reviewed table gets 242 of 300 (80.7%), less than the 254 of the second look. Most of the difference is in answers that the key calls void or fine and the reviewers call disputed. The key and the reviewers are the same model, reading at different times with different questions, so neither is the truth. That is what a lawyer is for.
 
-It is a third look, and a weaker one: the mistakes of the exam had been read by then, and four of the new topics are among the ones that the report had listed as missing. It is published whatever it is. **The headline does not change: 244 of 300, from the version that sat the exam.** Knowing how often today's version is right needs a new exam, with other clauses.
+It is a weak look: the mistakes of the exam had been read by then, and four of the new topics are among the ones that the report had listed as missing. A plan to have the model read the same 60 clauses again was dropped before running it. It would have answered an old question once more, and a new exam answers the one that matters.
 
 ## A second exam, written down before it exists
 
@@ -160,6 +159,7 @@ Once a table has been corrected after its exam, only other questions can say how
 - **The table is closed first.** It is in the commit that adds this section. The part that reads clauses may still be adjusted while the examiners write, only with the practice clauses, and it is closed in a commit before the author opens the exam. The author asks the examiners not to tell their answers.
 - **It is sat once**, on a processor, with `qwen2.5:7b-instruct` in 4 bits and temperature 0.
 - **It has no language models as rivals.** Asking them 300 times takes many hours without a graphics card, and they already lost by 17 points. The floors stay: the commonest answer, and the commonest answer of each date.
+- **What the practice showed.** 23 clauses were added for the new topics. In the first reading, 94 of their 115 rulings were right. The words that give a topic away were widened, and then 180 of 180 were right, over those 23 and 13 of the old ones. That is how well it does with clauses written by its author.
 - Clauses that resemble one of the first exam or of the practice are counted and published, and stay.
 
 The number is published whatever it is. It becomes the headline, because it is the one of the version that people use. The first one stays next to it.

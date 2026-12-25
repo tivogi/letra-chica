@@ -12,7 +12,7 @@ Out of scope: legal advice, rentals that are not homes, court rulings, the rules
 flowchart TD
   pages[Official pages of InfoLEG] --> history[Each article with its dates]
   history --> units[Numbered units<br/>1196.b, 1222.1…]
-  units --> table[rules.toml<br/>130 rules with dates]
+  units --> table[rules.toml<br/>192 rules with dates]
 
   clause[Clause] --> reader[Local model reads<br/>topic, words, numbers]
   reader --> shown{Is it in<br/>the clause?}
@@ -32,7 +32,7 @@ flowchart TD
   book --> web[Page]
 ```
 
-Everything on the left runs in Python, once. The page is static: it receives the laws, the rules and what was recorded, and works out each ruling in the browser.
+Everything above the file runs in Python, once. The page is static: it receives the laws, the rules and what was recorded, and works out each ruling in the browser. There is one exception, for whoever has the repository: the hearing can also happen live, on their own computer.
 
 ## Parts
 
@@ -43,7 +43,8 @@ Everything on the left runs in Python, once. The page is static: it receives the
 | `rules/` | Decides, with a table that a lawyer can read | Read clauses |
 | `reader.py` | Asks the model what a clause does and checks the answer against the clause | Have an opinion on the law |
 | `search/` | Finds articles for the rivals of the exam and for the two sides | Take part in the ruling |
-| `debate/` | Two sides, a check of their quotes and a judge, with LangGraph | Decide what the page stamps |
+| `debate/graph.py` | The debate that sat the exam: two sides, a check of their quotes and a judge, with LangGraph | Decide what the page stamps |
+| `debate/hearing.py`, `debate/live.py` | The hearing of the page, step by step. Live, it runs on the processor and answers only to the same computer | Leave the machine |
 | `evaluate.py`, `score.py` | Sit the exam and count | Change the key |
 | `page/` | Writes the data of the page, and the cases that both languages must answer the same | |
 | `web/` | Shows it, and judges the form that a visitor fills in | Call a model or a server |
@@ -68,7 +69,7 @@ An article is cut in units that can be cited: `1196.b` is what article 1196 forb
 
 ## The rules
 
-`rules/rules.toml` has 35 things that a rental clause can do. For each one, what to look for in the clause and rules in order; the first one that is true gives the ruling.
+`rules/rules.toml` has 43 things that a rental clause can do. For each one, what to look for in the clause and rules in order; the first one that is true gives the ruling.
 
 ```toml
 [[deposit.rule]]
@@ -86,8 +87,9 @@ why_en = "For a home, the deposit cannot be more than the first month of rent."
 - The last rule of each topic has no condition. It says what the law is when the clause does not say enough, so an unknown value never ends in a ruling by accident.
 - `part` says that only a piece of the clause falls, such as the months over the cap. It changes the stamp, not the ruling.
 - What a value does not say is unknown, and an unknown value makes no rule true.
+- Two facts belong to the whole contract and not to a clause: how long it lasts and whether it is a temporary let. If nobody says how long, it lasts what the law of that day says.
 
-The page has the same evaluator in TypeScript. `web/tests/rulings.json` carries 4,710 cases with the answers of Python, and the two must agree in all of them.
+The page has the same evaluator in TypeScript. `web/tests/rulings.json` carries 8,412 cases with the answers of Python, and the two must agree in all of them.
 
 ## Reading a clause
 
@@ -127,8 +129,9 @@ Asking and checking are apart. `read` asks; `understand` is a plain function tha
 
 ## Known limits
 
-- The table covers what we thought a rental clause can do. Something new falls in "other" and gets no objection. The exam found three such holes: a landlord that answers for no damage, a guarantor for any debt without a limit, and prices or services that one side can change alone.
+- The table covers what we thought a rental clause can do. Something new falls in "other" and gets no objection. The first exam found three such holes, and the review of the law five more. They have rules now. There will be others.
 - The small model sees the topic of a clause better than its details. Most of what the system misses starts there.
-- The rules were written by reading statutes, with an AI model. No lawyer has reviewed them. Two AI reviewers did, and they found mistakes that are now corrected: there may be more.
+- The rules were written by reading statutes, with an AI model. No lawyer has reviewed them. Three AI reviewers found 24 wrong rules in 130 ([the review](LEGAL-REVIEW.md)). They are corrected, and there may be more.
 - The key of the exam comes from two AI agents that agree with each other. They are copies of the model that wrote the rules, so they can also be wrong together.
+- Demands, keys and lawsuits happen after the signing. Law 27.831 most likely reaches older contracts in those matters, and no ruling says so yet. The page warns about it and does not decide it.
 - The page takes the word of whoever fills in the form about who wrote the text and who the landlord is.

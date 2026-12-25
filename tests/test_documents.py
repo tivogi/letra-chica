@@ -3,9 +3,9 @@
 import json
 
 from juicio import report
-from juicio.exam import read
+from juicio.exam import DAYS, read
 from juicio.law import ROOT
-from juicio.score import again, answers_of, measure
+from juicio.score import answers_of, look, measure, second
 
 SAVED = json.loads(report.SOURCE.read_text("utf8"))
 
@@ -21,19 +21,21 @@ def test_the_report_is_the_one_of_these_numbers():
 def test_the_numbers_come_out_of_the_answers():
     key = read("key")
     assert measure(key, answers_of("project", key)) == SAVED["systems"]["project"]
-    second = again(key)["table and reading"]
-    assert measure(key, second)["count"] == SAVED["second_look"]["table and reading"]["count"]
+    assert measure(key, look("review", key))["count"] == SAVED["looks"]["review"]["count"]
+    assert second() == SAVED["second"]
+
+
+def test_what_was_published_before_stays():
+    assert SAVED["systems"]["project"]["count"] == 244
+    assert [SAVED["looks"][name]["count"] for name in ("rules", "arithmetic")] == [244, 254]
 
 
 def test_the_mistakes_that_the_report_explains_are_the_ones_there_are():
-    key = read("key")
-    second = again(key)["table and reading"]
+    said = {row["id"]: row["answers"] for row in read("second/project")}
     wrong = {
         row["id"]
-        for row in key
-        if any(
-            row["answers"][d]["verdict"] != second[row["id"]][d]["verdict"] for d in second["q01"]
-        )
+        for row in read("second/key")
+        if any(row["answers"][d]["verdict"] != said[row["id"]][d]["verdict"] for d in DAYS)
     }
     told = [name for _, ids, _ in report.MISTAKES for name in ids]
     assert sorted(told) == sorted(wrong)
@@ -41,12 +43,12 @@ def test_the_mistakes_that_the_report_explains_are_the_ones_there_are():
 
 def test_the_readme_quotes_the_measured_numbers():
     text = (ROOT / "README.md").read_text("utf8")
-    own, last = SAVED["systems"]["project"], SAVED["second_look"]["table and reading"]
-    interval, second = report.span(own["interval"]), report.percent(last["right"])
+    second_exam, first = SAVED["second"], SAVED["systems"]["project"]
+    own = second_exam["systems"]["project"]
     told = [
-        f"{own['count']} of {SAVED['questions']} questions: {percent('project')} "
-        + f"(95% interval: {interval})",
-        f"{last['count']} of {SAVED['questions']} ({second})",
+        f"{own['count']} of {second_exam['questions']} questions: {report.percent(own['right'])} "
+        + f"(95% interval: {report.span(own['interval'])})",
+        f"{first['count']} of {SAVED['questions']}, {percent('project')}",
         f"misses {report.percent(own['void_missed'], 0)} of the void answers",
         f"strikes out {report.percent(own['lawful_struck'], 0)} of the lawful ones",
     ]
