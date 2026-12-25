@@ -22,9 +22,13 @@ SHELF = [
     "27.551/13", "27.551/14", "24.240/2", "24.240/37", "CPCCN/684 bis",
     "23.928/7", "23.928/10",
 ]  # fmt: skip
-# What a reader of the law found missing after the exam had been written. The rules use it, but the
-# exam and its rivals keep reading the shelf that the examiners had.
-LATER = ["13", "24", "886", "904", "929", "944", "1743", "23.592/1"]
+# What a reader of the law found missing after the first exam had been written. The rules and the second
+# exam use it, but the first one and its rivals keep reading the shelf that its examiners had.
+LATER = [
+    "13", "24", "55", "886", "897", "904", "929", "944", "948", "1021", "1037", "1038", "1060", "1077",
+    "1086", "1091", "1133", "1733", "1743", "2240", "20.266/33", "23.592/1", "27.551/15",
+    "CPCCN/1", "CPCCN/2", "CPCCN/680 quáter",
+]  # fmt: skip
 
 
 SHORT = files("juicio.corpus") / "shelf.jsonl"
@@ -81,10 +85,10 @@ def unit(name: str, day: date, book: dict[str, list[Version]] | None = None) -> 
 
 
 def book_text(book: dict[str, list[Version]] | None = None) -> str:
-    """The whole shelf with its dates, for people."""
+    """The whole shelf with its dates, for people. What the examiners read."""
     book = book or law()
     out = ["# The law by date", ""]
-    for number in shelf(book):
+    for number in (*shelf(book), *LATER):
         out.append(f"## {number}. {next(v.title for v in book[number] if v.text)}\n")
         for v in book[number]:
             until = v.valid_to or "today"

@@ -115,10 +115,17 @@ def quantities(text: str) -> dict[str, set[float]]:
 
 def unit_of(field: str) -> str:
     """What a field counts, from its name."""
-    return next(u for u in ("percent", "days", "months") if u in field)
+    return next((u for u in ("percent", "days", "months") if u in field), "sum")
 
 
 def said_in(value: float, unit: str, text: str) -> bool:
+    if (
+        unit == "sum"
+    ):  # money has no unit next to it: it is enough that the clause writes the number
+        written = {
+            float(n.replace(".", "").replace(",", ".")) for n in re.findall(r"\d[\d.,]*\d|\d", text)
+        }
+        return value in written
     slack = {"months": 0.06, "days": 0.6, "percent": 0.001}[unit]
     return any(abs(value - n) <= slack for n in quantities(text)[unit])
 
@@ -130,7 +137,7 @@ def meant(value: float, unit: str, text: str) -> float | None:
         return value
     if unit == "percent" and said_in(value * 100, unit, text):
         return round(value * 100, 3)
-    written = counted(text)[unit]
+    written = counted(text).get(unit, set())
     return written.pop() if len(written) == 1 else None
 
 

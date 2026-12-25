@@ -60,8 +60,8 @@ def cued(clause: str) -> list[str]:
     return [k.name for k in kinds().values() if any(c.search(clause) for c in k.cues)]
 
 
-def read(model: Model, clause: str) -> Reading:
-    cost = []
+def pick(model: Model, clause: str) -> tuple[list[str], Answer]:
+    """What the clause is about, from the closed list."""
     shape = {
         "type": "object",
         "properties": {
@@ -76,9 +76,22 @@ def read(model: Model, clause: str) -> Reading:
     }
     text = CLAUSE.format(clause=clause)
     answer = model.ask(PICK.format(topics=topics()), text, shape, limit=80)
-    cost.append(answer)
-    picked = list(dict.fromkeys(answer.data["topics"]))
-    heard = {}
+    return list(dict.fromkeys(answer.data["topics"])), answer
+
+
+def ahead(model: Model, clauses: list[str]) -> None:
+    """The questions of `read` for many clauses, in the order that costs least: a server keeps the
+    beginning of a prompt that repeats. The model remembers the answers and `read` finds them there."""
+    picked = {clause: pick(model, clause)[0] for clause in clauses}
+    for name, kind in kinds().items():
+        for clause in clauses:
+            if name in candidates(clause, picked[clause]):
+                look(model, clause, kind)
+
+
+def read(model: Model, clause: str) -> Reading:
+    picked, spent = pick(model, clause)
+    cost, heard = [spent], {}
     for name in candidates(clause, picked):
         heard[name], spent = look(model, clause, kinds()[name])
         cost.append(spent)

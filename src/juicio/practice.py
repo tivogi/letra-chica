@@ -5,16 +5,18 @@ from datetime import date
 
 from juicio.exam import DAYS, read
 from juicio.law import ROOT
-from juicio.model import Model
+from juicio.model import PROCESSOR, Model
+from juicio.reader import ahead
 from juicio.reader import read as read_clause
 from juicio.rules import Point, judge
 
 
 def main() -> None:
-    model = Model(ROOT / "data" / "cache" / "answers.jsonl")
+    model = Model(ROOT / "data" / "cache" / "answers.jsonl", place=PROCESSOR)
     only = set(sys.argv[1:])
     right_kinds = right_all = total = seconds = 0
     rows = [r for r in read("practice") if not only or r["id"] in only]
+    ahead(model, [row["clause"] for row in rows])
     for row in rows:
         reading = read_clause(model, row["clause"])
         seconds += reading.seconds

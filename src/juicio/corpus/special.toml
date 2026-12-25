@@ -69,3 +69,44 @@ title = "Actos discriminatorios"
 versions = [
   { page = "l23592", begins = "ARTICULO 1°.- ", from = 2015-08-01, act = "Ley 23.592, artículo 1" },
 ]
+
+[[article]]
+statute = "27.551"
+number = "15"
+title = "Consignación"
+versions = [
+  { page = "l27551", begins = "Art. 15.- Consignación. ", from = 2020-07-01, to = 2023-12-29, act = "Ley 27.551, artículo 15" },
+]
+ended_by = "Decreto 70/2023, artículo 249"
+
+[[article]]
+statute = "20.266"
+number = "33"
+title = "Matrícula de los corredores"
+versions = [
+  { page = "l20266", begins = "Art. 33. – ", from = 2015-08-01, act = "Ley 20.266, artículo 33 (texto según Ley 25.028)" },
+]
+
+[[article]]
+statute = "CPCCN"
+number = "1"
+title = "Quién juzga"
+versions = [
+  { page = "cpccn", begins = "Art. 1° - ", from = 2015-08-01, act = "Código Procesal Civil y Comercial de la Nación, artículo 1" },
+]
+
+[[article]]
+statute = "CPCCN"
+number = "2"
+title = "Elegir los tribunales"
+versions = [
+  { page = "cpccn", begins = "Art. 2° - ", from = 2015-08-01, act = "Código Procesal Civil y Comercial de la Nación, artículo 2" },
+]
+
+[[article]]
+statute = "CPCCN"
+number = "680 quáter"
+title = "Protección de sujetos vulnerables"
+versions = [
+  { page = "l27831", begins = "Artículo 680 quáter: Protección de sujetos vulnerables. ", from = 2026-12-15, act = "Ley 27.831, artículo 16" },
+]

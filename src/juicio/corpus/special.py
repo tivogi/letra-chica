@@ -49,6 +49,8 @@ def read(page: bytes, begins: str) -> str:
         if NEXT.match(line) or CHAPTER.match(line):
             break
         parts.append(line)
+    while parts[-1].isupper():  # the heading of what comes next
+        parts.pop()
     if NEXT.match(begins):
         parts[0] = parts[0][len(begins) :]
     body = " ".join(parts)

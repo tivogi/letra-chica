@@ -24,7 +24,8 @@ class Rule:
     end: date | None
     condition: when.Condition | None = None
     cap: when.Condition | None = None
-    gives_up: bool = False
+    gives_up: bool | str = False  # "judge": the law itself lets people agree otherwise
+    struck_by: str | None = None  # the paragraph of the consumer law, when it is not the usual one
     part: when.Condition | None = None  # when only a piece of the clause falls
 
     def rules_on(self, day: date) -> bool:
@@ -52,7 +53,7 @@ class Kind:
     rules: tuple[Rule, ...] = field(repr=False)
 
 
-FROM_THE_CASE = {"term_years"}
+FROM_THE_CASE = {"term_years", "temporary"}
 FIELD = re.compile(r"^(number|yes/no|one of: ([\w |]+)): (.+)$")
 RULINGS = {"void", "disputed", "stands"}
 
@@ -110,6 +111,8 @@ def _field(kind: str, text: str, words: dict) -> Field:
 def _rule(kind: str, row: dict, names: set[str]) -> Rule:
     if row["ruling"] not in RULINGS:
         raise BrokenRules(f"{kind}: {row['ruling']!r} is not a ruling")
+    if row.get("gives_up", False) not in (True, False, "judge"):
+        raise BrokenRules(f"{kind}: gives_up cannot be {row['gives_up']!r}")
     if row.get("part") is True:
         row = row | {"part": "1 == 1"}
     conditions = {key: when.parse(row[key], names) for key in ("when", "cap", "part") if key in row}
@@ -123,5 +126,6 @@ def _rule(kind: str, row: dict, names: set[str]) -> Rule:
         condition=conditions.get("when"),
         cap=conditions.get("cap"),
         gives_up=row.get("gives_up", False),
+        struck_by=row.get("struck_by"),
         part=conditions.get("part"),
     )

@@ -13,6 +13,7 @@ from pathlib import Path
 HOST = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 CACHE = Path(os.environ.get("JUICIO_CACHE", Path(__file__).parents[2] / "data" / "cache"))
 NAME = "qwen2.5:7b-instruct"
+PROCESSOR = {"num_gpu": 0, "num_thread": 4}  # leaves the graphics card alone, and two cores free
 WRITING = threading.Lock()  # two models can share a memory
 
 
@@ -31,8 +32,9 @@ class Answer:
 class Model:
     """Remembers what it already answered: the same question is not paid for twice."""
 
-    def __init__(self, memory: Path | None = None, name: str = NAME, host: str = HOST):
-        self.name, self.host, self.memory = name, host, memory
+    def __init__(self, memory: Path | None = None, name: str = NAME, host: str = HOST, place=None):
+        """`place` says where it runs: which processor, how many threads."""
+        self.name, self.host, self.memory, self.place = name, host, memory, place or {}
         self.answers: dict[str, list] = {}
         if memory and memory.exists():
             for line in memory.read_text("utf8").splitlines():
@@ -43,7 +45,7 @@ class Model:
                 self.answers[key] = answer
 
     def ask(
-        self, system: str, user: str, shape: dict, *, limit: int = 300, heat=0.0, seed: int = 7
+        self, system: str, user: str, shape: dict, *, limit=300, heat=0.0, seed=7, place=None
     ) -> Answer:
         body = {
             "model": self.name,
@@ -56,7 +58,7 @@ class Model:
             "keep_alive": "20m",
             "options": {
                 "temperature": heat, "seed": seed, "num_ctx": 6144, "num_predict": limit,
-            },
+            } | (self.place if place is None else place),
         }  # fmt: skip
         key = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:24]
         if key not in self.answers:
