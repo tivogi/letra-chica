@@ -34,4 +34,4 @@ The one that is shown was recorded with `qwen2.5:14b-instruct`. The 7B one that 
 
 The name had to go: it promised a trial, and what the project does is read the small print. It is Letra Chica since 25 December 2026. Whoever opens a hearing can read things that are not true, next to a warning.
 
-The hearing can also run live with `python -m letra_chica.debate.live`, on the processor and with 5 GB of memory. It takes two or three minutes for each clause on a desktop computer from 2019, which is why the public page plays recordings.
+The hearing can also run live with `python -m letra_chica.debate.live`, on the processor and with 5 GB of memory. It takes two to four minutes for each clause on a desktop computer from 2019, which is why the public page plays recordings.
