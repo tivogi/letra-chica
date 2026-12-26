@@ -24,7 +24,7 @@ export function contractSheet(c: Contract, day: string, l: Language): string {
 }
 
 /** Every phrase that does something can be sewn; the one that decides is chosen later. */
-function withMark(k: Clause): string {
+export function withMark(k: Clause): string {
   const cuts = k.points
     .map((p, i) => ({ i, at: k.text.indexOf(p.words!), words: p.words! }))
     .filter((c) => c.at >= 0)
@@ -50,6 +50,13 @@ export function formSheet(own: Values, side: Side, day: string, last: string, l:
   <p class="early" id="early" hidden></p>
   <ol class="clauses form">${items.map((i) => clause(i.id, `${i.head[l]}.`, l, `<p class="text">${blanks(i, own, l)}</p>`, false)).join('')}</ol>`
 }
+
+/** What a person wrote in an item, as a sentence. */
+export const typed = (item: Item, own: Values, l: Language) =>
+  item.says[l].replace(/\{(\w+)\}/g, (_, name: string) => {
+    const value = own[`${item.id}.${name}`]
+    return item.fields[name]!.options?.find((o) => o.value === value)?.[l] ?? String(value).replace('.', l === 'es' ? ',' : '.')
+  })
 
 /** A blank and the full stop after it stay on the same line. */
 const blanks = (item: Item, own: Values, l: Language) =>

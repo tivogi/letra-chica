@@ -334,37 +334,6 @@ wheels = [
 ]
 
 [[package]]
-name = "juicio"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "langgraph" },
-    { name = "numpy" },
-    { name = "psycopg", extra = ["binary"] },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "jsonschema" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "langgraph", specifier = ">=1.3.6" },
-    { name = "numpy", specifier = ">=2.5.5" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.11" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "jsonschema", specifier = ">=4.23" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "ruff", specifier = ">=0.8" },
-]
-
-[[package]]
 name = "langchain-core"
 version = "1.9.6"
 source = { registry = "https://pypi.org/simple" }
@@ -481,6 +450,37 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/5f/e7/069a9e4843f3dc6f0948760a58dfa721d5135a7886e6951daff6d8208460/langsmith-0.18.3.tar.gz", hash = "sha256:6f5508d2a4851191174d67e0093de283352b7320354a8542ca62e44f428fba6c", size = 5350924, upload-time = "2026-12-23T21:50:05.35Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3d/3c/11c945389ba11d23ca0911ba7949e1c5042ad189b535581b40a3cc34c493/langsmith-0.18.3-py3-none-any.whl", hash = "sha256:fd99931696dc588e0272f9fe71d50af503b6da11ad8cb8f1b75f7a3b791149a2", size = 1264318, upload-time = "2026-12-23T21:50:02.27Z" },
+]
+
+[[package]]
+name = "letra-chica"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "langgraph" },
+    { name = "numpy" },
+    { name = "psycopg", extra = ["binary"] },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "jsonschema" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "langgraph", specifier = ">=1.3.6" },
+    { name = "numpy", specifier = ">=2.5.5" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3.11" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "jsonschema", specifier = ">=4.23" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "ruff", specifier = ">=0.8" },
 ]
 
 [[package]]

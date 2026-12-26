@@ -125,11 +125,11 @@ Asking and checking are apart. `read` asks; `understand` is a plain function tha
 - **Rules:** every kind on every date; every ruling has a unit in force that day.
 - **Page data:** up to date with the rules, valid against its schema, every sewn phrase is in its text.
 - **Browser:** the thread touches the words, 125 rulings print their own law, twelve sizes, letters twice as big, two languages, keyboard, a phone, blanks that are empty or impossible, no motion, no data, and no request to anybody else.
-- **Quality:** the exam, with [its protocol](EVALUATION-PROTOCOL.md) and [its result](EVALUATION.md): 81.3% of 300 answers, against 64.0% for the best model that was asked directly. The report is written by a command, and a test compares it with the numbers.
+- **Quality:** two exams, with [their protocol](EVALUATION-PROTOCOL.md) and [their results](EVALUATION.md). The version of today got 73.7% of 300 answers on new clauses. An earlier one got 81.3% on others, against 64.0% for the best model that was asked directly. The report is written by a command, and a test compares it with the numbers.
 
 ## Known limits
 
-- The table covers what we thought a rental clause can do. Something new falls in "other" and gets no objection. The first exam found three such holes, and the review of the law five more. They have rules now. There will be others.
+- The table covers what we thought a rental clause can do. Something new falls in "other" and gets no objection. The first exam found three such holes, and the review of the law five more. They have rules now. The second exam found seven more clauses without a topic, and those do not.
 - The small model sees the topic of a clause better than its details. Most of what the system misses starts there.
 - The rules were written by reading statutes, with an AI model. No lawyer has reviewed them. Three AI reviewers found 24 wrong rules in 130 ([the review](LEGAL-REVIEW.md)). They are corrected, and there may be more.
 - The key of the exam comes from two AI agents that agree with each other. They are copies of the model that wrote the rules, so they can also be wrong together.

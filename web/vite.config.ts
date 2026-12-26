@@ -1,10 +1,13 @@
 import { defineConfig, type Plugin } from 'vite'
 
+// LIVE=1: a build for the computer where the models run, that may also listen to them. Never published.
+const ALSO = process.env.LIVE === '1' ? ' http://localhost:8765' : ''
+
 /** The page only talks to its own files. There is nothing to send anywhere. */
 export const POLICY = [
   "default-src 'none'",
   "script-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${ALSO}`,
   "style-src 'self'",
   "img-src 'self'",
   "font-src 'self'",
@@ -39,7 +42,8 @@ const preview = (): Plugin => ({
 
 export default defineConfig({
   base: './',
-  build: { target: 'es2023', assetsInlineLimit: 0, modulePreload: { polyfill: false } },
+  // DIST: another folder, to build without touching the one that somebody is looking at.
+  build: { target: 'es2023', assetsInlineLimit: 0, modulePreload: { polyfill: false }, outDir: process.env.DIST ?? 'dist', emptyOutDir: true },
   plugins: [policy(), preview()],
   preview: { headers: HEADERS },
 })

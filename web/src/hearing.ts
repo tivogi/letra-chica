@@ -1,42 +1,50 @@
-/** The decision, the law behind it and what each side said. */
-import { act as actName, type Argument, article, type Book, type Clause, type DayName, type Passage, passageOn, sewn } from './book.ts'
-import { copy, dayBefore, fill, longDate, marks, sides } from './copy.ts'
-import { clean } from './html.ts'
-import type { Judged, Language, Mark, Verdict } from './rules.ts'
+/** The law of that day, why the clause got its stamp, and the way to hear both sides. */
+import { act as actName, article, type Book, type Clause, type DayName, type Passage, passageOn, printed, printedOn, sewn } from './book.ts'
+import { copy, dayBefore, fill, longDate, marks } from './copy.ts'
+import { GAP } from './html.ts'
+import type { Judged, Language, Verdict } from './rules.ts'
 import { sign } from './stamp.ts'
+import { opening } from './steps.ts'
 
 export interface Shown {
   book: Book
   l: Language
   day: string
   card: DayName
-  contract: string
   clause: Clause | null
   verdict: Verdict
 }
-
-const markOf = (j: Judged): Mark => (j.ruling === 'void' && j.part ? 'part' : j.ruling)
 
 export function hearing(s: Shown): string {
   const t = copy[s.l]
   const [first, ...rest] = s.verdict.judged
   const [main, ...others] = first.units.map((u) => passageOn(s.book, u, s.day)!)
   const act = first.act[s.l]
+  const mark = printed(s.verdict)
+  // What decides goes in large letters. A reason that goes on, in the size of the rest.
+  const [why, goes] = opening(first.why[s.l], 130)
   return `<h2 class="unseen">${t.hearing}</h2>
   <div class="ruling">
-    <h3><span class="unseen">${t.decision}: ${marks[s.l][s.verdict.mark]}. </span>${first.why[s.l]}</h3>
+    <h3><span class="unseen">${t.decision}: ${marks[s.l][mark]}. </span>${why}</h3>
+    ${goes ? `<p class="goes">${goes}</p>` : ''}
+    <p class="means">${sign(mark)}<span><b>${marks[s.l][mark]}.</b> ${t.means[mark]}</span></p>
     ${act ? `<p class="act"><b>${t.act}.</b> ${act}</p>` : ''}
   </div>
-  ${main ? lawCard(main, first, s, others) : `<div class="slip none"><p>${t.no_text}</p></div>`}
-  ${rest.length ? `<div class="also"><h3>${t.also}</h3><ul>${rest.map((j) => `<li>${sign(markOf(j))}<p><b>${s.book.kinds[j.point.kind]!.title[s.l]}: ${marks[s.l][markOf(j)].toLowerCase()}.</b> ${j.why.es === first.why.es ? t.same : j.why[s.l]}</p></li>`).join('')}</ul></div>` : ''}
-  ${debate(s)}
+  ${main ? lawCard(main, first, s, others) : `<div class="slip none"><p>${mark === 'unchecked' ? t.no_rule : t.no_text}</p></div>`}
+  ${rest.length ? `<div class="also"><h3>${t.also}</h3><ul>${rest.map((j) => `<li>${sign(printedOn(j))}<p><b>${s.book.kinds[j.point.kind]!.title[s.l]}: ${marks[s.l][printedOn(j)].toLowerCase()}.</b> ${j.why.es === first.why.es ? t.same : j.why[s.l]}</p></li>`).join('')}</ul></div>` : ''}
+  ${later(s)}
   <p class="note advice">${t.advice}</p>`
+}
+
+/** The law about evictions and keys looks at the day of the lawsuit, not at the day of signing. */
+function later(s: Shown): string {
+  const start = s.book.laws.find((law) => law.name === '27.831')?.from
+  const touched = start && s.day < start && s.verdict.judged.some((j) => s.book.kinds[j.point.kind]!.rules.some((r) => r.from === start))
+  return touched ? `<p class="note later">${fill(copy[s.l].later, { date: longDate(start, s.l) })}</p>` : ''
 }
 
 /** When there is nothing to judge: a blank is empty, or what it says is not limited by any law. */
 export const quiet = (words: string, l: Language) => `<h2 class="unseen">${copy[l].hearing}</h2><div class="slip none"><p>${words}</p></div>`
-
-const GAP = '<span class="gap">[…]</span> '
 
 function lawCard(p: Passage, judged: Judged, s: Shown, others: Passage[]): string {
   const t = copy[s.l]
@@ -46,7 +54,7 @@ function lawCard(p: Passage, judged: Judged, s: Shown, others: Passage[]): strin
   const [es, more] = cut(p.text.es, words.es)
   const [en, moreEn] = cut(p.text.en, words.en)
   // The text is whole, but it can be one sentence of a longer article.
-  const [before, after] = [/\.([2-9]|\d\d)$/.test(p.unit) ? GAP : '', /[;,]$/.test(more || es) ? ` ${GAP.trim()}` : '']
+  const [before, after] = [/\.([2-9]|\d\d)$/.test(p.unit) ? `${GAP} ` : '', /[;,]$/.test(more || es) ? ` ${GAP}` : '']
   const official = `<blockquote lang="es" cite="${p.url}">${before}<span class="exact">${marked(es, words.es, s.l === 'es')}</span>${more ? '' : after}</blockquote>`
   return `<article class="slip" id="slip">
     <h3>${article(p.unit, s.l)}. ${p.title[s.l]}</h3>
@@ -77,25 +85,3 @@ function list(others: Passage[], main: Passage, l: Language): string {
 }
 
 const marked = (text: string, words: string, here: boolean) => text.replace(words, () => `<b${here ? ' id="cited"' : ''}>${words}</b>`)
-
-function debate(s: Shown): string {
-  const said = s.clause?.said[s.card]
-  if (!said) return ''
-  const t = copy[s.l]
-  const side = (name: Argument['side']) => {
-    const tries = said.arguments.filter((a) => a.side === name)
-    const stands = tries.find((a) => a.reason === 'ok')
-    return `<div class="side"><h4>${sides[s.l][s.contract]![name]}</h4>${tries.map((a) => argument(a, s.l)).join('')}${stands ? '' : `<p>${t.silent}</p>`}</div>`
-  }
-  const model = said.model !== s.verdict.judged[0].ruling ? `<p class="model">${t.model} ${sign(said.model)} ${marks[s.l][said.model].toLowerCase()}.</p>` : ''
-  return `<details class="debate"><summary>${t.debate}</summary><p class="note">${t.debate_note}</p>${side('tenant')}${side('landlord')}${model}</details>`
-}
-
-function argument(a: Argument, l: Language): string {
-  const t = copy[l]
-  const words = clean(l === 'en' && a.english ? a.english : a.argument)
-  const quote = `<q lang="es">${clean(a.quote)}</q>`
-  if (a.reason !== 'ok') return `<p class="rejected"><s>${quote}</s> <strong>${t.rejected[a.reason]}</strong></p>`
-  const name = article(a.unit, l)
-  return `<p class="argument">${words}</p><p class="quote">${t.cites} ${name.charAt(0).toLowerCase()}${name.slice(1)}: ${quote}</p>`
-}

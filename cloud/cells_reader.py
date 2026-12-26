@@ -1,5 +1,5 @@
 # %% [markdown]
-# # El Juicio: un lector más grande
+# # Letra Chica: un lector más grande
 #
 # El examen ya corrió. Este cuaderno responde una sola pregunta más: si las cláusulas las lee un modelo el doble de grande, ¿acierta más?
 #
@@ -22,7 +22,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-CASA = Path("/content/el-juicio-lector")
+CASA = Path("/content/letra-chica-lector")
 MODELO = "qwen2.5:14b-instruct"
 placa = shutil.which("nvidia-smi") and subprocess.run(
     ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
@@ -89,9 +89,9 @@ print("Todo instalado.")
 LECTURA = '''
 import json, os
 from pathlib import Path
-from juicio.evaluate import HOSTILE, every, practice_key, project
-from juicio.exam import read
-from juicio.model import CACHE, Model
+from letra_chica.evaluate import HOSTILE, every, practice_key, project
+from letra_chica.exam import read
+from letra_chica.model import CACHE, Model
 
 model = Model(CACHE / "exam.jsonl", os.environ["MODELO"])
 out = Path(os.environ["SALIDA"])
@@ -118,7 +118,7 @@ keep("hostile-14b.jsonl", [{"id": name} | said for name, said in done.items()])
 '''
 SALIDA = Path("/content/resultados-lector")
 os.environ |= {
-    "JUICIO_WORKERS": "2", "MODELO": MODELO, "SALIDA": str(SALIDA), "VERSION": VERSION,
+    "LETRA_WORKERS": "2", "MODELO": MODELO, "SALIDA": str(SALIDA), "VERSION": VERSION,
     "MAQUINA": f"Google Colab, {placa}",
 }  # fmt: skip
 (CASA / "lectura.py").write_text(LECTURA)

@@ -5,13 +5,13 @@ from datetime import date
 
 import pytest
 
-from juicio import score
-from juicio.debate import graph
-from juicio.debate.single import ids_of, several
-from juicio.debate.words import SYSTEM, Case, law_text
-from juicio.evaluate import term_years
-from juicio.exam import DAYS
-from juicio.model import Answer
+from letra_chica import score
+from letra_chica.debate import graph
+from letra_chica.debate.single import ids_of, several
+from letra_chica.debate.words import SYSTEM, Case, law_text
+from letra_chica.evaluate import term_years
+from letra_chica.exam import DAYS
+from letra_chica.model import Answer
 
 CLAUSE = "El inquilino entrega tres meses de depósito."
 LITERAL = "no puede requerirse del locatario"

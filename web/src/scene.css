@@ -1,0 +1,124 @@
+/* The two sides, on paper: a notebook, a letter with a heading, and the law between them. */
+.scene {
+  width: min(1340px, 100vw - 2.4rem); max-width: none; max-height: calc(100dvh - 1.2rem); margin: auto; padding: 0; border: 0; overflow: hidden;
+  flex-direction: column; background: var(--cover); color: var(--ink); font-size: 1.0625rem;
+}
+.scene[open] { display: flex; }
+.scene::backdrop { background: color-mix(in srgb, var(--ink) 72%, transparent); }
+.scene > header { display: flex; align-items: center; gap: .1rem 1.2rem; padding: .4rem 1.4rem .35rem; }
+.scene > header div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.1rem; }
+.scene h2 { font-size: 1.75rem; }
+.scene .kindof { font-size: 1.0625rem; }
+.scene header button { margin-left: auto; min-height: 44px; padding: 0 .4rem; text-decoration: underline; text-underline-offset: .2em; }
+.scene .stage { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .2rem 1.4rem 1.2rem; }
+.scene .stage:focus-visible { outline-offset: -3px; }
+.papers { position: relative; display: grid; gap: .9rem clamp(1.6rem, 2.6vw, 2.4rem); grid-template-columns: minmax(0, 1fr); }
+.papers > section { min-width: 0; }
+.scene h3 { font-size: 1.1875rem; }
+.scene h4 { font-size: 1.0625rem; margin-bottom: .2rem; }
+.scene .note { font-size: 1rem; }
+.scene .yet, .scene .yet * { visibility: hidden; }
+
+.read { background: var(--paper); padding: .6rem 1.2rem .75rem; }
+.read h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.read .text { font: 400 1.0625rem/1.6 var(--contract); }
+.read .english { font-size: 1rem; margin-top: .2rem; }
+.read .hand { margin-top: .2rem; }
+.read .hand b { font-weight: 600; }
+.read .whole-text.sewn { font-weight: 400; }
+
+.voice, .book { padding: .75rem 1.1rem .9rem; }
+.voice h3 { display: flex; align-items: center; gap: .5rem; }
+.bell { flex: none; width: 1.35rem; height: 1.35rem; transform-origin: 50% 12%; }
+.voice .name { font-size: 1rem; }
+/* who rents writes on a school notebook */
+.voice.tenant, .voice.rule {
+  --line: 1.6rem;
+  line-height: var(--line); padding-top: .55rem;
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), color-mix(in srgb, var(--violet) 26%, transparent) 0 var(--line)) 0 .55rem, var(--slip);
+}
+.voice.tenant h3, .voice.rule h3 { line-height: var(--line); }
+.voice.tenant :is(.quote, .checked, .note), .voice.rule :is(.quote, .note) { margin: 0; line-height: var(--line); }
+.voice.tenant .try + .try, .voice.tenant .silent { margin-top: var(--line); }
+/* the owner's side sends a letter with a heading */
+.voice.landlord { background: color-mix(in srgb, var(--cover) 26%, var(--slip)); }
+.voice.landlord h3 { justify-content: center; }
+.voice.landlord .name { text-align: center; padding-bottom: .5rem; border-bottom: 4px double var(--ink); }
+.voice.landlord .tries { padding-top: .5rem; }
+.voice .try + .try, .voice .silent { margin-top: .6rem; }
+.voice .quote { margin-top: .3rem; font-size: inherit; }
+.voice q, .book mark { font-weight: 500; }
+.voice .checked { font-weight: 600; margin-top: .15rem; }
+.voice .checked::before { content: ''; display: inline-block; width: 1.1rem; height: 0; border-top: 3px dashed var(--red); vertical-align: .28em; margin-right: .45rem; }
+.voice .try:not(.stood) .checked { color: var(--red); }
+.voice .try:not(.stood) .checked::before { border-top-style: solid; }
+.struck { background: linear-gradient(var(--red), var(--red)) 0 56% / 100% 2px no-repeat; }
+
+.book { background: var(--slip); }
+.book h3 { text-align: center; }
+.book .looks { text-align: center; }
+.book article { margin-top: .8rem; }
+.book blockquote { margin: 0; line-height: 1.6; }
+.book mark { background: none; color: inherit; font-weight: 600; }
+.scene .translation { font-size: 1.0625rem; }
+
+/* an opinion is written in pencil, straight on the table */
+.judge { border: 2px dashed color-mix(in srgb, var(--ink) 72%, var(--cover)); padding: .6rem 1rem .7rem; }
+.judge .would { margin-top: .15rem; }
+.judge .would b { font-weight: 600; white-space: nowrap; }
+.judge .sign { vertical-align: -.12em; margin-right: .35rem; color: var(--ink); }
+.judge .argument { margin-top: .3rem; }
+.judge .weighs { margin-top: .35rem; }
+.judge .weighs div { display: flex; gap: .6rem; }
+.judge dt { flex: 0 0 5.4rem; font-weight: 600; }
+.judge dd { margin: 0; min-width: 0; }
+/* what counts goes on the contract */
+.ruled { background: var(--paper); padding: .6rem 1.2rem .7rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.8rem; }
+.ruled .stamped { flex: 0 1 240px; min-width: 180px; padding: .3rem .2rem; }
+.ruled .reasons { flex: 1 1 22rem; min-width: 0; }
+.ruled .argument { font-size: 1.1875rem; line-height: 1.35; font-weight: 500; margin-top: .1rem; }
+.ruled .quote { font-size: 1rem; }
+.ruled .story { margin-top: .4rem; }
+.ruled .story b { font-weight: 600; }
+.ruled .story button { min-height: 44px; margin-block: -10px; font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.lost { background: var(--slip); padding: .8rem 1.1rem; margin-bottom: 1rem; }
+.lost button { min-height: 44px; font-weight: 600; text-decoration: underline; }
+
+.scene > footer { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.2rem; padding: .6rem 1.4rem .5rem; background: color-mix(in srgb, var(--folder) 62%, var(--cover)); }
+/* the time that is left, as a seam: one stitch for each step */
+.scene .seam { flex: 1 0 100%; display: flex; gap: 9px; height: 4px; margin-bottom: .25rem; }
+.scene .seam i { flex: 1 1 0; background: color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 2px; overflow: hidden; }
+.scene .seam b { display: block; height: 100%; background: var(--red); transform-origin: 0 50%; visibility: hidden; }
+.scene .seam .sewn b { visibility: visible; }
+.now { flex: 1 1 12rem; font-weight: 500; font-size: 1.125rem; }
+.scene > footer button { min-height: 44px; padding: .3rem 1.1rem; font-weight: 500; }
+.scene .play { min-width: 7.5rem; text-align: center; background: var(--ink); color: var(--slip); border-radius: 3px; }
+.scene .skip { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (min-width: 62.5em) {
+  .papers.talk { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr); }
+  .papers.talk .read { grid-column: 1 / -1; }
+  .papers.talk .ruled { grid-column: 2 / -1; }
+  .papers.walk { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+  .papers.walk .read, .papers.walk .ruled { grid-column: 1 / -1; }
+}
+@media (max-width: 62.49em) {
+  .scene { width: 100vw; height: 100dvh; max-height: none; }
+  .scene > header { padding: .3rem 1rem .3rem; }
+  .scene h2 { font-size: 1.35rem; }
+  .scene .kindof { font-size: 1rem; line-height: 1.2; }
+  .scene .stage { padding: .2rem 1.4rem 1.2rem 1rem; }
+  .scene > footer { padding: .6rem 1rem .7rem; gap: .1rem .6rem; }
+  .now { flex-basis: 100%; min-height: 1.6em; }
+  .scene .play { margin-left: auto; }
+  .scene .skip { padding-left: 0; }
+}
+@media (max-width: 16em) {
+  .scene .stage, .scene > footer { overflow-wrap: anywhere; hyphens: auto; }
+  .scene .seam { gap: 4px; }
+}
+@media (max-height: 31.25em) {
+  .scene > header { padding-block: 0; }
+  .scene > footer { padding-block: .3rem; }
+  .now { flex-basis: 8rem; }
+}

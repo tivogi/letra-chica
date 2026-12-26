@@ -74,7 +74,7 @@ def cell(kind: str, text: str, n: int, metadata: dict) -> dict:
 def main() -> None:
     only_reads = sys.argv[1:] == ["reader"]
     version, cells_from = (SAT, "cells_reader.py") if only_reads else ("HEAD", "cells.py")
-    out = ROOT / "cloud" / ("el-juicio-lector.ipynb" if only_reads else "el-juicio-colab.ipynb")
+    out = ROOT / "cloud" / ("letra-chica-lector.ipynb" if only_reads else "letra-chica-colab.ipynb")
     packed = package(version)
     text = base64.b64encode(packed).decode()
     lines = "\n".join(text[i : i + 2000] for i in range(0, len(text), 2000))

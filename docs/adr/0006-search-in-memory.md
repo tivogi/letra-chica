@@ -23,4 +23,4 @@ The same questions were asked to Postgres with pgvector, with 2,737 versions of 
 
 ## Consequences
 
-The exam runs with Python and a model, nothing else. `search/store.py` and `compose.yaml` stay: they are the version for a corpus that does not fit in a hand. `python -m juicio.search.compare` repeats the check.
+The exam runs with Python and a model, nothing else. `search/store.py` and `compose.yaml` stay: they are the version for a corpus that does not fit in a hand. `python -m letra_chica.search.compare` repeats the check.

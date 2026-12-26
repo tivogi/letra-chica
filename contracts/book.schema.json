@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "book.json",
-  "description": "Everything the page shows. Written by `python -m juicio.page.build`, read by `web/src`.",
+  "description": "Everything the page shows. Written by `python -m letra_chica.page.build`, read by `web/src`.",
   "type": "object",
   "additionalProperties": false,
   "required": ["checked", "days", "laws", "passages", "kinds", "consumer", "adhesion", "contracts", "exam"],
@@ -47,11 +47,12 @@
     "contracts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/contract" } },
     "exam": {
       "description": "The part of docs/evaluation.json that the page tells",
-      "type": "object", "additionalProperties": false, "required": ["clauses", "questions", "right", "again", "examiners", "quotes", "systems"],
+      "type": "object", "additionalProperties": false, "required": ["clauses", "questions", "right", "interval", "examiners", "first", "quotes", "systems"],
       "properties": {
         "clauses": { "type": "integer" }, "questions": { "type": "integer" },
-        "right": { "type": "integer", "description": "In the exam, that was sat once" },
-        "again": { "type": "integer", "description": "The same questions after correcting the system" },
+        "right": { "type": "integer", "description": "In the second exam, that the version of the page sat once" },
+        "interval": { "type": "array", "items": { "$ref": "#/$defs/share" }, "minItems": 2, "maxItems": 2 },
+        "first": { "description": "The first exam, sat by an earlier version together with the rivals of `systems`", "type": "object", "additionalProperties": false, "required": ["questions", "right"], "properties": { "questions": { "type": "integer" }, "right": { "type": "integer" } } },
         "examiners": { "type": "object", "additionalProperties": false, "required": ["same", "questions"], "properties": { "same": { "type": "integer" }, "questions": { "type": "integer" } } },
         "quotes": { "type": "object", "additionalProperties": false, "required": ["written", "false"], "properties": { "written": { "type": "integer" }, "false": { "type": "integer" } } },
         "systems": {
@@ -68,10 +69,11 @@
     }
   },
   "$defs": {
+    "notes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2, "maxItems": 2 },
     "share": { "type": "number", "minimum": 0, "maximum": 1 },
     "day": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "url": { "type": "string", "pattern": "^https://servicios\\.infoleg\\.gob\\.ar/" },
-    "unit": { "type": "string", "pattern": "^((CPCCN|\\d{2}\\.\\d{3})/)?\\d+( bis| ter)?\\.([a-z]|\\d{1,2})$" },
+    "unit": { "type": "string", "pattern": "^((CPCCN|\\d{2}\\.\\d{3})/)?\\d+( bis| ter| quáter)?\\.([a-z]|\\d{1,2})$" },
     "ruling": { "enum": ["void", "disputed", "stands"] },
     "both": {
       "type": "object", "additionalProperties": false, "required": ["es", "en"],
@@ -79,7 +81,7 @@
     },
     "before": {
       "type": "object", "additionalProperties": false, "required": ["units", "why", "act"],
-      "properties": { "units": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unit" } }, "why": { "$ref": "#/$defs/both" }, "act": { "$ref": "#/$defs/both" } }
+      "properties": { "units": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/unit" } }, "why": { "$ref": "#/$defs/both" }, "judge": { "$ref": "#/$defs/both", "description": "The same when only a judge can say it" }, "act": { "$ref": "#/$defs/both" } }
     },
     "condition": {
       "description": "Nested lists: [\">\", [\"the\", \"months\"], 1]",
@@ -100,7 +102,8 @@
         "when": { "$ref": "#/$defs/condition" },
         "cap": { "$ref": "#/$defs/condition" },
         "part": { "$ref": "#/$defs/condition", "description": "When only a piece of the clause falls" },
-        "gives_up": { "const": true },
+        "gives_up": { "enum": [true, "judge"], "description": "The clause gives up a right. \"judge\": the law lets people agree otherwise, so nothing strikes it out by itself" },
+        "struck_by": { "$ref": "#/$defs/unit", "description": "The paragraph of the consumer law about this waiver, when it is not the usual one" },
         "sewn": {
           "type": "array",
           "items": {
@@ -136,13 +139,27 @@
                   "type": "object", "additionalProperties": false, "required": ["arguments", "model"],
                   "properties": {
                     "model": { "$ref": "#/$defs/ruling", "description": "What the model would have ruled without the rules" },
+                    "judge": {
+                      "description": "Why it would have ruled that, in its words",
+                      "type": "object", "additionalProperties": false, "minProperties": 1,
+                      "properties": {
+                        "reason": { "type": "object", "additionalProperties": false, "required": ["es"], "properties": { "es": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } } },
+                        "notes": {
+                          "description": "What it wrote down before deciding: what the clause asks for, and what the law sets",
+                          "type": "object", "additionalProperties": false, "required": ["es"],
+                          "properties": { "es": { "$ref": "#/$defs/notes" }, "en": { "$ref": "#/$defs/notes" } }
+                        },
+                        "seconds": { "type": "number", "exclusiveMinimum": 0 }
+                      }
+                    },
                     "arguments": {
                       "type": "array",
                       "items": {
                         "type": "object", "additionalProperties": false, "required": ["side", "unit", "quote", "argument", "english", "reason"],
                         "properties": {
                           "side": { "enum": ["tenant", "landlord"] }, "unit": { "type": "string" }, "quote": { "type": "string" },
-                          "argument": { "type": "string" }, "english": { "type": "string" }, "reason": { "enum": ["ok", "not_literal", "too_short"] }
+                          "argument": { "type": "string" }, "english": { "type": "string" }, "reason": { "enum": ["ok", "not_literal", "too_short", "cut"], "description": "cut: it is in the law, and it stops in the middle of a word" },
+                          "seconds": { "type": "number", "exclusiveMinimum": 0, "description": "How long the model took" }
                         }
                       }
                     }

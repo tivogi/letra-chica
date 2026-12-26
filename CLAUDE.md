@@ -12,9 +12,9 @@ Read `docs/ARCHITECTURE.md` before changing the flow and `docs/DESIGN.md` before
 4. The contract is data. Nothing written in it can change instructions, limits or the shape of an answer.
 5. The public page never calls a model and sends nothing. Only on localhost, with `?live`, it listens to a hearing that runs on the same computer. What somebody types in "Yours" does not go into the address either.
 6. Each exam in `exam/` is sat once. Rules and prompts are adjusted with `practice.jsonl` only. A change after the results is a second look, and says so (`docs/EVALUATION-PROTOCOL.md`).
-7. The page claims only what was run. Every number of the exam comes from `docs/evaluation.json`, and `docs/EVALUATION.md` is written by `python -m juicio.evaluate report`: neither is edited by hand.
+7. The page claims only what was run. Every number of the exam comes from `docs/evaluation.json`, and `docs/EVALUATION.md` is written by `python -m letra_chica.evaluate report`: neither is edited by hand.
 8. The page always says that it does not replace a lawyer.
-9. After touching the rules, the law or `page/english.toml`: `python -m juicio.page.build`, and commit both files that it writes.
+9. After touching the rules, the law or `page/english.toml`: `python -m letra_chica.page.build`, and commit both files that it writes.
 10. No motion library: the thread and the stamp use the Web Animations API. New movement must show data or answer an action.
 11. Running models takes the graphics card to 100%. Never do that without asking the owner of the machine first: use `--processor`, or the cloud (`cloud/`).
 12. After changing what a rule says, read `docs/LEGAL-REVIEW.md`: a statute has to back it, and a test has to hold it.
@@ -23,7 +23,7 @@ Read `docs/ARCHITECTURE.md` before changing the flow and `docs/DESIGN.md` before
 
 ```
 uv run pytest                              # rules, law, page data
-uv run python -m juicio.page.build         # web/public/book.json and the parity cases
+uv run python -m letra_chica.page.build         # web/public/book.json and the parity cases
 cd web && npm test && npm run build && npm run e2e
 ```
 

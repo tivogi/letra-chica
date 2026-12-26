@@ -2,10 +2,10 @@
 
 import json
 
-from juicio import report
-from juicio.exam import DAYS, read
-from juicio.law import ROOT
-from juicio.score import answers_of, look, measure, second
+from letra_chica import report
+from letra_chica.exam import DAYS, read
+from letra_chica.law import ROOT
+from letra_chica.score import answers_of, look, measure, second
 
 SAVED = json.loads(report.SOURCE.read_text("utf8"))
 
@@ -15,7 +15,9 @@ def percent(system: str) -> str:
 
 
 def test_the_report_is_the_one_of_these_numbers():
-    assert report.TARGET.read_text("utf8") == report.text(SAVED), "python -m juicio.evaluate report"
+    assert report.TARGET.read_text("utf8") == report.text(SAVED), (
+        "python -m letra_chica.evaluate report"
+    )
 
 
 def test_the_numbers_come_out_of_the_answers():

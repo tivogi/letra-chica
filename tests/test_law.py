@@ -3,9 +3,9 @@ from datetime import date
 
 import pytest
 
-from juicio.corpus.units import units
-from juicio.law import on, unit
-from juicio.quotes import Reason, verify_quote
+from letra_chica.corpus.units import units
+from letra_chica.law import on, unit
+from letra_chica.quotes import Reason, verify_quote
 
 BEFORE, AFTER = date(2023, 12, 28), date(2023, 12, 29)
 DEPOSIT = "por cantidad mayor del importe equivalente al primer mes de alquiler"

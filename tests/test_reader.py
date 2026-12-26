@@ -4,10 +4,10 @@ import json
 
 import pytest
 
-from juicio.model import Answer
-from juicio.numbers import daily_fine, meant, quantities, said_in, unit_of
-from juicio.reader import read, shown_in, understand
-from juicio.rules import kinds
+from letra_chica.model import Answer
+from letra_chica.numbers import daily_fine, meant, quantities, said_in, unit_of
+from letra_chica.reader import read, shown_in, understand
+from letra_chica.rules import kinds
 
 
 @pytest.mark.parametrize(

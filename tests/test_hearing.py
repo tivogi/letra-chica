@@ -8,11 +8,13 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from juicio.debate import hearing
-from juicio.debate.live import serve
-from juicio.exam import DAYS
-from juicio.model import Answer
-from juicio.rules import Point
+from letra_chica.debate import hearing
+from letra_chica.debate.live import serve
+from letra_chica.exam import DAYS
+from letra_chica.law import unit
+from letra_chica.model import Answer
+from letra_chica.quotes import tidy
+from letra_chica.rules import Point
 
 LITERAL = "no puede requerirse del locatario"
 DEPOSIT = [Point("deposit", "tres meses", {"months": 3})]
@@ -59,6 +61,14 @@ def test_a_false_quote_is_struck_out_and_the_side_tries_once_more():
     checks = [(d["side"], d["reason"]) for name, d in steps(model) if name == "check"]
     assert checks == [("tenant", "not_literal"), ("tenant", "ok"), ("landlord", "ok")]
     assert "no están escritas" in model.asked[1][1]
+
+
+def test_a_quote_that_our_own_limit_cuts_is_still_the_law():
+    text = tidy(unit("1196.b", DAY).whole)[0:]
+    cut = text[: hearing.LONGEST]
+    assert cut[-1].isalpha() and text[hearing.LONGEST].isalpha(), "it stops inside a word"
+    got = steps(Paper(says(cut), says(LITERAL), decides("void")))
+    assert [d["reason"] for name, d in got if name == "check"] == ["ok", "ok"]
 
 
 def test_what_was_struck_out_never_reaches_the_judge():

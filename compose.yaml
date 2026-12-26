@@ -3,13 +3,13 @@ services:
   law:
     image: pgvector/pgvector:pg17
     environment:
-      POSTGRES_USER: juicio
-      POSTGRES_PASSWORD: juicio
-      POSTGRES_DB: juicio
+      POSTGRES_USER: letra_chica
+      POSTGRES_PASSWORD: letra_chica
+      POSTGRES_DB: letra_chica
     ports: ["127.0.0.1:5437:5432"]
     volumes: ["law:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U juicio"]
+      test: ["CMD-SHELL", "pg_isready -U letra_chica"]
       interval: 2s
       retries: 30
 volumes:

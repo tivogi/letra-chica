@@ -4,11 +4,11 @@ from datetime import date, timedelta
 
 import pytest
 
-from juicio.law import law, on, unit
-from juicio.rules import Point, judge, kinds
-from juicio.rules.judge import legal_term
-from juicio.rules.table import days
-from juicio.rules.when import BadCondition, parse
+from letra_chica.law import law, on, unit
+from letra_chica.rules import Point, judge, kinds
+from letra_chica.rules.judge import legal_term
+from letra_chica.rules.table import days
+from letra_chica.rules.when import BadCondition, parse
 
 EDGES = sorted(days().values())
 CASE = ("term_years", "business", "adhesion")

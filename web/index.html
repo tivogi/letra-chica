@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>El juicio</title>
-<meta name="description" content="Un contrato de alquiler, una fecha y un sello en cada cláusula, cosido a las palabras de la ley argentina que regía ese día.">
+<title>Letra Chica</title>
+<meta name="description" content="Qué vale y qué no en un contrato de alquiler. Cada cláusula recibe un sello, cosido a las palabras exactas de la ley argentina del día en que se firmó.">
 <meta name="theme-color" content="#d9b45b">
-<meta property="og:title" content="El juicio: would your rental contract hold up?">
-<meta property="og:description" content="Pick a contract and the day it was signed. Each clause gets a stamp, sewn to the exact words of the Argentine law of that day.">
+<meta property="og:title" content="Letra Chica: what’s valid in a rental contract, and what isn’t">
+<meta property="og:description" content="Choose a contract and the day it was signed. Each clause gets a stamp, sewn to the exact words of the Argentine law of that day.">
 <meta property="og:image" content="%SITE%/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -23,12 +23,14 @@
   <mask id="weak-c" maskUnits="userSpaceOnUse" x="-20" y="-20" width="280" height="140"><path d="M-20-20H260V120H-20Z" fill="url(#gc)"/></mask>
 </defs></svg>
 <header class="cover">
-  <h1 data-t="title"></h1>
+  <p class="brand"><span class="mark">Letra <span class="small">Chica</span></span> <span class="gloss" data-t="gloss"></span></p>
   <div class="languages" role="group" aria-label="Idioma / Language">
     <button type="button" lang="es" data-l="es">ES<span class="unseen">pañol</span></button>
     <button type="button" lang="en" data-l="en">EN<span class="unseen">glish</span></button>
   </div>
-  <p data-t="intro"></p>
+  <h1 data-t="title"></h1>
+  <p class="intro" data-t="intro"></p>
+  <button type="button" class="mine" data-contract="yours" data-t="mine"></button>
 </header>
 <main>
   <p id="trouble" role="alert" hidden></p>
@@ -41,10 +43,11 @@
       <p class="unseen" role="status" id="status"></p>
       <section class="hearing" id="hearing"></section>
     </aside>
-    <svg id="thread" aria-hidden="true"></svg>
+    <svg id="thread" class="thread" aria-hidden="true"></svg>
   </div>
   <div class="more" id="more"></div>
 </main>
+<dialog class="scene" id="scene" aria-labelledby="scene-name"></dialog>
 <footer id="foot"></footer>
 <noscript><p class="noscript">Esta página necesita JavaScript para comparar cada cláusula con la ley de su fecha. / This page needs JavaScript to compare each clause with the law of its date.</p></noscript>
 <script type="module" src="/src/main.ts"></script>

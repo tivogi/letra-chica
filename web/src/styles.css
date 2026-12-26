@@ -21,33 +21,42 @@ ol, ul { list-style: none; padding: 0; }
 [hidden] { display: none !important; }
 body[data-state=loading] main, body[data-state=loading] footer, body[data-state=broken] .case { visibility: hidden; }
 .void, .part { color: var(--red); }
-.disputed { color: var(--ink); }
+.disputed, .unchecked { color: var(--ink); }
 .stands { color: var(--violet); }
 
 /* --- cover ------------------------------------------------------------------------------------- */
 .cover {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: .5rem 2rem;
+  gap: .15rem 2rem;
   align-items: start;
   padding: clamp(1rem, 1.9vw, 1.6rem) var(--side) 0;
 }
-h1 { font-size: clamp(1.9rem, 1.35rem + 3vw, 3.75rem); font-weight: 600; line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
-.cover p { grid-column: 1 / -1; max-width: 66ch; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.4; text-wrap: pretty; }
-.languages { display: flex; margin-right: -.7rem; }
+/* the name does what it says: the second word is small print, and the thread marks it */
+.brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; min-height: 44px; }
+.brand .mark { font-weight: 700; font-size: 1.9rem; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; }
+.brand .small { font-size: .62em; font-weight: 600; letter-spacing: .01em; padding-bottom: .22em; background: linear-gradient(90deg, var(--red) 68%, transparent 0) 0 100% / .74em 3px round no-repeat; }
+.brand .gloss { font-size: 1rem; }
+h1 { grid-column: 1 / -1; font-size: clamp(1.8rem, 1.2rem + 2.3vw, 3.1rem); font-weight: 600; line-height: 1.06; letter-spacing: -.012em; text-wrap: balance; }
+.intro { grid-column: 1; margin-top: .35rem; max-width: 78ch; font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.4; text-wrap: pretty; }
+.mine { align-self: end; justify-self: end; min-height: 48px; padding: .55rem 1.3rem; font-weight: 500; background: var(--ink); color: var(--slip); border-radius: 3px; }
+.mine:hover { background: color-mix(in srgb, var(--ink) 86%, var(--cover)); }
+body:not([data-state=ready]) .mine { visibility: hidden; }
+.languages { display: flex; justify-self: end; margin-right: -.7rem; }
 .languages button { min-width: 44px; min-height: 44px; text-align: center; font-weight: 500; }
 .languages [aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .32em; }
 
 /* --- the open file ----------------------------------------------------------------------------- */
 .case { position: relative; padding: 1.25rem var(--side) 0; }
-#thread { z-index: 3; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.thread { z-index: 3; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 
 /* folder tabs: on the left they choose the contract, on the right the law */
 .tabs { display: flex; flex-wrap: wrap; gap: .3rem .3rem; }
 .tabs button, .dates button { background: var(--folder); min-height: 44px; transition: background-color .15s; }
-.tabs button { padding: .5rem clamp(.6rem, .95vw, 1rem) .55rem; font-size: clamp(1rem, 1.25vw, 1.125rem); font-weight: 500; border-radius: 7px 7px 0 0; }
+.tabs button { padding: .5rem clamp(.5rem, .74vw, 1rem) .55rem; font-size: clamp(1rem, 1.16vw, 1.125rem); font-weight: 500; border-radius: 7px 7px 0 0; }
 .tabs .short { display: none; }
 .tabs button:hover { background: color-mix(in srgb, var(--paper) 34%, var(--folder)); }
+.tabs .own:not([aria-pressed=true]) { background: color-mix(in srgb, var(--paper) 55%, var(--cover)); }
 .tabs [aria-pressed=true], .tabs [aria-pressed=true]:hover { background: var(--paper); }
 
 .ask { font-size: 1.0625rem; line-height: 1.25; margin-bottom: .55rem; }
@@ -94,6 +103,14 @@ h1 { font-size: clamp(1.9rem, 1.35rem + 3vw, 3.75rem); font-weight: 600; line-he
 .big { width: clamp(190px, 17vw, 250px); margin: .4rem .3rem 0 auto; }
 .big:empty { display: none; }
 
+/* the first time: three beats, numbered as they are read */
+.beat { display: flex; gap: .6rem; align-items: baseline; color: var(--violet); font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+.beat b { flex: none; min-width: 1.55rem; text-align: center; background: var(--violet); color: var(--slip); font-weight: 600; line-height: 1.55rem; }
+.clause .beat { margin: .1rem 0 .3rem; }
+.end .beat { flex: 1 1 12rem; margin-top: .5rem; }
+.hearing > .beat { order: -1; margin: 0; padding: .9rem clamp(1rem, 1.8vw, 1.6rem) 0; background: var(--slip); }
+.hearing > .beat + .slip { margin-top: -1.15rem; padding-top: .5rem; }
+
 /* the printed form */
 .deed select, .deed input, .form select, .form input {
   font-family: var(--contract); background: color-mix(in srgb, var(--slip) 62%, var(--paper)); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0;
@@ -120,7 +137,7 @@ h1 { font-size: clamp(1.9rem, 1.35rem + 3vw, 3.75rem); font-weight: 600; line-he
 .gap { color: color-mix(in srgb, var(--ink) 78%, transparent); }
 .slip .note { font-size: 1rem; margin: .7rem 0 .15rem; }
 .translation + .note + blockquote { font-size: 1.0625rem; }
-.advice { font-size: 1rem; }
+.advice, .later { font-size: 1rem; max-width: 62ch; }
 .note { color: color-mix(in srgb, var(--ink) 84%, transparent); }
 .slip footer { margin-top: .8rem; font-size: 1rem; line-height: 1.4; }
 .slip footer strong { font-weight: 600; }
@@ -132,41 +149,41 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 .hearing { display: flex; flex-direction: column; gap: 1.15rem; }
 .ruling { max-width: 40rem; }
 .ruling h3 { font-size: clamp(1.35rem, 1.9vw, 1.65rem); line-height: 1.24; font-weight: 500; text-wrap: pretty; }
+.ruling .means { display: flex; gap: .6rem; margin-top: .55rem; }
+.means .sign { margin-top: .28em; }
+.ruling .goes { margin-top: .5rem; text-wrap: pretty; }
 .ruling .act { font-size: 1.125rem; margin-top: .6rem; }
-.ruling b { font-weight: 600; }
 .also h3 { font-size: 1.125rem; margin-bottom: .4rem; }
 .also li { display: flex; gap: .7rem; padding: .2rem 0; }
 .also .sign { margin-top: .35em; }
 .also b { font-weight: 600; }
-.moves { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.1rem; margin-top: .6rem; }
+.moves { display: flex; flex: 1 1 100%; order: 1; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-top: .2rem; }
 .moves button { min-height: 44px; padding: .4rem 1.1rem; font-weight: 500; border-radius: 3px; }
 .moves .next { background: var(--ink); color: var(--slip); }
-.moves .again { padding-inline: 0; font-size: 1rem; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-.moves .again:hover { text-decoration-thickness: 2px; }
+.moves .hear { display: inline-flex; align-items: center; background: var(--slip); box-shadow: inset 0 0 0 2px var(--ink); }
+.moves .hear:hover { background: color-mix(in srgb, var(--cover) 34%, var(--slip)); }
+.moves .bell { width: 1.4rem; height: 1.4rem; margin: 0 -.15rem 0 -.3rem; transform: rotate(-14deg); }
+.moves .bell + .bell { margin: 0 .55rem 0 0; transform: rotate(14deg); }
+.moves .note { flex: 1 1 100%; font-size: 1rem; }
 .moves .next:hover { background: color-mix(in srgb, var(--ink) 86%, var(--cover)); }
-.debate { border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); padding-top: 1rem; }
-.debate .side { margin-top: .9rem; }
-.side h4 { font-size: 1.125rem; margin-bottom: .2rem; }
-.side q { font-family: var(--ui); font-style: normal; }
-.quote, .rejected { font-size: 1.0625rem; margin-top: .25rem; }
-.rejected s { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-.rejected strong { font-weight: 600; }
-.model { margin-top: 1rem; }
-.model .sign { vertical-align: -.12em; }
 
 /* --- the thread -------------------------------------------------------------------------------- */
-#thread path { fill: none; stroke: var(--red); stroke-linecap: round; }
-#thread .stitch { stroke-width: 3; }
-#thread .yarn { stroke-width: 3; stroke-dasharray: 1; }
-#thread .shade { stroke: var(--ink); stroke-opacity: .2; stroke-width: 3; stroke-dasharray: 1; }
-#thread .twist { stroke: var(--slip); stroke-opacity: .5; stroke-width: 1; stroke-dasharray: 3 5; }
-#thread .behind { stroke-opacity: .34; stroke-width: 2.4; stroke-dasharray: 1; stroke-linecap: butt; }
+.thread path { fill: none; stroke: var(--red); stroke-linecap: round; }
+.thread .stitch { stroke-width: 3; }
+.thread .yarn { stroke-width: 3; stroke-dasharray: 1; }
+.thread .shade { stroke: var(--ink); stroke-opacity: .2; stroke-width: 3; stroke-dasharray: 1; }
+.thread .twist { stroke: var(--slip); stroke-opacity: .5; stroke-width: 1; stroke-dasharray: 3 5; }
+.thread .behind { stroke-opacity: .34; stroke-width: 2.4; stroke-dasharray: 1; stroke-linecap: butt; }
 
 /* --- below ------------------------------------------------------------------------------------- */
 .more { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: start; gap: clamp(2.4rem, 5vw, 4.4rem) clamp(2.6rem, 5vw, 5.4rem); padding: clamp(3rem, 7vw, 6rem) var(--side) 0; }
 .more h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); margin-bottom: 1.1rem; }
 .more h3 { font-size: 1.25rem; margin-bottom: .25rem; }
-.exam { grid-column: 1 / -1; }
+.exam, .legend { grid-column: 1 / -1; }
+.exam { scroll-margin-top: 1rem; }
+.legend ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.6rem clamp(1.4rem, 3vw, 2.6rem); }
+.legend .stamp { width: 190px; margin-bottom: .7rem; }
+.legend p { max-width: 34ch; text-wrap: pretty; }
 .how, .limits { padding: clamp(1.3rem, 2.4vw, 2.2rem); }
 .how { position: relative; background: var(--paper); padding-left: clamp(2.6rem, 4.6vw, 4.4rem); }
 .how::before { content: ''; position: absolute; inset: 0 auto 0 clamp(1.6rem, 3vw, 2.9rem); width: 5px; border-inline: 1.5px solid color-mix(in srgb, var(--ink) 38%, transparent); }
@@ -186,6 +203,8 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 .limits { background: var(--slip); }
 .limits li + li { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .exam p { max-width: 72ch; }
+.exam figure { margin-top: 2rem; }
+.exam figcaption { max-width: 72ch; }
 .exam .said { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem clamp(2rem, 5vw, 4.4rem); margin-top: 1.5rem; }
 .exam .said p { text-wrap: pretty; }
 .exam .lead { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.32; margin: 0 0 1.6rem; text-wrap: balance; }
@@ -235,6 +254,8 @@ body > footer p:first-child { font-size: 1.125rem; font-weight: 500; margin-bott
 @media (min-width: 62.5em) and (max-width: 81.24em) {
   .tabs { gap: .2rem; }
   .tabs button { padding-inline: .35rem; font-size: .9375rem; }
+  .tabs .own .long { display: none; }
+  .tabs .own .short { display: inline; }
   .dates { gap: .2rem; }
   .dates button { padding-inline: .45rem .3rem; }
   .when { font-size: .9375rem; }
@@ -263,8 +284,10 @@ body > footer p:first-child { font-size: 1.125rem; font-weight: 500; margin-bott
 @media (max-width: 43.75em) {
   body { font-size: 1.0625rem; }
   .cover { padding: .8rem 1rem 0; gap: .4rem 1rem; }
-  .cover h1 { font-size: 1.7rem; }
-  .cover p { font-size: 1.0625rem; line-height: 1.35; }
+  .cover h1 { font-size: 1.6rem; }
+  .cover .intro { grid-column: 1 / -1; font-size: 1.0625rem; line-height: 1.35; }
+  .brand .mark { font-size: 1.6rem; }
+  .mine { grid-column: 1 / -1; justify-self: start; min-height: 44px; margin-top: .2rem; }
   .case { padding-top: .9rem; }
   .named { display: none; }
   .ask span { display: block; }
@@ -278,6 +301,7 @@ body > footer p:first-child { font-size: 1.125rem; font-weight: 500; margin-bott
   .tabs .long { display: none; }
   .tabs .short { display: inline; }
   .mini { width: 100px; }
+  .seal { width: 58px; margin: 0 0 .3rem .7rem; }
   .row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
   .row .track { grid-column: 1 / -1; grid-row: 2; }
   .axis { grid-template-columns: 1fr; }
@@ -305,7 +329,7 @@ body > footer p:first-child { font-size: 1.125rem; font-weight: 500; margin-bott
 @media (max-width: 62.49em) and (max-height: 31.25em) {
   html { scroll-padding-top: 3.8rem; }
   .cover h1 { font-size: 1.5rem; }
-  .cover p { font-size: 1rem; }
+  .cover .intro { font-size: 1rem; }
   .dates { padding-block: .25rem; }
   .dates button { flex-direction: row; align-items: center; justify-content: center; gap: .5rem; padding-block: .2rem; }
   .named { display: none; }

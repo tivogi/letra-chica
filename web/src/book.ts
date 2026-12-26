@@ -1,5 +1,5 @@
 /** `book.json`, as contracts/book.schema.json describes it. */
-import type { Both, Judged, Language, Point, Rules, Ruling } from './rules.ts'
+import type { Both, Judged, Language, Mark, Point, Rules, Ruling, Verdict } from './rules.ts'
 
 export type DayName = 'A' | 'B' | 'C' | 'D' | 'E'
 export interface Passage {
@@ -19,15 +19,20 @@ export interface Argument {
   quote: string
   argument: string
   english: string
-  reason: 'ok' | 'not_literal' | 'too_short'
+  reason: 'ok' | 'not_literal' | 'too_short' | 'cut'
+  /** How long the model took. */
+  seconds?: number
 }
+/** What the AI judge wrote down before deciding: what the clause asks for, and what the law sets. */
+export type Notes = { es: [string, string]; en?: [string, string] }
 export interface Clause {
   id: string
   head: string
   text: string
   en: string
   points: Point[]
-  said: Record<DayName, { arguments: Argument[]; model: Ruling }>
+  /** `model`: what the AI judge would have put; `judge`: why, and how long it took. */
+  said: Record<DayName, { arguments: Argument[]; model: Ruling; judge?: { reason?: Partial<Both>; notes?: Notes; seconds?: number } }>
 }
 export interface Contract {
   id: string
@@ -50,9 +55,11 @@ export interface Score {
 export interface Exam {
   clauses: number
   questions: number
-  /** Right answers in the exam, and with the same questions after correcting the system. */
+  /** Right answers in the second exam, the one of the version that the page uses. */
   right: number
-  again: number
+  interval: [number, number]
+  /** The first exam: an earlier version against the others. `systems` and `quotes` are from it. */
+  first: { questions: number; right: number }
   examiners: { questions: number; same: number }
   systems: Record<string, Score>
   quotes: { written: number; false: number }
@@ -64,6 +71,20 @@ export interface Book extends Rules {
   passages: Passage[]
   contracts: Contract[]
   exam: Exam
+}
+
+/** The topic of what no rule looks at. */
+const UNKNOWN = 'other'
+/** What is stamped. A clause that no rule looked at is not "allowed": nobody checked it. */
+export type Printed = Mark | 'unchecked'
+export const printedOn = (j: Judged): Printed => (j.point.kind === UNKNOWN ? 'unchecked' : j.ruling === 'void' && j.part ? 'part' : j.ruling)
+export const printed = (v: Verdict): Printed => (v.mark === 'stands' && v.judged[0].point.kind === UNKNOWN ? 'unchecked' : v.mark)
+/** A clause without a topic has one: the unknown. */
+export const pointsOf = (points: Point[]): Point[] => (points.length ? points : [{ kind: UNKNOWN, values: {} }])
+/** If nothing in it falls and a part was not looked at, that part goes first. */
+export function settled(v: Verdict): Verdict {
+  const unknown = v.mark === 'stands' && v.judged.find((j) => j.point.kind === UNKNOWN)
+  return unknown ? { ...v, judged: [unknown, ...v.judged.filter((j) => j !== unknown)] } : v
 }
 
 export const DAY_NAMES: DayName[] = ['A', 'B', 'C', 'D', 'E']

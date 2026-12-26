@@ -1,0 +1,1421 @@
+# The passages of the law that a ruling can print, in English for whoever cannot read Spanish.
+# Unofficial: the text that decides is always the Spanish one.
+#
+# `since`   the law that brought this text (days.toml). When a text changes, the page is not built
+#           until its new translation is here.
+# `sewn`    the words where the thread ends. They have to be in the text, letter by letter.
+# `stitch`  another place for the thread, when a rule is about another part of the same passage.
+
+[titles]
+"Transmisión por causa de muerte" = "Transfer on death"
+"Continuador de la locación" = "Who may continue the rental"
+"Habitación de personas incapaces o con capacidad restringida" = "Homes for people without full legal capacity"
+"Fianza, garantía y periodicidad del pago" = "Deposit, guarantee and how often rent is paid"
+"Locación habitacional" = "Rental of a home"
+"Plazo máximo" = "Maximum length"
+"Plazo mínimo de la locación de inmueble" = "Minimum length of a rental"
+"Plazo de la locación de inmueble" = "Length of a rental"
+"Moneda de pago y actualización" = "Currency and adjustment"
+"Excepciones al plazo mínimo legal" = "Exceptions to the minimum length"
+"Conservar la cosa con aptitud para el uso convenido" = "Keeping the property fit for its use"
+"Pagar mejoras" = "Paying for improvements"
+"Frustración del uso o goce de la cosa" = "When the property cannot be used"
+"Compensación" = "Set-off"
+"Prohibición de variar el destino" = "No change of use"
+"Conservar la cosa en buen estado" = "Keeping the property in good condition"
+"Mantener la cosa en buen estado" = "Maintaining the property"
+"Pagar el canon convenido" = "Paying the agreed rent"
+"Pagar cargas y contribuciones por la actividad" = "Paying charges and taxes"
+"Restituir la cosa" = "Returning the property"
+"Regla" = "General rule on improvements"
+"Cesión" = "Assignment"
+"Sublocación" = "Subletting"
+"Continuación de la locación concluida" = "Staying after the end"
+"Resolución imputable al locatario" = "Termination because of the tenant"
+"Renovación del contrato" = "Renewal"
+"Resolución anticipada" = "Leaving early"
+"Intimación de pago" = "Demand for payment"
+"Intimación de pago y desalojo de viviendas" = "Demand for payment and eviction from homes"
+"Desalojo" = "Eviction"
+"Facultades sobre las mejoras útiles o suntuarias" = "Useful and luxury improvements"
+"Caducidad de la fianza" = "End of the surety"
+"Intervención de uno o de varios corredores" = "One or more estate agents"
+"Excepciones al beneficio de excusión" = "When the surety can be sued first"
+"Beneficio de división" = "Sharing the debt between sureties"
+"Fianza solidaria" = "Joint and several surety"
+"Acción para adquirir la posesión o la tenencia" = "How to obtain possession"
+"Deudas en pesos sin actualización" = "Debts in pesos are not updated"
+"Interpretación" = "Unfair terms"
+"Garantía" = "Guarantee"
+"Ajustes" = "Adjustments"
+"Domicilio especial" = "Address for notices"
+"Concepto" = "Obligations to pay money"
+"Intereses punitorios" = "Penalty interest"
+"Anatocismo" = "Interest on interest"
+"Facultades judiciales" = "Powers of the court over interest"
+"Ejecución" = "Enforcing a penalty"
+"Libertad de contratación" = "Freedom of contract"
+"Efecto vinculante" = "Binding effect"
+"Carácter de las normas legales" = "Nature of the legal rules"
+"Desocupación inmediata" = "Immediate vacating"
+"Renuncia" = "Giving up the law"
+"Caracteres" = "Giving up a right"
+"Dispensa anticipada de la responsabilidad" = "Freeing someone in advance from liability"
+"Actos discriminatorios" = "Acts of discrimination"
+"Personas incapaces de ejercicio" = "People without full legal capacity"
+"Mora del deudor" = "Default"
+"Casos en que procede" = "When a payment can be deposited in court"
+"Exclusión convencional" = "Agreeing not to set debts off"
+"Definición" = "What a standard-form contract is"
+"Cláusulas abusivas" = "Unfair terms in standard forms"
+"1187. Definición" = "What a rental is"
+"Casos en los que se las tiene por no convenidas" = "Cases where they are taken as not agreed"
+"Cláusula resolutoria expresa" = "Agreed grounds to end a contract"
+"Conclusión del contrato de corretaje" = "Making an agency contract"
+"Consignación" = "Depositing the rent with a court"
+"Defensa extrajudicial" = "Defence out of court"
+"Derecho de exigir el recibo" = "The right to a receipt"
+"Determinación del precio" = "Setting the price"
+"Disposición de derechos personalísimos" = "Consent about personal rights"
+"Eficacia temporal" = "From when laws apply"
+"Elegir los tribunales" = "Choosing the courts"
+"Entregar la cosa" = "Handing over the property"
+"Extinción por declaración de una de las partes" = "Ending a contract by the word of one side"
+"Fianza general" = "General guarantee"
+"Imprevisión" = "Unforeseen events"
+"Interpretación de la supresión y de la disminución de la responsabilidad por saneamiento" = "How to read clauses that remove or reduce the answer for defects"
+"Matrícula de los corredores" = "The agents' register"
+"Modalidad" = "How it is given"
+"Obligaciones que pueden ser afianzadas" = "What can be guaranteed"
+"Obligación del deudor" = "What the debtor owes"
+"Principal pagador" = "Principal payer"
+"Principio" = "Principle"
+"Protección de sujetos vulnerables" = "Protection of vulnerable people"
+"Proveedor" = "Supplier"
+"Prueba" = "Proof"
+"Quién juzga" = "Which court decides"
+"Regla general" = "General rule"
+"Resolución imputable al locador" = "Ending it because of the landlord"
+"Responsabilidad por caso fortuito o por imposibilidad de cumplimiento" = "Liability for unforeseeable events or impossibility"
+
+[[passage]]
+unit = "7.1"
+since = "code"
+sewn = "se aplican a las consecuencias de las relaciones y situaciones jurídicas existentes"
+en = "From the day they come into force, laws apply to the consequences of existing legal relations and situations."
+sewn_en = "apply to the consequences of existing legal relations and situations"
+
+[[passage]]
+unit = "13.1"
+since = "code"
+sewn = "Está prohibida la renuncia general de las leyes"
+en = "Giving up the laws in general is forbidden."
+sewn_en = "Giving up the laws in general is forbidden"
+
+[[passage]]
+unit = "24.b"
+since = "code"
+sewn = "la persona que no cuenta con la edad y grado de madurez suficiente"
+en = "The following cannot exercise their rights by themselves: a person who is not old or mature enough, as set out in Section 2 of this Chapter;"
+sewn_en = "a person who is not old or mature enough"
+
+[[passage]]
+unit = "24.c"
+since = "code"
+sewn = "la persona declarada incapaz por sentencia judicial"
+en = "These have no legal capacity to act: a person declared without capacity by a court ruling, as far as that ruling says."
+sewn_en = "a person declared without capacity by a court ruling"
+
+[[passage]]
+unit = "55.2"
+since = "code"
+sewn = "libremente revocable"
+en = "This consent is not presumed, is read narrowly, and can be freely withdrawn."
+sewn_en = "can be freely withdrawn"
+
+[[passage]]
+unit = "75.1"
+since = "code"
+sewn = "pueden elegir un domicilio"
+en = "The parties to a contract may choose an address for the exercise of the rights and duties that come from it."
+sewn_en = "may choose an address"
+
+[[passage]]
+unit = "75.2"
+since = "27.551"
+sewn = "un domicilio electrónico en el que se tengan por eficaces todas las notificaciones"
+en = "They may also set an electronic address where all notices, communications and demands sent to it are taken as valid."
+sewn_en = "an electronic address where all notices"
+
+[[passage]]
+unit = "75.2"
+since = "338/2025"
+sewn = "un domicilio electrónico en el que se tengan por eficaces todas las notificaciones"
+en = "They may, moreover, set an electronic address where all notices, communications and demands sent to it are taken as valid."
+sewn_en = "an electronic address where all notices"
+
+[[passage]]
+unit = "389.3"
+since = "code"
+sewn = "no afecta a las otras disposiciones válidas"
+en = "That one term is void does not affect the other, valid terms, if they can be separated."
+sewn_en = "does not affect the other, valid terms"
+
+[[passage]]
+unit = "765.2"
+since = "code"
+sewn = "puede liberarse dando el equivalente en moneda de curso legal"
+en = "If the act that created the obligation set payment in a currency that is not legal tender in the Republic, the obligation is considered one to give quantities of things, and the debtor may be released by giving the equivalent in legal tender."
+sewn_en = "may be released by giving the equivalent in legal tender"
+
+[[passage]]
+unit = "765.2"
+since = "70/2023"
+sewn = "en la moneda pactada"
+en = "The debtor is only released by handing over the promised amounts in the agreed currency."
+sewn_en = "in the agreed currency"
+
+[[passage]]
+unit = "766.1"
+since = "code"
+sewn = "la cantidad correspondiente de la especie designada"
+en = "The debtor must hand over the matching amount of the kind agreed."
+sewn_en = "the matching amount of the kind agreed"
+
+[[passage]]
+unit = "766.1"
+since = "70/2023"
+sewn = "tanto si la moneda tiene curso legal en la República como si no lo tiene"
+en = "The debtor must hand over the matching amount of the kind agreed, whether that currency is legal tender in the Republic or not."
+sewn_en = "whether that currency is legal tender in the Republic or not"
+
+[[passage]]
+unit = "769.1"
+since = "code"
+sewn = "se rigen por las normas que regulan la cláusula penal"
+en = "Agreed penalty interest is governed by the rules on penalty clauses."
+sewn_en = "is governed by the rules on penalty clauses"
+
+[[passage]]
+unit = "770.a"
+since = "code"
+sewn = "con una periodicidad no inferior a seis meses"
+en = "No interest is owed on interest, except when: an express clause allows interest to be added to the capital no more often than every six months;"
+sewn_en = "no more often than every six months"
+
+[[passage]]
+unit = "771.1"
+since = "code"
+sewn = "Los jueces pueden reducir los intereses"
+en = "Judges may reduce interest when the rate, or the result of adding interest to the capital, exceeds, without reason and out of proportion, the average cost of money for debtors and operations of the same kind in the place where the obligation was made."
+sewn_en = "Judges may reduce interest"
+
+[[passage]]
+unit = "790.1"
+since = "code"
+sewn = "se sujeta a una pena o multa en caso de retardar o de no ejecutar la obligación"
+en = "A penalty clause is one by which a person, to secure that an obligation is met, accepts a penalty or fine if they are late or do not meet it."
+sewn_en = "accepts a penalty or fine if they are late or do not meet it"
+
+[[passage]]
+unit = "794.2"
+since = "code"
+sewn = "Los jueces pueden reducir las penas"
+en = "Judges may reduce penalties when their amount is out of proportion to the seriousness of the fault they punish and, given the value of what was agreed and the other circumstances of the case, takes abusive advantage of the debtor's situation."
+sewn_en = "Judges may reduce penalties"
+
+[[passage]]
+unit = "886.3"
+since = "code"
+sewn = "por el solo transcurso del tiempo fijado"
+en = "A debtor is in default by the mere passing of the time set to meet the obligation."
+sewn_en = "by the mere passing of the time set"
+
+[[passage]]
+unit = "886.4"
+since = "code"
+sewn = "se rehúsa injustificadamente a recibirlo"
+en = "The creditor is in default if the debtor makes an offer of payment as article 867 says and the creditor refuses to receive it without a good reason."
+sewn_en = "refuses to receive it without a good reason"
+
+[[passage]]
+unit = "897.1"
+since = "code"
+sewn = "derecho de obtener la constancia de la liberación correspondiente"
+en = "Meeting an obligation gives the debtor the right to obtain the matching proof of release."
+sewn_en = "the right to obtain the matching proof of release"
+
+[[passage]]
+unit = "904.a"
+since = "code"
+sewn = "el acreedor fue constituido en mora"
+en = "Payment into court is possible when: the creditor was put in default;"
+sewn_en = "the creditor was put in default"
+
+[[passage]]
+unit = "929.1"
+since = "code"
+sewn = "puede ser excluida convencionalmente"
+en = "Set-off can be ruled out by agreement."
+sewn_en = "can be ruled out by agreement"
+
+[[passage]]
+unit = "944.1"
+since = "code"
+sewn = "cuando la renuncia no está prohibida"
+en = "Anyone may give up the rights that the law gives them when giving them up is not forbidden and only affects private interests."
+sewn_en = "when giving them up is not forbidden"
+
+[[passage]]
+unit = "944.2"
+since = "code"
+sewn = "No se admite la renuncia anticipada de las defensas"
+en = "Giving up in advance the defences that could be used in court is not allowed."
+sewn_en = "Giving up in advance the defences"
+
+[[passage]]
+unit = "948.1"
+since = "code"
+sewn = "La voluntad de renunciar no se presume"
+en = "The will to give up a right is not presumed, and the acts from which it could be inferred are read narrowly."
+sewn_en = "The will to give up a right is not presumed"
+
+[[passage]]
+unit = "958.1"
+since = "code"
+sewn = "son libres para celebrar un contrato y determinar su contenido"
+en = "The sides are free to make a contract and to set what it says, within the limits set by the law, public policy, morals and good customs."
+sewn_en = "are free to make a contract and to set what it says"
+
+[[passage]]
+unit = "958.1"
+since = "70/2023"
+sewn = "son libres para celebrar un contrato y determinar su contenido"
+en = "The sides are free to make a contract and to set what it says, within the limits set by the law or public policy."
+sewn_en = "are free to make a contract and to set what it says"
+
+[[passage]]
+unit = "958.2"
+since = "70/2023"
+sewn = "aplicación supletoria a la voluntad de las partes"
+en = "Legal rules always apply only in the absence of the will of the parties expressed in the contract, even if the law does not say so for a given kind of contract, unless the rule is expressly mandatory, and always read narrowly."
+sewn_en = "only in the absence of the will of the parties"
+
+[[passage]]
+unit = "959.2"
+since = "code"
+sewn = "sólo puede ser modificado o extinguido por acuerdo de partes"
+en = "Its content may only be changed or ended by agreement of the parties or in the cases the law provides for."
+sewn_en = "may only be changed or ended by agreement of the parties"
+
+[[passage]]
+unit = "962.1"
+since = "code"
+sewn = "son supletorias de la voluntad de las partes"
+en = "The legal rules on contracts give way to the will of the parties, unless their wording, their content or their context shows that they cannot be set aside."
+sewn_en = "give way to the will of the parties"
+
+[[passage]]
+unit = "984.1"
+since = "code"
+sewn = "sin que el adherente haya participado en su redacción"
+en = "A standard-form contract is one in which one of the parties adheres to general terms set by one side alone, by the other party or by a third person, without having taken part in writing them."
+sewn_en = "without having taken part in writing them"
+
+[[passage]]
+unit = "988.b"
+since = "code"
+sewn = "las que importan renuncia o restricción a los derechos del adherente"
+en = "In the contracts of this section, the following must be taken as not written: those that give up or restrict the rights of the adhering party, or widen rights of the party that set the terms which come from default rules;"
+sewn_en = "those that give up or restrict the rights of the adhering party"
+
+[[passage]]
+unit = "1021.1"
+since = "code"
+sewn = "sólo tiene efecto entre las partes contratantes"
+en = "A contract only has effect between the people who made it; it has none on others, except in the cases that the law sets."
+sewn_en = "only has effect between the people who made it"
+
+[[passage]]
+unit = "1037.1"
+since = "code"
+sewn = "son de interpretación restrictiva"
+en = "Clauses that remove or reduce the answer for defects are read narrowly."
+sewn_en = "are read narrowly"
+
+[[passage]]
+unit = "1038.a"
+since = "code"
+sewn = "conoció, o debió conocer"
+en = "Removing or reducing the answer for defects is taken as not agreed in these cases: if whoever hands the thing over knew, or should have known, of the danger of losing it to a third party or of its defects;"
+sewn_en = "knew, or should have known"
+
+[[passage]]
+unit = "1060.1"
+since = "code"
+sewn = "Como señal o arras pueden entregarse dinero"
+en = "Money or movable things can be handed over as a down payment."
+sewn_en = "can be handed over as a down payment"
+
+[[passage]]
+unit = "1077.1"
+since = "code"
+sewn = "en los casos en que el mismo contrato, o la ley, le atribuyen esa facultad"
+en = "A contract can be ended, wholly or in part, by the statement of one of the sides, in the cases where the contract itself, or the law, gives them that power."
+sewn_en = "in the cases where the contract itself, or the law, gives them that power"
+
+[[passage]]
+unit = "1086.1"
+since = "code"
+sewn = "incumplimientos genéricos o específicos debidamente identificados"
+en = "The sides can expressly agree that the contract ends after breaches, general or specific, that are properly identified."
+sewn_en = "breaches, general or specific, that are properly identified"
+
+[[passage]]
+unit = "1091.1"
+since = "code"
+sewn = "se torna excesivamente onerosa, por una alteración extraordinaria de las circunstancias"
+en = "If, in a contract that is carried out over time, what one side owes becomes excessively costly because of an extraordinary change in the circumstances that existed when it was made, which came later from causes foreign to the sides and to the risk taken by the one affected, that side has the right to raise it out of court, or to ask a judge, as a claim or as a defence, to end the contract wholly or in part, or to adjust it."
+sewn_en = "becomes excessively costly because of an extraordinary change in the circumstances"
+
+[[passage]]
+unit = "1133.2"
+since = "code"
+sewn = "previeron el procedimiento para determinarlo"
+en = "In any other case, there is a valid price if the sides set out the way to work it out."
+sewn_en = "set out the way to work it out"
+
+[[passage]]
+unit = "1187.2"
+since = "code"
+sewn = "se aplica en subsidio lo dispuesto con respecto al consentimiento, precio"
+en = "The rules about consent, price and object of the contract of sale also apply to rentals, where these have none of their own."
+sewn_en = "The rules about consent, price"
+
+[[passage]]
+unit = "1189.b"
+since = "code"
+sewn = "Excepto pacto en contrario"
+en = "Unless agreed otherwise, the rental continues for the agreed time even if the property is sold."
+sewn_en = "Unless agreed otherwise"
+
+[[passage]]
+unit = "1190.1"
+since = "code"
+sewn = "puede ser continuada en las mismas condiciones pactadas"
+en = "If the rented property is a home and the tenant leaves it or dies, the rental may be continued on the same terms, until the end of the contract, by whoever lives there and proves that the tenant openly treated them as family during the year before."
+sewn_en = "may be continued on the same terms"
+
+[[passage]]
+unit = "1190.2"
+since = "code"
+sewn = "prevalece sobre el del heredero"
+en = "The right of the person who continues the rental prevails over that of the tenant's heir."
+sewn_en = "prevails over that of the tenant's heir"
+
+[[passage]]
+unit = "1195.1"
+since = "code"
+sewn = "Es nula la cláusula que impide el ingreso"
+en = "A clause is void if it denies entry to, or excludes from the rented property, whatever its use, a person without legal capacity or with restricted capacity who is under the custody, care or representation of the tenant or subtenant, even if the latter does not live in the property."
+sewn_en = "A clause is void if it denies entry"
+
+[[passage]]
+unit = "1196.1"
+since = "70/2023"
+sewn = "pueden determinar libremente las cantidades"
+en = "The parties may freely decide the amount and currency handed over as surety or deposit, and how it will be returned at the end of the rental."
+sewn_en = "may freely decide the amount"
+
+[[passage]]
+unit = "1196.2"
+since = "70/2023"
+sewn = "pactaran libremente la periodicidad del pago"
+en = "The parties will freely agree how often rent is paid, which may not be more often than once a month."
+sewn_en = "will freely agree how often rent is paid"
+
+[[passage]]
+unit = "1196.a"
+since = "code"
+sewn = "anticipados por períodos mayores a un mes"
+en = "If the property is a home, the tenant may not be required: to pay rent in advance for periods longer than a month;"
+sewn_en = "in advance for periods longer than a month"
+
+[[passage]]
+unit = "1196.a"
+since = "27.551"
+sewn = "anticipados por períodos mayores a un mes"
+en = "If the property is a home, the tenant may not be required: To pay rent in advance for periods longer than a month;"
+sewn_en = "in advance for periods longer than a month"
+
+[[passage]]
+unit = "1196.b"
+since = "code"
+sewn = "un mes de alquiler por cada año de locación contratado"
+en = "If the property is a home, the tenant may not be required: to give deposits or anything similar for more than one month of rent for each year of the contract;"
+sewn_en = "one month of rent for each year of the contract"
+
+[[passage]]
+unit = "1196.b"
+since = "27.551"
+sewn = "mayor del importe equivalente al primer mes de alquiler"
+en = "If the property is a home, the tenant may not be required: To give deposits or anything similar for more than the first month of rent. The deposit will be returned by handing over a sum equal to the rent of the last month, or the proportional part if the deposit was less than one month. It must be returned at the moment the home is handed back. If there is any debt for utilities or service charges of the rental period that had not been billed when the home was handed back, its payment may be agreed using the last bill as a reference, or the landlord may keep an equal sum as a guarantee. In that case, once the tenant pays the remaining bills, they must show the receipts to the landlord, who must return the sum at once;"
+sewn_en = "more than the first month of rent"
+
+[[passage]]
+unit = "1196.c"
+since = "code"
+sewn = "valor llave o equivalentes"
+en = "If the property is a home, the tenant may not be required: to pay key money or anything equivalent."
+sewn_en = "key money or anything equivalent"
+
+[[passage]]
+unit = "1196.c"
+since = "27.551"
+sewn = "valor llave o equivalentes"
+en = "If the property is a home, the tenant may not be required: To pay key money or anything equivalent;"
+sewn_en = "key money or anything equivalent"
+
+[[passage]]
+unit = "1196.d"
+since = "27.551"
+sewn = "pagarés o cualquier otro documento"
+en = "If the property is a home, the tenant may not be required: To sign promissory notes or any other document that is not part of the original contract."
+sewn_en = "promissory notes or any other document"
+
+[[passage]]
+unit = "1197.1"
+since = "code"
+sewn = "no puede exceder de veinte años para el destino habitacional"
+en = "The length of a rental, whatever is rented, may not exceed twenty years for homes and fifty years for other uses."
+sewn_en = "may not exceed twenty years for homes"
+
+[[passage]]
+unit = "1198.1"
+since = "code"
+sewn = "el plazo mínimo legal de dos años"
+en = "The rental of a property, whatever its use, if it does not state a longer fixed term, is considered made for the legal minimum of two years, except in the cases of article 1199. The tenant may waive this term if they already have the property."
+sewn_en = "the legal minimum of two years"
+
+[[passage]]
+unit = "1198.1"
+since = "27.551"
+sewn = "el plazo mínimo legal de tres (3) años"
+en = "The rental of a property, whatever its use, if it does not state a longer fixed term, is considered made for the legal minimum of three (3) years, except in the cases of article 1199. The tenant may waive this term if they already have the property."
+sewn_en = "the legal minimum of three (3) years"
+
+[[passage]]
+unit = "1198.1"
+since = "27.737"
+sewn = "el plazo mínimo legal de tres (3) años"
+en = "The rental of a property, whatever its use, if it does not state a longer fixed term, is considered made for the legal minimum of three (3) years, except in the cases of article 1199."
+sewn_en = "the legal minimum of three (3) years"
+
+[[passage]]
+unit = "1198.1"
+since = "70/2023"
+sewn = "el que las partes hayan establecido"
+en = "The length of a rental, whatever its use, will be the one the parties have set."
+sewn_en = "the one the parties have set"
+
+[[passage]]
+unit = "1198.2"
+since = "70/2023"
+sewn = "será de dos (2) años"
+en = "If no length was set, (i) in temporary rentals the customs of the place where the property is will apply, (ii) in rentals for a permanent home, furnished or not, it will be two (2) years and (iii) for other uses it will be three (3) years."
+sewn_en = "it will be two (2) years"
+
+[[passage]]
+unit = "1199.1"
+since = "code"
+sewn = "una finalidad determinada expresada en el contrato"
+en = "Nor does the legal minimum length apply to contracts made for a particular purpose that is written in the contract and that should normally be met in the shorter time agreed."
+sewn_en = "a particular purpose that is written in the contract"
+
+[[passage]]
+unit = "1199.1"
+since = "70/2023"
+sewn = "en moneda de curso legal o en moneda extranjera"
+en = "Rent may be set in legal tender or in a foreign currency, as the parties freely choose."
+sewn_en = "in legal tender or in a foreign currency"
+
+[[passage]]
+unit = "1199.2"
+since = "70/2023"
+sewn = "en una moneda diferente a la establecida"
+en = "The tenant may not demand that the landlord accept payment in a currency other than the one set in the contract."
+sewn_en = "in a currency other than the one set"
+
+[[passage]]
+unit = "1199.3"
+since = "70/2023"
+sewn = "podrán pactar el ajuste"
+en = "The parties may agree on how rent is adjusted."
+sewn_en = "may agree on how rent is adjusted"
+
+[[passage]]
+unit = "1199.4"
+since = "70/2023"
+sewn = "expresado en la misma moneda"
+en = "Any index agreed by the parties will be valid, public or private, expressed in the same currency in which the rent was agreed."
+sewn_en = "expressed in the same currency"
+
+[[passage]]
+unit = "1199.b"
+since = "code"
+sewn = "supera los tres meses"
+en = "The legal minimum does not apply to rentals of properties, or parts of them, meant as: furnished homes let for tourism, rest or similar purposes. If the contract lasts more than three months, it is presumed not to have been made for those purposes;"
+sewn_en = "lasts more than three months"
+
+[[passage]]
+unit = "1199.b"
+since = "27.551"
+sewn = "supera los tres (3) meses"
+en = "The legal minimum does not apply to rentals of properties, or parts of them, meant as: Furnished homes let for tourism, rest or similar purposes. If the contract, or several in a row, lasts more than three (3) months, it is presumed not to have been made for those purposes;"
+sewn_en = "lasts more than three (3) months"
+
+[[passage]]
+unit = "1199.b"
+since = "27.737"
+sewn = "supera los tres (3) meses"
+en = "The legal minimum does not apply to rentals of properties, or parts of them, meant as: Furnished homes let for tourism, rest or similar purposes, or for any other temporary purpose in the interest of the tenant. If the contract, or several in a row, lasts more than three (3) months, it is presumed, unless proven otherwise, not to have been made for those purposes;"
+sewn_en = "lasts more than three (3) months"
+
+[[passage]]
+unit = "1200.1"
+since = "code"
+sewn = "conforme a lo acordado"
+en = "The landlord must hand over the property as agreed."
+sewn_en = "as agreed"
+
+[[passage]]
+unit = "1200.2"
+since = "code"
+sewn = "excepto los defectos que el locatario conoció o pudo haber conocido"
+en = "When the contract says nothing, they must hand it over in a condition fit for its use, except for the defects that the tenant knew or could have known."
+sewn_en = "except for the defects that the tenant knew or could have known"
+
+[[passage]]
+unit = "1201.1"
+since = "code"
+sewn = "efectuar a su cargo la reparación"
+en = "The landlord must keep the property fit for the agreed use and carry out at their own expense any repair required by a fault in its quality, by the landlord's own fault or that of their staff, by the acts of others or by chance."
+sewn_en = "carry out at their own expense any repair"
+
+[[passage]]
+unit = "1201.1"
+since = "27.551"
+sewn = "efectuar a su cargo la reparación"
+en = "The landlord must keep the property fit for the agreed use and carry out at their own expense any repair required by a fault in its quality or a defect, whatever its cause, if the tenant is not to blame."
+sewn_en = "carry out at their own expense any repair"
+
+[[passage]]
+unit = "1201.2"
+since = "27.551"
+sewn = "el locatario puede realizarla por sí, con cargo al locador"
+en = "If the landlord refuses or does not answer a claim, properly notified, to make an urgent repair, the tenant may do it themselves, at the landlord's expense, once at least twenty-four (24) hours have gone by since the notice was received."
+sewn_en = "the tenant may do it themselves, at the landlord's expense"
+
+[[passage]]
+unit = "1201.2"
+since = "27.737"
+sewn = "el locatario puede realizar por sí, con cargo al locador"
+en = "If the landlord refuses or does not answer a claim, properly notified, to make an urgent repair, the tenant may do it themselves, at the landlord's expense, once at least twenty-four (24) hours have gone by since the notice was received."
+sewn_en = "the tenant may do it themselves, at the landlord's expense"
+
+[[passage]]
+unit = "1201.3"
+since = "27.551"
+sewn = "un plazo que no podrá ser inferior a diez (10) días corridos"
+en = "If the repairs are not urgent, the tenant must demand that the landlord make them within a time that may not be less than ten (10) calendar days from the day the demand is received; after that they may go ahead as the paragraph above says."
+sewn_en = "may not be less than ten (10) calendar days"
+
+[[passage]]
+unit = "1202.1"
+since = "code"
+sewn = "debe pagar las mejoras necesarias"
+en = "The landlord must pay for the necessary improvements made by the tenant, even if this was not agreed, if the contract ends without the tenant's fault, unless it ends because the property was destroyed."
+sewn_en = "must pay for the necessary improvements"
+
+[[passage]]
+unit = "1203.1"
+since = "code"
+sewn = "la cesación del pago del precio"
+en = "If by chance or force majeure the tenant is prevented from using or enjoying the property, or it cannot serve the purpose of the agreement, they may ask to end the contract, or to stop paying rent for the time they cannot use or enjoy it."
+sewn_en = "to stop paying rent"
+
+[[passage]]
+unit = "1203.1"
+since = "27.551"
+sewn = "la cesación del pago del precio"
+en = "If for reasons that are not the tenant's fault the tenant is prevented from using or enjoying the property, or it cannot serve the purpose of the agreement, they may ask to end the contract, or to stop paying rent for the time they cannot use or enjoy it."
+sewn_en = "to stop paying rent"
+
+[[passage]]
+unit = "1204 bis.1"
+since = "27.551"
+sewn = "pueden ser compensados de pleno derecho por el locatario"
+en = "Expenses and credits that this section puts on the landlord may be set off by the tenant against the rent as of right, after giving the landlord formal notice of the details."
+sewn_en = "may be set off by the tenant against the rent as of right"
+
+[[passage]]
+unit = "1205.2"
+since = "code"
+sewn = "No puede variarlo"
+en = "They may not change it even if that does the landlord no harm."
+sewn_en = "may not change it"
+
+[[passage]]
+unit = "1206.3"
+since = "code"
+sewn = "Responde por cualquier deterioro causado a la cosa"
+en = "The tenant answers for any damage caused to the property, even by occasional visitors, but not by the landlord or their staff; the tenant also answers for its destruction by a fire that did not start by chance."
+sewn_en = "answers for any damage caused to the property"
+
+[[passage]]
+unit = "1207.1"
+since = "code"
+sewn = "las mejoras de mero mantenimiento"
+en = "Repairs. If the thing is movable, the tenant pays for its upkeep and for the works of mere maintenance; and only for the latter if it is a building."
+sewn_en = "the works of mere maintenance"
+
+[[passage]]
+unit = "1207.2"
+since = "code"
+sewn = "puede efectuarlas a costa del locador dándole aviso previo"
+en = "If necessary repairs are urgent, the tenant may make them at the landlord's cost after telling them."
+sewn_en = "may make them at the landlord's cost after telling them"
+
+[[passage]]
+unit = "1208.1"
+since = "code"
+sewn = "toda otra prestación de pago periódico asumida"
+en = "What the tenant owes in money is the price of the rental plus every other periodic payment the tenant agreed to take on."
+sewn_en = "every other periodic payment the tenant agreed to take on"
+
+[[passage]]
+unit = "1209.1"
+since = "code"
+sewn = "que se originen en el destino que dé a la cosa locada"
+en = "The tenant bears the taxes and charges that come from the use they give the property."
+sewn_en = "that come from the use they give the property"
+
+[[passage]]
+unit = "1209.2"
+since = "code"
+sewn = "excepto pacto en contrario"
+en = "The tenant does not have to pay the taxes levied on the property, unless agreed otherwise."
+sewn_en = "unless agreed otherwise"
+
+[[passage]]
+unit = "1209.2"
+since = "27.551"
+sewn = "No tiene a su cargo el pago de las que graven la cosa"
+en = "The tenant does not have to pay the taxes levied on the property nor the extraordinary service charges."
+sewn_en = "does not have to pay the taxes levied on the property"
+
+[[passage]]
+unit = "1209.3"
+since = "27.551"
+sewn = "aquellas expensas que deriven de gastos habituales"
+en = "The contract may only put on the tenant those service charges that come from usual expenses, meaning those linked to the normal and permanent services available to the tenant, whether they are called ordinary or extraordinary."
+sewn_en = "those service charges that come from usual expenses"
+
+[[passage]]
+unit = "1210.1"
+since = "code"
+sewn = "en el estado en que la recibió"
+en = "At the end of the contract the tenant must return the property in the condition in which it was received, except for the wear of time and regular use."
+sewn_en = "in the condition in which it was received"
+
+[[passage]]
+unit = "1211.1"
+since = "code"
+sewn = "excepto que esté prohibido en el contrato"
+en = "The tenant may improve the property, unless the contract forbids it, the works alter its substance or form, or its return has already been demanded."
+sewn_en = "unless the contract forbids it"
+
+[[passage]]
+unit = "1211.2"
+since = "code"
+sewn = "si son mejoras necesarias, puede reclamar su valor"
+en = "The tenant has no right to be paid for useful or luxury improvements but, if they are necessary improvements, may claim their value from the landlord."
+sewn_en = "if they are necessary improvements, may claim their value"
+
+[[passage]]
+unit = "1213.1"
+since = "code"
+sewn = "sólo puede ceder su posición contractual en los términos previstos"
+en = "The tenant may only hand over their place in the contract on the terms set by articles 1636 and following."
+sewn_en = "may only hand over their place in the contract on the terms set"
+
+[[passage]]
+unit = "1214.1"
+since = "code"
+sewn = "si no hay pacto en contrario"
+en = "The tenant may sublet part of the property, if nothing else was agreed."
+sewn_en = "if nothing else was agreed"
+
+[[passage]]
+unit = "1218.1"
+since = "code"
+sewn = "la continuación de la locación en los mismos términos contratados"
+en = "If the agreed term ends, or the legal minimum when none was agreed, and the tenant stays in the property, there is no silent renewal but a continuation of the rental on the same terms, until either party ends the contract by formal notice."
+sewn_en = "a continuation of the rental on the same terms"
+
+[[passage]]
+unit = "1219.b"
+since = "code"
+sewn = "su abandono sin dejar quien haga sus veces"
+en = "The landlord may end the contract: for not looking after the property, or for leaving it with nobody in their place;"
+sewn_en = "leaving it with nobody in their place"
+
+[[passage]]
+unit = "1219.c"
+since = "code"
+sewn = "durante dos períodos consecutivos"
+en = "The landlord may terminate the contract: for failure to pay the agreed rent during two periods in a row."
+sewn_en = "during two periods in a row"
+
+[[passage]]
+unit = "1219.d"
+since = "70/2023"
+sewn = "por cualquier causa fijada en el contrato"
+en = "The landlord may terminate the contract: for any cause set in the contract."
+sewn_en = "for any cause set in the contract"
+
+[[passage]]
+unit = "1220.a"
+since = "70/2023"
+sewn = "la obligación de conservar la cosa con aptitud para el uso y goce convenido"
+en = "The tenant may end the contract if the landlord fails in: the duty to keep the property fit for the agreed use, unless the damage was caused directly or indirectly by the tenant;"
+sewn_en = "the duty to keep the property fit for the agreed use"
+
+[[passage]]
+unit = "1221.1"
+since = "70/2023"
+sewn = "en cualquier momento, resolver la contratación"
+en = "The tenant may, at any time, end the contract by paying ten per cent (10%) of the rent still to come, counted from the date of the notice to the end date agreed in the contract."
+sewn_en = "at any time, end the contract"
+
+[[passage]]
+unit = "1221.a"
+since = "code"
+sewn = "puede ser resuelto anticipadamente por el locatario"
+en = "The contract may be ended early by the tenant: if the property is a building and six months of the contract have passed, giving the landlord formal notice. If the tenant leaves in the first year, they must pay the landlord compensation equal to a month and a half of rent at the time of leaving, and one month if they leave after that;"
+sewn_en = "may be ended early by the tenant"
+
+[[passage]]
+unit = "1221.a"
+since = "27.551"
+sewn = "puede ser resuelto anticipadamente por el locatario"
+en = "The contract may be ended early by the tenant: If the property is a building and six (6) months of the contract have passed, giving the landlord formal notice at least one (1) month ahead. If the tenant leaves in the first year, they must pay the landlord compensation equal to one (1) month and a half of rent at the time of leaving, and one (1) month if they leave after that. In rentals of homes, when notice is given three (3) months ahead or more, and at least six (6) months of the contract have passed, no compensation is due."
+sewn_en = "may be ended early by the tenant"
+
+[[passage]]
+unit = "1221.a"
+since = "27.737"
+sewn = "puede ser resuelto anticipadamente por el locatario"
+en = "The contract may be ended early by the tenant: If the property is a building and six (6) months of the contract have passed, giving the landlord formal notice at least one (1) month ahead. If the tenant leaves in the first year, they must pay the landlord compensation equal to a month and a half (1½) of rent at the time of leaving, and one (1) month if they leave after that, using the rent of the month in which the property is handed back. In rentals of homes, when notice is given three (3) months ahead or more, and it takes effect after six (6) months of the contract, no compensation is due;"
+sewn_en = "may be ended early by the tenant"
+
+[[passage]]
+unit = "1221.b"
+since = "code"
+sewn = "el equivalente a dos meses de alquiler"
+en = "The tenant may end the rental early: in the cases of article 1199, paying the landlord the equivalent of two months of rent."
+sewn_en = "the equivalent of two months of rent"
+
+[[passage]]
+unit = "1221.b"
+since = "27.551"
+sewn = "el equivalente a dos (2) meses de alquiler"
+en = "The tenant may end the rental early: in the cases of article 1199, paying the landlord the equivalent of two (2) months of rent."
+sewn_en = "the equivalent of two (2) months of rent"
+
+[[passage]]
+unit = "1221.b"
+since = "27.737"
+sewn = "el equivalente a dos (2) meses de alquiler"
+en = "The tenant may end the rental early: in the cases of article 1199, paying the landlord the equivalent of two (2) months of rent, worked out with the rent of the month in which the property is handed back."
+sewn_en = "the equivalent of two (2) months of rent"
+
+[[passage]]
+unit = "1221 bis.1"
+since = "27.551"
+sewn = "a efectos de acordar la renovación del contrato"
+en = "In rentals of homes, during the last three (3) months, either party may call the other, by formal notice, to agree on the renewal of the contract within no more than fifteen (15) calendar days."
+sewn_en = "to agree on the renewal of the contract"
+
+[[passage]]
+unit = "1221 bis.2"
+since = "27.551"
+sewn = "sin pagar la indemnización correspondiente"
+en = "If the landlord, duly notified, does not answer or refuses to reach an agreement, the tenant may leave early without paying the compensation."
+sewn_en = "without paying the compensation"
+
+[[passage]]
+unit = "1222.1"
+since = "code"
+sewn = "nunca debe ser inferior a diez días corridos"
+en = "If the property is a home, before suing for eviction over unpaid rent the landlord must formally demand the sum owed, giving a period that must never be shorter than ten calendar days from the receipt of the demand, and stating the place of payment."
+sewn_en = "must never be shorter than ten calendar days"
+
+[[passage]]
+unit = "1222.1"
+since = "27.551"
+sewn = "nunca debe ser inferior a diez (10) días corridos"
+en = "If the property is a home, before suing for eviction over unpaid rent, the landlord must formally demand the sum owed, giving a period that must never be shorter than ten (10) calendar days from the receipt of the demand, and specifying the place of payment."
+sewn_en = "must never be shorter than ten (10) calendar days"
+
+[[passage]]
+unit = "1222.1"
+since = "27.831"
+sewn = "no debe ser inferior a diez (10) días corridos"
+en = "If the property is a home, before suing for eviction over unpaid rent the landlord must formally demand the sum owed and grant a period that must not be shorter than ten (10) calendar days from the receipt of the demand, specifying the place of payment."
+sewn_en = "must not be shorter than ten (10) calendar days"
+
+[[passage]]
+unit = "1222.5"
+since = "27.551"
+sewn = "En ningún caso el locador puede negarse a recibir las llaves"
+en = "In no case may the landlord refuse to receive the keys or set conditions for it, without giving up any claim for what the tenant still owes."
+sewn_en = "In no case may the landlord refuse to receive the keys"
+
+[[passage]]
+unit = "1222.5"
+since = "27.831"
+sewn = "En ningún caso el locador puede negarse a recibir las llaves"
+en = "In no case may the landlord refuse to receive the keys or set conditions for receiving them, without giving up any claim for what the tenant still owes."
+sewn_en = "In no case may the landlord refuse to receive the keys"
+
+[[passage]]
+unit = "1222.6"
+since = "27.551"
+sewn = "puede realizar la consignación judicial de las mismas"
+en = "If the landlord refuses or does not answer the tenant's request to take back the key of the property, the tenant may deposit the keys with a court, and the costs and fees are for the landlord."
+sewn_en = "may deposit the keys with a court"
+
+[[passage]]
+unit = "1222.6"
+since = "27.831"
+sewn = "puede realizar la consignación judicial de aquellas"
+en = "If the landlord refuses or does not answer the tenant's request to take back the keys of the property, the tenant may deposit them with a court, in which case the costs and fees are for the landlord."
+sewn_en = "may deposit them with a court"
+
+[[passage]]
+unit = "1222.7"
+since = "27.551"
+sewn = "En ningún caso se adeudarán alquileres"
+en = "In no case will rent or any other added obligation be owed from the day the landlord is properly notified to take back the keys, as long as the tenant makes the court deposit within the ten (10) working days that follow, or from the day the landlord is notified of the court deposit of the key if it was started after that time."
+sewn_en = "In no case will rent or any other added obligation be owed"
+
+[[passage]]
+unit = "1222.7"
+since = "27.831"
+sewn = "En ningún caso se adeudan alquileres"
+en = "In no case is rent or any other added obligation owed from the day the landlord is properly notified to take back the keys, as long as the tenant makes the court deposit within the ten (10) working days that follow that notice, or from the day the landlord is notified of the court deposit of the keys if it was started after that time."
+sewn_en = "In no case is rent or any other added obligation owed"
+
+[[passage]]
+unit = "1223.3"
+since = "code"
+sewn = "no puede ser menor a diez días"
+en = "The period for carrying out an eviction order may not be shorter than ten days."
+sewn_en = "may not be shorter than ten days"
+
+[[passage]]
+unit = "1224.1"
+since = "code"
+sewn = "puede retirar la mejora útil o suntuaria"
+en = "The tenant may remove a useful or luxury improvement at the end of the rental, but not if it was agreed that it would stay, if removing it damages the property, or if separating it brings the tenant no benefit."
+sewn_en = "may remove a useful or luxury improvement"
+
+[[passage]]
+unit = "1225.1"
+since = "code"
+sewn = "cesan automáticamente al vencimiento del plazo"
+en = "Renewal. The duties of the surety end automatically when the term of the rental ends, except the one that comes from not handing the property back on time."
+sewn_en = "end automatically when the term of the rental ends"
+
+[[passage]]
+unit = "1225.2"
+since = "code"
+sewn = "Se exige el consentimiento expreso del fiador"
+en = "The guarantor's express consent is required to be bound in a renewal or extension, express or tacit, once the term of the rental has ended."
+sewn_en = "The guarantor's express consent is required"
+
+[[passage]]
+unit = "1225.3"
+since = "code"
+sewn = "Es nula toda disposición anticipada que extienda la fianza"
+en = "Any provision made in advance that extends the surety of the original rental contract is void, whether simple, joint as co-debtor, or as main payer."
+sewn_en = "Any provision made in advance that extends the surety"
+
+[[passage]]
+unit = "1346.1"
+since = "code"
+sewn = "si el corredor está habilitado para el ejercicio profesional del corretaje"
+en = "Parties. The agency contract is made, if the agent is licensed to work as one, by their taking part in the deal, without an express objection told to the agent when their work begins, or by the work of another agent for the other side."
+sewn_en = "if the agent is licensed to work as one"
+
+[[passage]]
+unit = "1351.1"
+since = "code"
+sewn = "excepto pacto en contrario"
+en = "If only one agent takes part, all the parties owe them a fee, unless agreed otherwise or one of the parties objects under article 1346. The parties are not jointly liable to the agent."
+sewn_en = "unless agreed otherwise"
+
+[[passage]]
+unit = "1351.1"
+since = "27.551"
+sewn = "excepto pacto en contrario"
+en = "If only one agent takes part, all the parties owe them a fee, unless agreed otherwise or one of the parties objects under article 1,346. The parties are not jointly liable to the agent."
+sewn_en = "unless agreed otherwise"
+
+[[passage]]
+unit = "1577.1"
+since = "code"
+sewn = "Puede ser afianzada toda obligación actual o futura"
+en = "Any present or future obligation can be guaranteed, even that of another guarantor."
+sewn_en = "Any present or future obligation can be guaranteed"
+
+[[passage]]
+unit = "1578.1"
+since = "code"
+sewn = "en todos los casos debe precisarse el monto máximo"
+en = "A general guarantee that covers present or future obligations, even undetermined ones, is valid; in every case the maximum amount the guarantor is bound to must be stated."
+sewn_en = "in every case the maximum amount the guarantor is bound to must be stated"
+
+[[passage]]
+unit = "1584.d"
+since = "code"
+sewn = "el fiador ha renunciado al beneficio"
+en = "The surety may not demand that the debtor be sued first if: the surety has given up that benefit."
+sewn_en = "the surety has given up that benefit"
+
+[[passage]]
+unit = "1589.3"
+since = "code"
+sewn = "es renunciable"
+en = "The benefit of sharing the debt can be given up."
+sewn_en = "can be given up"
+
+[[passage]]
+unit = "1590.1"
+since = "code"
+sewn = "cuando así se convenga expresamente"
+en = "The surety is jointly liable with the debtor when this is expressly agreed or when the surety gives up the benefit of having the debtor sued first."
+sewn_en = "when this is expressly agreed"
+
+[[passage]]
+unit = "1591.1"
+since = "code"
+sewn = "es considerado deudor solidario"
+en = "Whoever is bound as principal payer, even under the name of guarantor, is taken as jointly liable, and their obligation follows the rules for joint obligations."
+sewn_en = "is taken as jointly liable"
+
+[[passage]]
+unit = "1733.a"
+since = "code"
+sewn = "si ha asumido el cumplimiento aunque ocurra un caso fortuito"
+en = "Even if an unforeseeable event happens or it becomes impossible to perform, the debtor is liable in these cases: if they undertook to perform even if an unforeseeable event or an impossibility came about;"
+sewn_en = "if they undertook to perform even if an unforeseeable event"
+
+[[passage]]
+unit = "1743.1"
+since = "code"
+sewn = "o son abusivas"
+en = "Clauses that remove or limit the duty to compensate are invalid when they affect rights that cannot be given up, go against good faith, good customs or mandatory laws, or are unfair."
+sewn_en = "or are unfair"
+
+[[passage]]
+unit = "1743.2"
+since = "code"
+sewn = "del daño sufrido por dolo del deudor"
+en = "They are also invalid if they release in advance, wholly or in part, from the harm caused on purpose by the debtor or by the people they answer for."
+sewn_en = "the harm caused on purpose by the debtor"
+
+[[passage]]
+unit = "2239.2"
+since = "code"
+sewn = "no puede tomarla; debe demandarla por las vías legales"
+en = "Whoever only has a right to possess or hold the property may not take it; they must claim it through legal channels."
+sewn_en = "may not take it; they must claim it through legal channels"
+
+[[passage]]
+unit = "2240.1"
+since = "code"
+sewn = "Nadie puede mantener o recuperar la posesión o la tenencia de propia autoridad"
+en = "Nobody may keep or take back possession or tenancy on their own authority, except when they must protect themselves and repel an attack with enough force, in the cases where the help of the courts or the police would come too late."
+sewn_en = "Nobody may keep or take back possession or tenancy on their own authority"
+
+[[passage]]
+unit = "20.266/33.2"
+since = "code"
+sewn = "no tendrán acción para cobrar la remuneración"
+en = "Those who work as agents without meeting these conditions and without the qualifications required will have no claim to charge the pay set in article 37, nor payment of any kind."
+sewn_en = "will have no claim to charge the pay"
+
+[[passage]]
+unit = "23.592/1.1"
+since = "code"
+sewn = "dejar sin efecto el acto discriminatorio"
+en = "Whoever arbitrarily prevents, obstructs, restricts or in any way impairs the full exercise, on equal terms, of the fundamental rights and guarantees recognised in the National Constitution will be bound, at the request of the person harmed, to set aside the discriminatory act or stop it, and to repair the moral and material harm caused."
+sewn_en = "set aside the discriminatory act"
+
+[[passage]]
+unit = "23.592/1.2"
+since = "code"
+sewn = "raza, religión, nacionalidad"
+en = "For the purposes of this article, special consideration will be given to discriminatory acts or omissions based on reasons such as race, religion, nationality, ideology, political or trade union opinion, sex, economic position, social condition or physical features."
+sewn_en = "race, religion, nationality"
+
+[[passage]]
+unit = "23.928/7.2"
+since = "code"
+sewn = "En ningún caso se admitirá actualización monetaria"
+en = "In no case will monetary updating be allowed, nor indexing by prices, changes in costs or any increase of debts, whatever the cause, whether or not the debtor is late, except as this law provides."
+sewn_en = "In no case will monetary updating be allowed"
+
+[[passage]]
+unit = "23.928/7.3"
+since = "code"
+sewn = "serán inaplicables las disposiciones contractuales o convencionales que contravinieren lo aquí dispuesto"
+en = "The laws and regulations that go against what is set here are repealed, and the contract terms that go against it cannot be applied."
+sewn_en = "the contract terms that go against it cannot be applied"
+
+[[passage]]
+unit = "24.240/2.1"
+since = "code"
+sewn = "desarrolla de manera profesional, aun ocasionalmente"
+en = "It is the person or company, public or private, that carries out as a trade, even occasionally, the production, assembly, creation, building, transformation, import, brand licensing, distribution and sale of goods and services meant for consumers or users."
+sewn_en = "carries out as a trade, even occasionally"
+
+[[passage]]
+unit = "24.240/37.a"
+since = "code"
+sewn = "desnaturalicen las obligaciones o limiten la responsabilidad por daños"
+en = "Without affecting the validity of the contract, these are taken as not agreed: clauses that strip obligations of their nature or limit liability for harm;"
+sewn_en = "strip obligations of their nature or limit liability for harm"
+
+[[passage]]
+unit = "24.240/37.b"
+since = "code"
+sewn = "renuncia o restricción de los derechos del consumidor"
+en = "Without affecting the validity of the contract, the following will be taken as not agreed: Clauses that give up or restrict the rights of the consumer or widen the rights of the other party;"
+sewn_en = "give up or restrict the rights of the consumer"
+
+[[passage]]
+unit = "24.240/37.c"
+since = "code"
+sewn = "la inversión de la carga de la prueba en perjuicio del consumidor"
+en = "Without affecting the validity of the contract, these are taken as not agreed: clauses with any term that shifts the burden of proof against the consumer."
+sewn_en = "shifts the burden of proof against the consumer"
+
+[[passage]]
+unit = "27.551/13.2"
+since = "27.551"
+sewn = "cinco (5) veces el valor mensual de la locación"
+en = "The landlord may not ask for a guarantee worth more than five (5) times the monthly rent, except in the case of item e), where it may rise to a maximum of ten (10) times."
+sewn_en = "five (5) times the monthly rent"
+
+[[passage]]
+unit = "27.551/13.3"
+since = "27.551"
+sewn = "debe aceptar una de las garantías propuestas"
+en = "Under those conditions, the landlord must accept one of the guarantees offered by the tenant."
+sewn_en = "must accept one of the guarantees offered"
+
+[[passage]]
+unit = "27.551/14.2"
+since = "27.551"
+sewn = "solo pueden realizarse ajustes anuales"
+en = "In rentals of homes, the rent must be set as a single price and by monthly periods, on which only yearly adjustments may be made."
+sewn_en = "only yearly adjustments may be made"
+
+[[passage]]
+unit = "27.551/14.2"
+since = "27.737"
+sewn = "por intervalos no inferiores a seis (6) meses"
+en = "In rentals of property meant for homes, the rent must be set as a single price, in national currency, and by monthly periods, on which adjustments may be made as often as the parties agree and at intervals no shorter than six (6) months."
+sewn_en = "at intervals no shorter than six (6) months"
+
+[[passage]]
+unit = "27.551/14.3"
+since = "27.551"
+sewn = "En ningún caso se pueden establecer bonificaciones"
+en = "In no case may discounts be set, nor any other method that misleads the tenant."
+sewn_en = "In no case may discounts be set"
+
+[[passage]]
+unit = "27.551/14.3"
+since = "27.737"
+sewn = "un coeficiente conformado por la menor variación"
+en = "For the purposes of the previous paragraph, adjustments must use a rate made of the lower change between 0.9 of the average change of the wage index (CVS), published by INDEC, and the change of the reference stabilisation index (CER), published by the Central Bank of Argentina."
+sewn_en = "a rate made of the lower change"
+
+[[passage]]
+unit = "27.551/14.4"
+since = "27.551"
+sewn = "un índice conformado por partes iguales"
+en = "For the purposes of the previous paragraph, adjustments must use an index made in equal parts of the monthly changes of consumer prices (IPC) and of the average taxable pay of stable workers (RIPTE), to be prepared and published every month by the Central Bank of Argentina (BCRA)."
+sewn_en = "an index made in equal parts"
+
+[[passage]]
+unit = "27.551/15.1"
+since = "27.551"
+sewn = "a que lo reciba dentro de las cuarenta y ocho (48) horas"
+en = "If the landlord of a property refuses to take the rent, as article 1208 of the Civil and Commercial Code sets it, the tenant must formally demand that they take it within forty-eight (48) hours of being notified."
+sewn_en = "take it within forty-eight (48) hours"
+
+[[passage]]
+unit = "27.551/15.2"
+since = "27.551"
+sewn = "dentro de los tres (3) días hábiles siguientes"
+en = "If the landlord is silent or refuses, the tenant, within the three (3) working days after the time set in the notice runs out, must deposit the amount owed with a court, or with a cancelling cheque, as set by Law 25,345 and the rules of the Central Bank of Argentina, in the ways that each province, the City of Buenos Aires and, where it applies, the Central Bank set for it, and the costs and fees are for the landlord."
+sewn_en = "within the three (3) working days"
+
+[[passage]]
+unit = "CPCCN/1.2"
+since = "code"
+sewn = "podrá ser prorrogada de conformidad de partes"
+en = "Without affecting international treaties and article 12, item 4, of Law 48, territorial jurisdiction in matters that are only about money is excepted, and may be moved if the sides agree."
+sewn_en = "may be moved if the sides agree"
+
+[[passage]]
+unit = "CPCCN/2.1"
+since = "code"
+sewn = "si surgiere de convenio escrito"
+en = "The move takes effect if it comes from a written agreement where those concerned explicitly state their decision to submit to the judge they go to."
+sewn_en = "if it comes from a written agreement"
+
+[[passage]]
+unit = "CPCCN/680 quáter.1"
+since = "27.831"
+sewn = "previo a ejecutar el lanzamiento, deberá darle intervención obligatoria a los organismos de protección locales"
+en = "In eviction cases where it is shown that there are minors, people with disabilities or older adults with nobody to help them, the judge, before carrying out the eviction, must bring in the local protection bodies and the Public Guardian's office, setting a reasonable time of no more than ten (10) days to secure somewhere else for them to live for a while, without stopping the case."
+sewn_en = "before carrying out the eviction, must bring in the local protection bodies"
+
+[[passage]]
+unit = "CPCCN/684 bis.1"
+since = "code"
+sewn = "bajo caución real"
+en = "When the reason for the eviction is unpaid rent or the end of the contract, the claimant may also, by giving real security, obtain immediate vacating under the procedure of article 680 bis."
+sewn_en = "by giving real security"
+
+[[passage]]
+unit = "CPCCN/684 bis.1"
+since = "27.831"
+sewn = "bajo caución juratoria"
+en = "When the reason for the eviction is unpaid rent or the end of the contract, the claimant may obtain, on a sworn undertaking, immediate vacating under the procedure and within the time set by the parties."
+sewn_en = "on a sworn undertaking"
+
+[[stitch]]  # some rules on deposits are about how it is returned, not about how much
+kind = "deposit"
+rule = 2
+unit = "1196.1"
+sewn = "la forma en que serán devueltas"
+sewn_en = "how it will be returned"
+
+[[stitch]]
+kind = "deposit"
+rule = 7
+unit = "1196.b"
+sewn = "una suma equivalente al precio del último mes de la locación"
+sewn_en = "a sum equal to the rent of the last month"
+
+[[stitch]]
+kind = "deposit"
+rule = 12
+unit = "1196.1"
+sewn = "la forma en que serán devueltas"
+sewn_en = "how it will be returned"
+
+[[stitch]]
+kind = "promissory_note"
+rule = 2
+unit = "1196.b"
+sewn = "exigencias asimilables"
+sewn_en = "anything similar"
+
+[[stitch]]
+kind = "guarantee"
+rule = 1
+unit = "27.551/13.2"
+sewn = "un máximo de diez (10) veces"
+sewn_en = "a maximum of ten (10) times"
+
+[[stitch]]
+kind = "term"
+rule = 2
+unit = "1198.1"
+sewn = "puede renunciar a este plazo"
+sewn_en = "may waive this term"
+
+[[stitch]]
+kind = "term"
+rule = 3
+unit = "1198.1"
+sewn = "puede renunciar a este plazo"
+sewn_en = "may waive this term"
+
+[[stitch]]
+kind = "early_exit"
+rule = 5
+unit = "1221.a"
+until = "27.551"
+sewn = "la de un mes si la opción se ejercita transcurrido dicho lapso"
+sewn_en = "one month if they leave after that"
+
+[[stitch]]
+kind = "early_exit"
+rule = 5
+unit = "1221.a"
+since = "27.551"
+sewn = "la de un (1) mes si la opción se ejercita transcurrido dicho lapso"
+sewn_en = "one (1) month if they leave after that"
+
+[[stitch]]
+kind = "early_exit"
+rule = 6
+unit = "1221.a"
+until = "27.551"
+sewn = "la suma equivalente a un mes y medio de alquiler"
+sewn_en = "compensation equal to a month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 7
+unit = "1221.a"
+since = "27.551"
+until = "27.737"
+sewn = "la suma equivalente a un (1) mes y medio de alquiler"
+sewn_en = "compensation equal to one (1) month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 7
+unit = "1221.a"
+since = "27.737"
+sewn = "la suma equivalente a un mes y medio"
+sewn_en = "compensation equal to a month and a half"
+
+[[stitch]]
+kind = "early_exit"
+rule = 8
+unit = "1221.a"
+sewn = "no corresponde el pago de indemnización alguna"
+sewn_en = "no compensation is due"
+
+[[stitch]]
+kind = "early_exit"
+rule = 9
+unit = "1221.a"
+sewn = "no corresponde el pago de indemnización alguna"
+sewn_en = "no compensation is due"
+
+[[stitch]]
+kind = "early_exit"
+rule = 10
+unit = "1221.a"
+sewn = "notificar en forma fehaciente su decisión"
+sewn_en = "giving the landlord formal notice"
+
+[[stitch]]
+kind = "early_exit"
+rule = 11
+unit = "1221.a"
+sewn = "con al menos un (1) mes de anticipación"
+sewn_en = "at least one (1) month ahead"
+
+[[stitch]]
+kind = "early_exit"
+rule = 12
+unit = "1221.a"
+until = "27.551"
+sewn = "la suma equivalente a un mes y medio de alquiler"
+sewn_en = "compensation equal to a month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 13
+unit = "1221.a"
+since = "27.551"
+until = "27.737"
+sewn = "la suma equivalente a un (1) mes y medio de alquiler"
+sewn_en = "compensation equal to one (1) month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 13
+unit = "1221.a"
+since = "27.737"
+sewn = "la suma equivalente a un mes y medio"
+sewn_en = "compensation equal to a month and a half"
+
+[[stitch]]
+kind = "early_exit"
+rule = 14
+unit = "1221.a"
+until = "27.551"
+sewn = "la suma equivalente a un mes y medio de alquiler"
+sewn_en = "compensation equal to a month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 15
+unit = "1221.a"
+since = "27.551"
+until = "27.737"
+sewn = "la suma equivalente a un (1) mes y medio de alquiler"
+sewn_en = "compensation equal to one (1) month and a half of rent"
+
+[[stitch]]
+kind = "early_exit"
+rule = 15
+unit = "1221.a"
+since = "27.737"
+sewn = "la suma equivalente a un mes y medio"
+sewn_en = "compensation equal to a month and a half"
+
+[[stitch]]
+kind = "expenses"
+unit = "1209.2"
+since = "27.551"
+sewn = "ni las expensas comunes extraordinarias"
+sewn_en = "nor the extraordinary service charges"
+
+[[stitch]]
+kind = "currency"
+rule = 1
+unit = "1196.1"
+sewn = "moneda entregadas en concepto de fianza"
+sewn_en = "currency handed over as surety"
+
+[[stitch]]
+kind = "currency"
+unit = "27.551/14.2"
+since = "27.737"
+sewn = "en moneda nacional"
+sewn_en = "in national currency"
+
+[[stitch]]
+kind = "discount"
+unit = "27.551/14.2"
+since = "27.551"
+sewn = "debe fijarse como valor único"
+sewn_en = "must be set as a single price"
+
+[[stitch]]
+kind = "advance_rent"
+unit = "27.551/14.2"
+sewn = "por períodos mensuales"
+sewn_en = "by monthly periods"
+
+[[stitch]]
+kind = "advance_rent"
+rule = 3
+unit = "1196.2"
+sewn = "que no podrá ser inferior a mensual"
+sewn_en = "which may not be more often than once a month"

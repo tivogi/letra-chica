@@ -163,3 +163,7 @@ Once a table has been corrected after its exam, only other questions can say how
 - Clauses that resemble one of the first exam or of the practice are counted and published, and stay.
 
 The number is published whatever it is. It becomes the headline, because it is the one of the version that people use. The first one stays next to it.
+
+**Sat on 25 and 26 December 2026,** by the version tagged `second-exam-sat-here`, on the processor. It ran in turns of four minutes with rests, and a closed session stopped it for a night. It went on from the answers that were already saved: none was asked again. Result: 221 of 300, 73.7%, lower than the first exam. The mistakes were read afterwards, and neither the table nor the reader changed because of them.
+
+One number of the first exam was corrected on the 26th. The report said that 117 quotes of the debate, 18%, were not in the law. 37 of them were the law itself, cut in the middle of a word by our own limit of 300 letters. The right number is 80, 12%. The answers and the score of the debate stay as they were recorded. In the 11 questions where one of its quotes had been cut it got 7 right, and the single question 7.

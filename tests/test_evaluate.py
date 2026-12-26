@@ -6,12 +6,12 @@ from datetime import date
 import numpy as np
 import pytest
 
-from juicio import evaluate, score
-from juicio.exam import DAYS
-from juicio.law import ROOT, on
-from juicio.model import Model
-from juicio.search import ways
-from juicio.search.recall import recall
+from letra_chica import evaluate, score
+from letra_chica.exam import DAYS
+from letra_chica.law import ROOT, on
+from letra_chica.model import Model
+from letra_chica.search import ways
+from letra_chica.search.recall import recall
 
 DAY = date(2021, 6, 1)
 

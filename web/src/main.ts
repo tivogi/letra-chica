@@ -2,14 +2,18 @@ import '@fontsource-variable/jost/wght.css'
 import '@fontsource/courier-prime/latin-400.css'
 import '@fontsource/courier-prime/latin-700.css'
 import './styles.css'
-import { type Book, cardOf, type Contract, DAY_NAMES, type DayName, lawOn } from './book.ts'
+import './scene.css'
+import { type Book, cardOf, type Contract, DAY_NAMES, type DayName, lawOn, pointsOf, type Printed, printed, settled } from './book.ts'
 import { copy, fill, longDate, marks, shortMonth, tabs as short, tally } from './copy.ts'
 import { answer, items, type Side, start, trouble } from './form.ts'
 import { hearing, quiet } from './hearing.ts'
+import { clean } from './html.ts'
 import { foot, more, placeMarks } from './more.ts'
-import { type Case, type Language, type Mark, type Values, type Verdict, verdict } from './rules.ts'
-import { contractSheet, formSheet } from './sheet.ts'
-import { sign, stamp } from './stamp.ts'
+import { type Case, type Language, type Values, type Verdict, verdict } from './rules.ts'
+import { Scene } from './scene.ts'
+import { contractSheet, formSheet, typed, withMark } from './sheet.ts'
+import { bell, sign, stamp } from './stamp.ts'
+import { canBeLive } from './steps.ts'
 import { edges, place, Thread } from './thread.ts'
 
 const OWN = 'yours'
@@ -20,6 +24,7 @@ const asked = new URLSearchParams(location.search)
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const wide = matchMedia('(min-width: 62.5em)')
 const still = () => calm.matches || asked.has('still')
+const isLive = canBeLive() // asked once: the address changes with every choice
 
 const spanish = (navigator.languages ?? [navigator.language]).some((x) => x.startsWith('es'))
 let l: Language = asked.get('l') === 'es' || (asked.get('l') !== 'en' && spanish) ? 'es' : 'en'
@@ -39,6 +44,7 @@ const stampOf = (id: string) => {
   return typeof a === 'object' ? a : null
 }
 const thread = new Thread(document.querySelector('#thread')!)
+const scene = new Scene($<HTMLDialogElement>('scene'))
 const moves = Object.assign(document.createElement('div'), { className: 'moves' })
 
 const theirs = (): Contract | undefined => book.contracts.find((c) => c.id === contract)
@@ -56,7 +62,7 @@ function judgeAll(on = day): Map<string, Answer> {
   const c = theirs()
   if (c) {
     const at: Case = { day: on, business: c.business, adhesion: c.adhesion, years: c.months / 12 }
-    return new Map(c.clauses.map((k) => [k.id, verdict(book, k.points, at)!]))
+    return new Map(c.clauses.map((k) => [k.id, settled(verdict(book, pointsOf(k.points), at)!)]))
   }
   const t = copy[l]
   const wrong = on === day ? undated() : ''
@@ -71,7 +77,7 @@ function judgeAll(on = day): Map<string, Answer> {
 
 // --- what was typed stays in this tab, and goes when it is closed -----------------------------------
 
-const KEPT = 'el-juicio'
+const KEPT = 'letra-chica'
 function keep() {
   try {
     sessionStorage.setItem(KEPT, JSON.stringify({ own, side, day: dated ? day : '' }))
@@ -96,8 +102,8 @@ function recall(): string {
 function drawAll() {
   const t = copy[l]
   document.documentElement.lang = l
-  document.title = `El juicio: ${t.title}`
-  for (const e of all(document, '[data-t]')) e.textContent = t[e.dataset.t as 'title' | 'intro']
+  document.title = `Letra Chica: ${t.title}`
+  drawCover()
   for (const b of all<HTMLButtonElement>(document, '[data-l]')) b.setAttribute('aria-pressed', String(b.dataset.l === l))
   drawTabs()
   drawDates()
@@ -105,6 +111,10 @@ function drawAll() {
   placeMarks($('more'))
   $('foot').innerHTML = foot(book, l)
   drawSheet()
+}
+
+function drawCover() {
+  for (const e of all(document, '[data-t]')) e.textContent = copy[l][e.dataset.t as 'title' | 'intro' | 'gloss' | 'mine']
 }
 
 function drawTabs() {
@@ -119,6 +129,7 @@ function drawTabs() {
     }
   for (const b of all(tabs, 'button')) {
     const id = b.dataset.contract!
+    b.classList.toggle('own', id === OWN)
     b.innerHTML = `<span class="long">${book.contracts.find((c) => c.id === id)?.title[l] ?? copy[l].yours}</span><span class="short">${short[l][id]}</span>`
     b.setAttribute('aria-pressed', String(id === contract))
   }
@@ -181,15 +192,15 @@ function update() {
     li.classList.toggle('open', here)
     li.classList.toggle('stitched', here && Boolean(v))
     li.querySelector('.pick')!.setAttribute('aria-current', String(here))
-    li.querySelector('.said')!.textContent = v ? `${marks[l][v.mark]}. ${t.clause}.` : ''
-    const print = `${v?.mark ?? ''} ${l}`
+    li.querySelector('.said')!.textContent = v ? `${marks[l][printed(v)]}. ${t.clause}.` : ''
+    const print = `${v ? printed(v) : ''} ${l}`
     if (li.dataset.print !== print) {
       li.dataset.print = print
-      li.querySelector('.mini')!.innerHTML = v ? stamp(v.mark, l, n) : ''
+      li.querySelector('.mini')!.innerHTML = v ? stamp(printed(v), l, n) : ''
       if (before.size && v && !here && !still())
         li.querySelector('.mini svg')!.animate([{ opacity: 0, transform: 'scale(1.5)' }, { opacity: 1, transform: 'none' }], { duration: 150, delay: 40 * n, easing: 'ease-in', fill: 'backwards' })
     }
-    li.querySelector('.big')!.innerHTML = here && v ? stamp(v.mark, l, n) : ''
+    li.querySelector('.big')!.innerHTML = here && v ? stamp(printed(v), l, n) : ''
     for (const b of all(li, '.words')) b.classList.toggle('sewn', here && b === wordsOf(li, v))
   }
   drawTally()
@@ -201,23 +212,25 @@ function update() {
   const v = stampOf(picked)
   const place = ids().indexOf(picked)
   if (!wide.matches) put($('hearing'), row(picked))
-  $('hearing').innerHTML = typeof said === 'string' ? quiet(said, l) : hearing({ book, l, day, card: cardOf(book, day), contract, clause: theirs()?.clauses[place] ?? null, verdict: said })
-  const buttons = `<button type="button" class="next" data-do="next">${place < ids().length - 1 ? t.next : t.first}</button>${document.getElementById('cited') && !calm.matches ? `<button type="button" class="again" data-do="again">${t.again}</button>` : ''}`
+  $('hearing').innerHTML = typeof said === 'string' ? quiet(said, l) : hearing({ book, l, day, card: cardOf(book, day), clause: theirs()?.clauses[place] ?? null, verdict: said })
+  const talked = Boolean(theirs()?.clauses[place]?.said[cardOf(book, day)])
+  const buttons = `${v ? `<button type="button" class="hear" data-do="hear">${talked ? `${bell()}${bell()}${t.hear}` : t.walk}</button>` : ''}<button type="button" class="next" data-do="next">${place < ids().length - 1 ? t.next : t.first}</button>${v ? `<p class="note">${talked ? t.hear_note : t.walk_note}</p>` : ''}`
   if (moves.dataset.now !== buttons) moves.innerHTML = moves.dataset.now = buttons
   put(moves, wide.matches ? row(picked).querySelector('.end')! : $('hearing'), wide.matches ? row(picked).querySelector('.big') : null)
-  if (before.size) $('status').textContent = v ? `${marks[l][v.mark]}. ${v.judged[0].why[l]}` : String(said) // not when the page opens: it would be read twice
+  if (before.size) $('status').textContent = v ? `${marks[l][printed(v)]}. ${v.judged[0].why[l]}` : String(said) // not when the page opens: it would be read twice
   remember()
+  lead()
   showCited()
-  const now = JSON.stringify([contract, picked, l, v && [v.mark, v.judged[0].why.es, document.getElementById('cited')?.textContent]])
+  const now = JSON.stringify([contract, picked, l, v && [printed(v), v.judged[0].why.es, document.getElementById('cited')?.textContent]])
   sew(now !== knot)
   knot = now
 }
 
 function drawTally() {
-  const count = new Map<Mark, number>()
-  for (const v of stamped.values()) if (typeof v === 'object') count.set(v.mark, (count.get(v.mark) ?? 0) + 1)
+  const count = new Map<Printed, number>()
+  for (const v of stamped.values()) if (typeof v === 'object') count.set(printed(v), (count.get(printed(v)) ?? 0) + 1)
   const done = theirs() ? '' : `<span>${fill(copy[l].answered, { done: items.filter((i) => !trouble(i, own)).length, all: items.length })}</span> `
-  $('tally').innerHTML = done + (['void', 'part', 'disputed', 'stands'] as Mark[])
+  $('tally').innerHTML = done + (['void', 'part', 'disputed', 'stands', 'unchecked'] as Printed[])
     .filter((m) => count.has(m))
     .map((m) => `<span>${sign(m)}${count.get(m)} ${tally[l][m][count.get(m) === 1 ? 0 : 1]}</span>`)
     .join(' ')
@@ -226,7 +239,7 @@ function drawTally() {
 /** Under each date, what would become of the clause that is open. */
 function drawFates() {
   const now = undated() ? null : cardOf(book, day)
-  const fates = new Set<Mark | undefined>()
+  const fates = new Set<Printed | undefined>()
   for (const b of all($('dates'), 'button')) {
     const name = b.dataset.day as DayName
     const date = name === now ? day : book.days[name]
@@ -234,7 +247,7 @@ function drawFates() {
     b.querySelector('.month')!.textContent = shortMonth(date, l)
     b.querySelector('.year')!.textContent = date.slice(0, 4)
     const v = judgeAll(date).get(picked)
-    const mark = typeof v === 'object' ? v.mark : undefined
+    const mark = typeof v === 'object' ? printed(v) : undefined
     fates.add(mark)
     b.querySelector('.fate')!.innerHTML = mark ? `${sign(mark)}<span>${marks[l][mark]}</span>` : ''
   }
@@ -255,7 +268,7 @@ function drawTrouble() {
 
 /** The words that decide: a phrase of the contract, or the blanks of the form. */
 function wordsOf(li: HTMLElement, v: Verdict | null): HTMLElement | null {
-  if (!v) return null
+  if (!v || printed(v) === 'unchecked') return null
   const c = theirs()
   if (!c) return li.querySelector<HTMLElement>('.text')
   const points = c.clauses.find((k) => k.id === li.dataset.id)!.points
@@ -292,10 +305,75 @@ function sew(moving: boolean) {
   document.body.dataset.sewing = moving && !still() ? 'yes' : 'no'
   if (!moving || still()) return
   const mine = picked
-  thread.sew(row(picked).querySelector('.big svg'), $('sheet')).then(() => {
+  const slowly = leading && wide.matches
+  const at = thread.sew(row(picked).querySelector('.big svg'), $('sheet'), slowly ? { before: 1100, between: 1500 } : undefined)
+  if (slowly) for (const [i, delay] of [150, at.law - 200, at.stamp + 250].entries()) document.querySelector(`.beat[data-beat="${i}"]`)?.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { delay, duration: 260, easing: 'ease-out', fill: 'backwards' })
+  at.done.then(() => {
     if (mine !== picked) return
     document.body.dataset.sewing = 'no'
     lay(true) // if something moved while the paper shook
+  })
+}
+
+// --- the first time ----------------------------------------------------------------------------------
+
+/** The first clause is explained once, in three short beats: what it says, what the law says, the stamp. */
+let leading = false
+const SEEN = 'letra-chica-seen'
+function isFirst(): boolean {
+  if (asked.has('guide')) return true
+  try {
+    return !asked.has('still') && !localStorage.getItem(SEEN)
+  } catch {
+    return false
+  }
+}
+function lead() {
+  for (const e of all(document, '.beat')) e.remove()
+  const slip = document.getElementById('slip')
+  if (!leading || !theirs() || !slip) return
+  const t = copy[l].lead
+  const beat = (i: number, n: number, words: string) => {
+    const p = document.createElement('p')
+    p.className = 'beat'
+    p.dataset.beat = String(i)
+    p.innerHTML = `<b>${n}</b> <span>${fill(words, { date: longDate(day, l) })}</span>`
+    return p
+  }
+  // They are numbered as they are read: on a phone the stamp comes before the law.
+  const side = wide.matches
+  row(picked).querySelector('.text')!.before(beat(0, 1, t.contract))
+  slip.before(beat(1, side ? 2 : 3, side ? t.law : t.law_below))
+  row(picked).querySelector('.end')!.prepend(beat(2, side ? 3 : 2, side ? t.stamp : t.stamp_below))
+}
+/** Whoever does something already knows how it goes. */
+function led() {
+  leading = false
+  try {
+    localStorage.setItem(SEEN, '1')
+  } catch {}
+  lead()
+  lay(true)
+}
+
+// --- both sides --------------------------------------------------------------------------------------
+
+function hear() {
+  const verdict = stampOf(picked)
+  if (!verdict) return
+  const theContract = theirs() ?? null
+  const clause = theContract?.clauses.find((k) => k.id === picked) ?? null
+  const item = items.find((i) => i.id === picked)
+  scene.open({
+    book, l, day, card: cardOf(book, day), contract: theContract, clause, verdict,
+    head: clause?.head ?? `${item!.head[l]}.`,
+    text: clause ? withMark(clause) : clean(typed(item!, own, l)),
+    live: Boolean(clause) && isLive,
+    still: still(),
+    toExam() {
+      $('exam').querySelector('h2')!.focus({ preventScroll: true })
+      $('exam').scrollIntoView({ block: 'start', behavior: still() ? 'instant' : 'smooth' })
+    },
   })
 }
 
@@ -337,6 +415,8 @@ function listen() {
   document.addEventListener('click', (e) => {
     const on = (what: string) => (e.target as Element).closest<HTMLElement>(what)
     const [tab, date, language, act, pick] = [on('[data-contract]'), on('[data-day]'), on('[data-l]'), on('[data-do]'), on('.pick, .form .mini, .whole')]
+    if (leading && (tab || date || act || (pick && !row(picked).contains(pick)))) led()
+    if (tab?.classList.contains('mine')) $('case').scrollIntoView({ behavior: still() ? 'instant' : 'smooth' })
     if (tab && tab.dataset.contract !== contract) {
       contract = tab.dataset.contract!
       picked = ''
@@ -352,8 +432,8 @@ function listen() {
       drawAll()
     } else if (act?.dataset.do === 'next') {
       pickClause(ids()[(ids().indexOf(picked) + 1) % ids().length]!, true)
-    } else if (act?.dataset.do === 'again') {
-      sew(true)
+    } else if (act?.dataset.do === 'hear') {
+      hear()
     } else if (pick && !getSelection()?.toString()) {
       pickClause(pick.closest<HTMLElement>('.clause')!.dataset.id!)
     }
@@ -388,6 +468,7 @@ function listen() {
   addEventListener('scroll', () => wide.matches && again(), { passive: true, capture: true }) // also inside the column of the law
   wide.addEventListener('change', () => {
     arrange()
+    lead()
     again()
   })
 }
@@ -402,7 +483,7 @@ async function open() {
     book = await reply.json()
   } catch {
     document.body.dataset.state = 'broken'
-    for (const e of all(document, '[data-t]')) e.textContent = copy[l][e.dataset.t as 'title' | 'intro']
+    drawCover()
     $('trouble').hidden = false
     $('trouble').innerHTML = `${copy[l].broken} <button type="button">${copy[l].retry}</button>`
     $('trouble').querySelector('button')!.onclick = open
@@ -414,10 +495,12 @@ async function open() {
   const typed = recall()
   day = book.days[(d ?? '') as DayName] ?? (contract === OWN ? typed : '')
   dated = Boolean(day)
+  leading = isFirst()
   await document.fonts.ready
   document.body.dataset.state = 'ready'
   drawAll()
   listen()
   if (k && ids().indexOf(picked) > 0) row(picked).scrollIntoView({ block: wide.matches ? 'center' : 'start' })
+  if (asked.has('hear')) hear()
 }
 open()

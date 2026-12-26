@@ -6,18 +6,20 @@ import { type Case, judge, type Ruling, type Values, verdict, work } from '../sr
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'))
 const book = read('../public/book.json') as Book
-type Row = [string, string, 'person' | 'business' | 'form', number, Values, Ruling, number, boolean, 'rule' | 'consumer' | 'adhesion', string]
+type Row = [string, string, 'person' | 'business' | 'form', number | null, boolean, Values, Ruling, number, boolean, 'rule' | 'consumer' | 'adhesion', string[], string]
 
 describe('the page answers what the exam measured', () => {
   it('gives the ruling of the Python table in every case', () => {
     const rows = read('rulings.json') as Row[]
     expect(rows.length).toBeGreaterThan(2000)
-    for (const [kind, day, landlord, years, values, ruling, rule, part, by, cap] of rows) {
-      const got = judge(book, { kind, values }, { day, business: landlord === 'business', adhesion: landlord === 'form', years })
-      const said = [got.ruling, book.kinds[kind]!.rules.indexOf(got.rule), got.part, got.why === book.consumer.why ? 'consumer' : got.why === book.adhesion.why ? 'adhesion' : 'rule']
-      expect(said, JSON.stringify([kind, day, landlord, years, values])).toEqual([ruling, rule, part, by])
-      if (cap) expect(got.why.es).toBe(cap)
+    for (const [kind, day, landlord, years, temporary, values, ruling, rule, part, by, units, reason] of rows) {
+      const got = judge(book, { kind, values }, { day, business: landlord === 'business', adhesion: landlord === 'form', years, temporary })
+      const said = [got.ruling, book.kinds[kind]!.rules.indexOf(got.rule), got.part, got.by, got.units]
+      expect(said, JSON.stringify([kind, day, landlord, years, temporary, values])).toEqual([ruling, rule, part, by, units])
+      if (reason) expect(got.why.es).toBe(reason)
     }
+    const tried = new Set(rows.map((row) => `${row[0]} ${row[7]}`))
+    for (const [kind, { rules }] of Object.entries(book.kinds)) for (const n of rules.keys()) expect(tried, `${kind}, rule ${n + 1}`).toContain(`${kind} ${n}`)
   })
 
   it('does not take silence for an answer', () => {
@@ -93,6 +95,11 @@ describe('your own contract', () => {
     // Giving up a right depends on who the landlord is, and then on who wrote the text.
     expect(on('waiver', '2024-08-01', { 'waiver.what': 'damages' })).toBe('business')
     expect(on('waiver', '2024-08-01', { 'waiver.what': 'nothing' })).toBe(null)
+    // Leaving a short let had its own price until the decree.
+    const three = { 'leave.cost': 'half', 'term.months': 6 }
+    expect(on('leave', '2021-06-01', three)).toBe('use')
+    expect(on('leave', '2021-06-01', { ...three, 'term.use': 'furnished' })).toBe('stands')
+    expect(on('leave', '2021-06-01', { ...three, 'term.use': 'home' })).toBe('part')
   })
 
   it('has words in both languages, with the same blanks', () => {

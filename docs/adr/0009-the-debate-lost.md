@@ -15,7 +15,7 @@ The project began as a trial, and was called that (El Juicio): an agent for the 
 
 The debate is 5.3 points under the repeated question (95% interval: -13 to 3). It is not proven worse. It is proven to cost more, with nothing in return.
 
-Reading the debates shows why. A small model that is told to defend one side often argues for the other, or repeats the only article it understood. 18% of its quotes are not in the law.
+Reading the debates shows why. A small model that is told to defend one side often argues for the other, or repeats the only article it understood. 12% of its quotes are not in the law (an earlier version said 18%: it counted as false the ones that our own limit of 300 letters had cut).
 
 ## Decision
 
@@ -34,4 +34,4 @@ The one that is shown was recorded with `qwen2.5:14b-instruct`. The 7B one that 
 
 The name had to go: it promised a trial, and what the project does is read the small print. It is Letra Chica since 25 December 2026. Whoever opens a hearing can read things that are not true, next to a warning.
 
-The hearing can also run live with `python -m juicio.debate.live`, on the processor and with 5 GB of memory. It takes two or three minutes for each clause on a desktop computer from 2019, which is why the public page plays recordings.
+The hearing can also run live with `python -m letra_chica.debate.live`, on the processor and with 5 GB of memory. It takes two or three minutes for each clause on a desktop computer from 2019, which is why the public page plays recordings.

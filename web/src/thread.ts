@@ -64,6 +64,7 @@ export class Thread {
   private loose: SVGElement[] = []
   /** The first time it is worth watching. After that, it is in the way. */
   private pace = 1
+  private moving: Animation[] = []
 
   constructor(svg: SVGSVGElement) {
     this.svg = svg
@@ -74,7 +75,7 @@ export class Thread {
     this.first = this.second = this.loose = []
   }
 
-  /** `wide`: contract and law side by side. If not, the law is below and the thread goes down the margin. */
+  /** `wide`: the two papers are side by side. If not, one is above the other and the thread goes by the margin. */
   draw(from: Place | null, to: Place | null, wide: boolean) {
     this.clear()
     const box = this.svg.getBoundingClientRect()
@@ -82,19 +83,21 @@ export class Thread {
     if (from?.lines.length && to?.lines.length) {
       const [a, b] = [from.lines.at(-1)!, to.lines[0]!]
       const [y1, y2] = [a.bottom - box.y + 1.5, b.bottom - box.y + 1.5]
-      const edge1 = from.paper.right - box.x
-      const edge2 = (wide ? to.paper.left : to.paper.right) - box.x
+      // It leaves each paper by the side that looks at the other one.
+      const back = wide && to.paper.right <= from.paper.left
+      const edge1 = (back ? from.paper.left : from.paper.right) - box.x
+      const edge2 = (wide && !back ? to.paper.left : to.paper.right) - box.x
       // Behind the paper it only shows through in the margins: under the text it would strike it out.
-      const x1 = Math.max(a.right, from.text[1]) - box.x
-      const x2 = (wide ? Math.min(b.left, to.text[0]) : Math.max(b.right, to.text[1])) - box.x
+      const x1 = (back ? Math.min(a.left, from.text[0]) : Math.max(a.right, from.text[1])) - box.x
+      const x2 = (wide && !back ? Math.min(b.left, to.text[0]) : Math.max(b.right, to.text[1])) - box.x
       let across: string
       if (wide) {
         const gap = edge2 - edge1
-        const slack = Math.min(70, 24 + Math.abs(y2 - y1) * 0.16)
+        const slack = Math.min(70, 24 + Math.abs(y2 - y1) * 0.16, Math.abs(gap))
         across = `M${edge1} ${y1}C${edge1 + gap * 0.62} ${y1 + slack * 0.35},${edge2 - gap * 0.66} ${y2 + slack},${edge2} ${y2}`
       } else {
         const margin = box.width - 5
-        const r = Math.min(26, Math.abs(y2 - y1) / 3)
+        const r = Math.max(-26, Math.min(26, (y2 - y1) / 3)) // the other paper can be above
         across = `M${edge1} ${y1}Q${margin} ${y1},${margin} ${y1 + r}L${margin} ${y2 - r}Q${margin} ${y2},${edge2} ${y2}`
       }
       const behind = [`M${x1} ${y1}H${edge1}`, `M${edge2} ${y2}H${x2}`].map((d) => make('path', { class: 'behind', d, pathLength: 1 }))
@@ -106,12 +109,24 @@ export class Thread {
     this.svg.append(...this.loose, ...this.first, ...this.second)
   }
 
-  /** Returns when the stamp has fallen and the paper is still again. */
-  async sew(stamp: Element | null, paper: Element): Promise<void> {
-    for (const a of document.getAnimations()) if (a.id === 'sew') a.cancel()
-    const go = (e: Element, frames: Keyframe[], delay: number, duration: number, easing = 'linear') =>
-      e.animate(frames, { delay, duration, easing, fill: 'backwards', id: 'sew' })
-    let t = 100 * this.pace
+  stop() {
+    for (const a of this.moving) a.cancel()
+    this.moving = []
+  }
+
+  /**
+   * `done` comes when the stamp has fallen and the paper is still again. `lead`: slowly, for somebody
+   * who sees it for the first time, with time to read before the thread leaves and before the stamp.
+   */
+  sew(stamp: Element | null, paper: Element | null, lead?: { before: number; between: number }): { law: number; stamp: number; done: Promise<unknown> } {
+    this.stop()
+    const go = (e: Element, frames: Keyframe[], delay: number, duration: number, easing = 'linear') => {
+      const a = e.animate(frames, { delay, duration, easing, fill: 'backwards' })
+      this.moving.push(a)
+      return a
+    }
+    if (lead) this.pace = 1.7
+    let t = 100 * this.pace + (lead?.before ?? 0)
     const sewn = (all: SVGElement[]) => {
       const step = Math.min(STITCH, SEAM / all.length) * this.pace
       for (const s of all) go(s, [{ opacity: 0 }, { opacity: 1 }], (t += step), 40)
@@ -129,11 +144,17 @@ export class Thread {
       sewn(this.second)
     }
     this.pace = 0.6
-    if (!stamp) return
+    const law = t
+    t += lead?.between ?? 0
+    if (stamp && paper) this.press(stamp, paper, t + 60, go)
+    return { law, stamp: t + 60, done: Promise.all(this.moving.map((a) => a.finished)).catch(() => undefined) }
+  }
+
+  /** The stamp falls and the paper feels it. */
+  private press(stamp: Element, paper: Element, t: number, go: (e: Element, frames: Keyframe[], delay: number, duration: number, easing?: string) => Animation) {
     const letters = stamp.querySelector('.letters') ?? stamp
-    const fall = go(stamp, [{ opacity: 0, transform: 'scale(1.75)' }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: 'none' }], t + 60, FALL, 'cubic-bezier(.5,0,.9,.5)')
-    go(letters, [{ opacity: 0.55 }, { opacity: 1 }], t + 60 + FALL, 220)
-    const shake = go(paper, [{ transform: 'translateY(0)' }, { transform: 'translateY(3px)' }, { transform: 'translateY(0)' }], t + 60 + FALL, 160, 'ease-out')
-    await Promise.all([fall, shake].map((a) => a.finished.catch(() => undefined)))
+    go(stamp, [{ opacity: 0, transform: 'scale(1.75)' }, { opacity: 1, offset: 0.35 }, { opacity: 1, transform: 'none' }], t, FALL, 'cubic-bezier(.5,0,.9,.5)')
+    go(letters, [{ opacity: 0.55 }, { opacity: 1 }], t + FALL, 220)
+    go(paper, [{ transform: 'translateY(0)' }, { transform: 'translateY(3px)' }, { transform: 'translateY(0)' }], t + FALL, 160, 'ease-out')
   }
 }

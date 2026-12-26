@@ -6,12 +6,12 @@ from datetime import date
 import pytest
 from jsonschema import Draft202012Validator
 
-from juicio.corpus.units import units
-from juicio.exam import DAYS
-from juicio.law import RAW, ROOT, SHORT, law, on, shorten
-from juicio.page import build
-from juicio.reader import understand
-from juicio.rules import Point, judge
+from letra_chica.corpus.units import units
+from letra_chica.exam import DAYS
+from letra_chica.law import RAW, ROOT, SHORT, law, on, shorten
+from letra_chica.page import build
+from letra_chica.reader import understand
+from letra_chica.rules import Point, judge
 
 
 @pytest.fixture(scope="module")
@@ -20,7 +20,7 @@ def book():
 
 
 def test_the_files_of_the_page_are_the_ones_the_project_makes(book):
-    assert build.BOOK.read_text("utf8") == build.text(book), "python -m juicio.page.build"
+    assert build.BOOK.read_text("utf8") == build.text(book), "python -m letra_chica.page.build"
     assert build.CASES.read_text("utf8") == build.rows(build.cases())
 
 
@@ -114,6 +114,6 @@ def test_a_piece_that_falls_is_not_a_clause_that_falls():
 
 def test_the_short_copy_of_the_law_is_the_official_one():
     if not (RAW / "ccc_vigente.html").exists():
-        pytest.skip("needs the official pages: python -m juicio.corpus.fetch")
+        pytest.skip("needs the official pages: python -m letra_chica.corpus.fetch")
     assert len(law()) > 2000
     assert SHORT.read_text("utf8") == shorten()

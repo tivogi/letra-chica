@@ -1,5 +1,5 @@
 /** A printed form with blanks, the kind that is sold in a stationer's. Nothing typed here leaves the page. */
-import { type Both, type Case, type Point, type Rules, type Values, type Verdict, verdict } from './rules.ts'
+import { type Both, type Case, type Point, type Rules, type Value, type Values, type Verdict, verdict } from './rules.ts'
 
 export interface Option {
   value: string
@@ -28,6 +28,8 @@ const one = (kind: string, values: Values = {}): Point[] => [{ kind, values }]
 const pick = (es: string, en: string, options: Option[]): Field => ({ label: { es, en }, options })
 const count = (es: string, en: string, min: number, max: number, step = 1): Field => ({ label: { es, en }, min, max, step })
 
+const SHORT = new Set<Value>(['furnished', 'short'])
+
 export const items: Item[] = [
   {
     id: 'term',
@@ -37,10 +39,12 @@ export const items: Item[] = [
       months: count('Meses que dura', 'Months it lasts', 1, 360),
       use: pick('Para qué es', 'What it is for', [
         { value: 'home', es: 'vivir ahí', en: 'living there' },
-        { value: 'short', es: 'pasar una temporada', en: 'a short stay' },
+        { value: 'stay', es: 'seguir viviendo donde ya vivo', en: 'staying where I already live' },
+        { value: 'furnished', es: 'una temporada, con muebles', en: 'a short stay, furnished' },
+        { value: 'short', es: 'una temporada, sin muebles', en: 'a short stay, unfurnished' },
       ]),
     },
-    points: (own) => one('term', { months: own.months!, temporary: own.use === 'short' }),
+    points: (own) => one('term', { months: own.months!, temporary: SHORT.has(own.use!), in_possession: own.use === 'stay', furnished: own.use === 'furnished' }),
   },
   {
     id: 'price',
@@ -49,7 +53,7 @@ export const items: Item[] = [
     fields: {
       currency: pick('Moneda del alquiler', 'Currency of the rent', [
         { value: 'pesos', es: 'pesos', en: 'pesos' },
-        { value: 'either', es: 'dólares, o pesos si quiero', en: 'dollars, or pesos if I want', does: one('currency', { only_that_currency: false }) },
+        { value: 'either', es: 'dólares, pero se paga en pesos', en: 'dollars, but it is paid in pesos', does: one('currency', { only_that_currency: false, pays_in_pesos: true }) },
         { value: 'dollars', es: 'dólares y nada más', en: 'dollars and nothing else', does: one('currency', { only_that_currency: true }) },
       ]),
     },
@@ -232,7 +236,7 @@ export const items: Item[] = [
       what: pick('A qué renuncio', 'What I give up', [
         { value: 'nothing', es: 'nada', en: 'nothing' },
         { value: 'damages', es: 'reclamar daños', en: 'claiming for damages', does: one('gives_up_claims', { damages: true }) },
-        { value: 'defence', es: 'defenderme en un juicio', en: 'defending myself in court', does: one('gives_up_claims', { defences: true }) },
+        { value: 'defence', es: 'defenderme ante un juez', en: 'defending myself before a judge', does: one('gives_up_claims', { defences: true }) },
         { value: 'all', es: 'todos mis derechos', en: 'all my rights', does: one('gives_up_claims', { every_right: true }) },
       ]),
     },
@@ -260,7 +264,7 @@ export interface Side {
   business: boolean | null
   adhesion: boolean | null
 }
-export type Missing = 'years' | 'business' | 'adhesion'
+export type Missing = 'use' | 'years' | 'business' | 'adhesion'
 
 /**
  * The ruling about an item. If it needs a blank of another place that is still empty, the name of
@@ -270,15 +274,18 @@ export function answer(book: Rules, item: Item, all: Values, side: Side, day: st
   const points = formPoints(item, all)
   if (!points.length) return null
   const length = trouble(items[0]!, { ...all, 'term.use': 'home' }) ? null : Number(all['term.months']) / 12
-  const known = { years: length, business: side.business, adhesion: side.adhesion }
-  const could = { years: [0.5, 1, 2, 3, 5, 10], business: [false, true], adhesion: [false, true] }
-  const cases: Case[] = (known.years === null ? could.years : [known.years]).flatMap((years) =>
-    (known.business === null ? could.business : [known.business]).flatMap((business) =>
-      (known.adhesion === null ? could.adhesion : [known.adhesion]).map((adhesion) => ({ day, years, business, adhesion }))))
+  const use = all['term.use'] || null
+  const known = { temporary: use === null ? null : SHORT.has(use), years: length, business: side.business, adhesion: side.adhesion }
+  const could = { temporary: [false, true], years: [0.5, 1, 2, 3, 5, 10], business: [false, true], adhesion: [false, true] }
+  const cases: Required<Case>[] = (known.temporary === null ? could.temporary : [known.temporary]).flatMap((temporary) =>
+    (known.years === null ? could.years : [known.years]).flatMap((years) =>
+      (known.business === null ? could.business : [known.business]).flatMap((business) =>
+        (known.adhesion === null ? could.adhesion : [known.adhesion]).map((adhesion) => ({ day, temporary, years, business, adhesion })))))
   const said = cases.map((at) => verdict(book, points, at)!)
   const names = said.map((v) => `${v.mark} ${v.judged.map((j) => j.why.es).join()}`)
   if (names.every((n) => n === names[0])) return said[0]!
-  const order: Missing[] = ['business', 'adhesion', 'years']
-  const matters = (name: Missing) => cases.some((a, i) => cases.some((b, j) => names[i] !== names[j] && order.every((o) => o === name || a[o] === b[o])))
-  return order.find(matters)!
+  const blanks = { business: 'business', adhesion: 'adhesion', years: 'years', temporary: 'use' } as const
+  const order = Object.keys(blanks) as (keyof typeof blanks)[]
+  const matters = (name: keyof typeof blanks) => cases.some((a, i) => cases.some((b, j) => names[i] !== names[j] && order.every((o) => o === name || a[o] === b[o])))
+  return blanks[order.find(matters)!]
 }

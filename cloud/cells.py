@@ -1,13 +1,13 @@
 # %% [markdown]
-# # El Juicio: el examen
+# # Letra Chica: el examen
 #
 # Este cuaderno corre el examen del proyecto en una placa de video de Google, no en tu computadora.
 #
 # 1. Menú **Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU T4 → Guardar**.
 # 2. Menú **Entorno de ejecución → Ejecutar todo**.
-# 3. Cuando pida permiso para Google Drive, aceptalo. Guarda el avance en la carpeta `el-juicio`: si se corta, volvés a tocar **Ejecutar todo** y sigue desde donde estaba.
+# 3. Cuando pida permiso para Google Drive, aceptalo. Guarda el avance en la carpeta `letra-chica`: si se corta, volvés a tocar **Ejecutar todo** y sigue desde donde estaba.
 # 4. Dejá la pestaña abierta. Cada etapa dice cuánto le falta.
-# 5. Al final se descarga solo `resultados-el-juicio.zip`.
+# 5. Al final se descarga solo `resultados-letra-chica.zip`.
 #
 # No hay que subir otro archivo ni pegar ninguna clave.
 
@@ -27,7 +27,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-CASA = Path(os.environ.get("JUICIO_CASA", "/content/el-juicio"))
+CASA = Path(os.environ.get("LETRA_CASA", "/content/letra-chica"))
 DE_PRUEBA = "OLLAMA_URL" in os.environ  # solo para ensayar este cuaderno sin placa
 
 if not DE_PRUEBA:
@@ -41,7 +41,7 @@ if not DE_PRUEBA:
             "ejecución → GPU T4 → Guardar, y después Ejecutar todo."
         )
     print("Placa:", placa)
-    os.environ["JUICIO_MACHINE"] = f"Google Colab, {placa}"
+    os.environ["LETRA_MACHINE"] = f"Google Colab, {placa}"
 
 DRIVE = None
 if GUARDAR_EN_DRIVE:
@@ -49,9 +49,9 @@ if GUARDAR_EN_DRIVE:
         from google.colab import drive
 
         drive.mount("/content/drive")
-        DRIVE = Path("/content/drive/MyDrive/el-juicio")
+        DRIVE = Path("/content/drive/MyDrive/letra-chica")
         DRIVE.mkdir(parents=True, exist_ok=True)
-        print("El avance se guarda en tu Drive, carpeta el-juicio.")
+        print("El avance se guarda en tu Drive, carpeta letra-chica.")
     except Exception as motivo:
         print("Sigo sin Drive:", motivo)
         print("Si se corta, habrá que empezar de nuevo.")
@@ -136,7 +136,7 @@ correr("pip", "install", "-q", "uv", callado=True)
 correr("uv", "sync", "--locked", "--no-dev", "--python", "3.12", callado=True)
 
 SERVIDOR = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
-os.environ["JUICIO_WORKERS"] = "3"
+os.environ["LETRA_WORKERS"] = "3"
 MODELOS = {"qwen2.5:7b-instruct": "@@DIGEST@@", "bge-m3": "", "qwen2.5:14b-instruct": ""}
 if not DE_PRUEBA:
     correr("bash", "-c", "apt-get -qq update && apt-get -qq install -y zstd pciutils", callado=True)
@@ -169,7 +169,7 @@ print("Todo instalado.")
 def etapa(titulo: str, *orden: str) -> None:
     print(f"\n=== {titulo} ===", flush=True)
     empezo = time.time()
-    correr(str(PYTHON), "-u", "-m", "juicio.evaluate", *orden)
+    correr(str(PYTHON), "-u", "-m", "letra_chica.evaluate", *orden)
     if AVANCE:
         copiar(CASA, AVANCE)
     print(f"Listo en {(time.time() - empezo) / 60:.0f} min.")
@@ -200,14 +200,14 @@ etapa("5 de 6. El examen, con un modelo el doble de grande", "exam", *GRANDE)
 etapa("6 de 6. Los contratos de la página, con el modelo grande", "trials", *GRANDE)
 
 # %% 5. Descargar los resultados
-SALIDA = CASA.parent / "resultados-el-juicio"
+SALIDA = CASA.parent / "resultados-letra-chica"
 shutil.rmtree(SALIDA, ignore_errors=True)
 copiar(CASA, SALIDA)
 (SALIDA / "version.txt").write_text(VERSION + "\n")
 archivo = shutil.make_archive(str(SALIDA), "zip", SALIDA)
 if DRIVE:
     shutil.copy(archivo, DRIVE)
-    print("También quedó en tu Drive: el-juicio/resultados-el-juicio.zip")
+    print("También quedó en tu Drive: letra-chica/resultados-letra-chica.zip")
 try:
     from google.colab import files
 
