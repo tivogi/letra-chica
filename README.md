@@ -2,6 +2,8 @@
 
 Understand a rental contract before you sign it. Pick a contract and the day it was signed: each clause gets a stamp, sewn with red thread to the exact words of the Argentine law of that day, and a reason in plain words.
 
+**[Open it](https://tivogi.github.io/letra-chica/)** in your browser. There is nothing to install.
+
 ![A deposit clause gets its stamp, and a red thread runs from "two months of rent" to the words of article 1196. With another date the law changes, and so does the stamp](docs/img/law.gif)
 
 The whole story, 34 seconds with sound.
