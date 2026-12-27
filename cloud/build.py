@@ -85,7 +85,8 @@ def main() -> None:
         "@@COMMIT@@": git("rev-parse", "--short", f"{version}^{{commit}}").decode().strip(),
     } | ({} if only_reads else {"@@DIGEST@@": DIGEST})
     for mark, value in marks.items():
-        assert mark in source, mark
+        if mark not in source:
+            raise ValueError(f"{cells_from} has no place for {mark}")
         source = source.replace(mark, value)
     notebook = {
         "nbformat": 4,

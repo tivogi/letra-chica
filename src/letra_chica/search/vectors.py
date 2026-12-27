@@ -39,7 +39,7 @@ def remembered(memory: Path = MEMORY) -> dict[str, list[float]]:
     return known
 
 
-def of_texts(texts: dict[str, str], memory: Path = MEMORY, tell=lambda done, of: None) -> dict:
+def of_texts(texts: dict[str, str], memory: Path = MEMORY, tell=lambda *_: None) -> dict:
     """Vectors by key. What was embedded once is not embedded again."""
     known = remembered(memory)
     missing = [key for key in texts if key not in known]

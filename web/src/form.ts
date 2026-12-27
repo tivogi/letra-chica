@@ -1,7 +1,7 @@
 /** A printed form with blanks, the kind that is sold in a stationer's. Nothing typed here leaves the page. */
 import { type Both, type Case, type Point, type Rules, type Value, type Values, type Verdict, verdict } from './rules.ts'
 
-export interface Option {
+interface Option {
   value: string
   es: string
   en: string

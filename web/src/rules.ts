@@ -6,7 +6,7 @@ export type Value = number | string | boolean
 export type Values = Record<string, Value>
 export type Condition = number | string | [string, ...Condition[]]
 
-export interface Rule {
+interface Rule {
   from: string
   to: string | null
   ruling: Ruling

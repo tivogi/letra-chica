@@ -181,7 +181,10 @@ export class Scene {
       return
     }
     this.paused = !this.paused
-    for (const a of this.dialog.getAnimations({ subtree: true })) this.paused ? a.pause() : a.play()
+    for (const a of this.dialog.getAnimations({ subtree: true })) {
+      if (this.paused) a.pause()
+      else a.play()
+    }
     if (this.paused) this.say(copy[this.s.l].scene.now.paused)
     else this.resume()
     this.label()

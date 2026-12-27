@@ -178,7 +178,7 @@ def test_silence_is_never_told_as_a_fact():
     for name in ("deposit", "early_exit", "payment_demand", "arrears", "term", "penalty"):
         for day in (A, B, C, D, E):
             r = judge([Point(name)], day).rulings[0]
-            fixed = name == "deposit" and day >= D or name == "early_exit" and day >= D
+            fixed = (name == "deposit" and day >= D) or (name == "early_exit" and day >= D)
             assert fixed or "no dice" in r.why["es"], (name, day, r.why["es"])
 
 
@@ -198,7 +198,7 @@ def test_what_the_clause_does_not_say_never_condemns_it():
     for name, kind in kinds().items():
         if not kind.reads:
             continue
-        silent = {field: None for field in kind.reads}
+        silent = dict.fromkeys(kind.reads)
         ruled = judge([Point(name, values=silent)], B).rulings[0]
         assert ruled.rule.condition is None, name
 

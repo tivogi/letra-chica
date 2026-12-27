@@ -111,4 +111,12 @@ The laws that a rental touches come with the repository, so the tests run withou
 
 Laws: [InfoLEG](https://www.infoleg.gob.ar), Ministry of Justice of Argentina. Model: [Qwen2.5](https://github.com/QwenLM/Qwen2.5) 7B (Apache 2.0). Debate: [LangGraph](https://github.com/langchain-ai/langgraph) (MIT). Type: Jost and Courier Prime (OFL).
 
-Built with [Claude Code](https://claude.com/claude-code). The prompts for each stage are in [prompts](prompts/README.md).
+## How it was built
+
+With [Claude Code](https://claude.com/claude-code), one stage at a time. Every agent reads the same [instructions](AGENTS.md), each stage has its [prompt](prompts/README.md), and each decision is [written down](docs/adr/README.md) with what was discarded. One command, `node check.mjs`, runs every check here and in CI. The files with results are [closed](.claude/settings.json) to edits by hand, and [a reviewer](.claude/agents/reviewer.md) that did not write the change looks for the mistakes this project is prone to.
+
+## License
+
+Copyright © 2026 Tomás Vicente. You may read and run this code for noncommercial purposes. Changing it, copying it into another project or distributing it needs my written permission: [PolyForm Strict 1.0.0](LICENSE). The source is public, but this is not open source.
+
+What comes from others keeps its own licence: [NOTICE.md](NOTICE.md).

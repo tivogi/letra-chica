@@ -95,7 +95,10 @@ def book_text(book: dict[str, list[Version]] | None = None) -> str:
             out.append(f"**{v.valid_from} to {until}** ({v.act}) {v.state.replace('_', ' ')}\n")
             if v.note:
                 out.append(f"_{v.note}_\n")
-            for u in units(number, v.text) if v.state != "repealed" else []:
-                out.append(f"- `{u.id}` {f'[{u.lead}] ' if u.lead else ''}{u.text}")
+            if v.state != "repealed":
+                out += [
+                    f"- `{u.id}` {f'[{u.lead}] ' if u.lead else ''}{u.text}"
+                    for u in units(number, v.text)
+                ]
             out.append("")
     return "\n".join(out)

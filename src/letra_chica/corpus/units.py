@@ -34,7 +34,7 @@ def units(article: str, text: str) -> list[Unit]:
     out = [Unit(f"{article}.{k}", "", s) for k, s in enumerate(before[:-1], 1)]
     lead = before[-1] if before else ""
     count = len(out)
-    for (mark, start, begins), after in zip(items, [*items[1:], None], strict=True):
+    for (mark, _, begins), after in zip(items, [*items[1:], None], strict=True):
         body = text[begins : after[1] if after else len(text)].strip()
         body, rest = _tail(body) if after is None else (body, "")
         out.append(Unit(f"{article}.{mark}", lead, body.removesuffix(" y").removesuffix(" o")))

@@ -3,7 +3,6 @@
 from dataclasses import dataclass, field
 from datetime import date
 
-from letra_chica.law import on
 from letra_chica.rules.table import Rule, days, kinds
 
 RANK = {"stands": 0, "disputed": 1, "void": 2}
@@ -139,12 +138,3 @@ def _months(count: float | None, language: str) -> str:
     number = f"{round(count, 1):g}".replace(".", "," if language == "es" else ".")
     word = ("mes", "meses") if language == "es" else ("month", "months")
     return f"{number} {word[number != '1']}"
-
-
-def text_of(unit: str, day: date) -> str | None:
-    """The words of the law that a ruling prints, as they were that day."""
-    from letra_chica.corpus.units import units
-
-    number = unit.rpartition(".")[0]
-    version = on(number, day)
-    return next((u.whole for u in units(number, version.text) if u.id == unit), None)

@@ -3,7 +3,7 @@ import type { Argument, Book, Clause, DayName, Notes } from './book.ts'
 import type { Both, Language, Ruling, Verdict } from './rules.ts'
 
 export type SideName = Argument['side']
-export interface Said {
+interface Said {
   side: SideName
   unit: string
   quote: string
@@ -11,7 +11,7 @@ export interface Said {
   english?: string
   seconds?: number
 }
-export interface Opinion {
+interface Opinion {
   verdict: Ruling
   reason?: Partial<Both>
   notes?: Notes

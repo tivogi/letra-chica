@@ -49,7 +49,7 @@ class Hearing(BaseHTTPRequestHandler):
         except (URLError, TimeoutError):
             self.tell("error", {"why": "ollama"})
         except (BrokenPipeError, ConnectionError):  # the page was closed
-            return
+            return None
 
     def tell(self, step: str, data: dict) -> None:
         self.wfile.write(

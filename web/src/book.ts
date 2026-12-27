@@ -45,7 +45,7 @@ export interface Contract {
   months: number
   clauses: Clause[]
 }
-export interface Score {
+interface Score {
   right: number
   interval: [number, number]
   void_missed: number
