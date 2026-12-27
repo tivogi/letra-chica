@@ -2,9 +2,11 @@
 
 Understand a rental contract before you sign it. Pick a contract and the day it was signed: each clause gets a stamp, sewn with red thread to the exact words of the Argentine law of that day, and a reason in plain words.
 
-[![A deposit clause gets its stamp, and a red thread runs from "two months of rent" to the words of article 1196. With another date the law changes, and so does the stamp](docs/img/law.gif)](docs/video/letra-chica.mp4)
+[![A deposit clause gets its stamp, and a red thread runs from "two months of rent" to the words of article 1196. With another date the law changes, and so does the stamp](docs/img/law.gif)](https://github.com/user-attachments/assets/33e0ae8c-e9fe-44b5-a14b-02fcaf367d94)
 
-[Watch the video](docs/video/letra-chica.mp4), 34 seconds with sound.
+The whole story, 34 seconds with sound.
+
+https://github.com/user-attachments/assets/33e0ae8c-e9fe-44b5-a14b-02fcaf367d94
 
 *Letra chica* is Spanish for small print. Argentina has changed its rental rules four times since 2015: the same twelve-month contract was void in 2021 and is lawful today, so an answer without a date is wrong for somebody. Most clauses are fine, and the page says that too.
 
