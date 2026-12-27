@@ -2,7 +2,9 @@
 
 Understand a rental contract before you sign it. Pick a contract and the day it was signed: each clause gets a stamp, sewn with red thread to the exact words of the Argentine law of that day, and a reason in plain words.
 
-![A deposit clause stamped "void in part". A red thread goes from "three months of rent" to "more than the first month of rent" in article 1196](docs/img/page.png)
+[![A deposit clause gets its stamp, and a red thread runs from "two months of rent" to the words of article 1196. With another date the law changes, and so does the stamp](docs/img/law.gif)](docs/video/letra-chica.mp4)
+
+[Watch the video](docs/video/letra-chica.mp4), 34 seconds with sound.
 
 *Letra chica* is Spanish for small print. Argentina has changed its rental rules four times since 2015: the same twelve-month contract was void in 2021 and is lawful today, so an answer without a date is wrong for somebody. Most clauses are fine, and the page says that too.
 
@@ -15,6 +17,8 @@ npm run dev
 ```
 
 There are three invented contracts and one more tab, **Yours**: a printed form with its blanks. It is judged while you fill it in, inside the browser. Nothing is sent, and the page has no server to send it to. If an answer needs something that is still blank, it says what.
+
+![The whole page: the contract on the left, the law of that day on the right, and the thread between them](docs/img/page.png)
 
 ## Who decides
 
@@ -31,6 +35,8 @@ What the model reads is checked too: a number that is not written in the clause 
 ## Watch the judges
 
 Each clause has a hearing. One voice speaks for the tenant, another for the landlord, a function strikes out the quotes that do not exist, and an AI judge decides and explains why. Then the written rule has the last word, and the page says when the two disagree.
+
+![Three columns: what the tenant's voice says, the text of the law and what the agency's voice says. Red threads join each quote to the law, and below the written rule decides](docs/img/sides.png)
 
 On the public page the hearings are recordings of a 14B model. To see one happen, with nothing but the processor and 5 GB of memory:
 
