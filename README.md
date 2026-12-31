@@ -8,7 +8,7 @@ Understand a rental contract before you sign it. Pick a contract and the day it 
 
 The whole story, 34 seconds with sound.
 
-https://github.com/user-attachments/assets/33e0ae8c-e9fe-44b5-a14b-02fcaf367d94
+https://github.com/user-attachments/assets/1b354eaf-9186-40b7-b468-7beb8d735bbf
 
 *Letra chica* is Spanish for small print. Argentina has changed its rental rules four times since 2015: the same twelve-month contract was void in 2021 and is lawful today, so an answer without a date is wrong for somebody. Most clauses are fine, and the page says that too.
 
